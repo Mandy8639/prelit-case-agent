@@ -7,7 +7,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 
 SOL_YEARS = {"NJ": 2, "NY": 3, "PA": 2, "TX": 2, "FL": 2, "CA": 2, "GA": 2, "IL": 2}
-GAP_THRESHOLD_DAYS = 45  # treatment gap flag threshold (days between services)
+GAP_THRESHOLD_DAYS = 30  # treatment gap flag threshold; lowered 45 -> 30 by the v1->v2 eval flywheel (operator standard)
 
 def _add_years(d: date, years: int) -> date:
     try:

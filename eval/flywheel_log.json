@@ -1,0 +1,29 @@
+{
+ "from_version": "v1",
+ "to_version": "v2",
+ "v1_hash": "bf427a60f47b633049aec67a448c08edfba3db932319c426db56e93f39df7596",
+ "v2_hash": "5565cdc5097dd9c9e7679d8695e25a228143dbd948a649fe960c97adb7647f4b",
+ "derived": [
+  {
+   "source_case": "PI-013",
+   "new_case": "PI-013-R1",
+   "dimension": "chronology_flags"
+  },
+  {
+   "source_case": "PI-026",
+   "new_case": "PI-026-R2",
+   "dimension": "chronology_flags"
+  },
+  {
+   "source_case": "PI-039",
+   "new_case": "PI-039-R3",
+   "dimension": "chronology_flags"
+  },
+  {
+   "source_case": "EDGE-07",
+   "new_case": "EDGE-07-R4",
+   "dimension": "chronology_flags"
+  }
+ ],
+ "fix": "pipeline gap threshold 45 -> 30 days (prelit.policy.GAP_THRESHOLD_DAYS) per operator standard"
+}
