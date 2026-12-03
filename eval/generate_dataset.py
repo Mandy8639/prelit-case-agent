@@ -153,6 +153,20 @@ def edge_cases() -> list[dict]:
     flaky = build_case(random.Random(9003), 903, liability="clear_other_party", portal_pages=3, flaky=True)
     flaky["id"] = "EDGE-03"; flaky["portal"]["case_ref"] = "EDGE-03"
     flaky["expected"]["portal_flaky"] = True
+    # force genuinely multi-page portal volume (records beyond page 1)
+    extra = [{"provider": "Metro Imaging Center", "doc_type": "medical_record",
+              "date": "2025-05-01", "status": "received"},
+             {"provider": "Metro Imaging Center", "doc_type": "bill",
+              "date": "2025-05-01", "status": "received"},
+             {"provider": "Lakeside Rehab", "doc_type": "medical_record",
+              "date": "2025-05-20", "status": "received"},
+             {"provider": "Lakeside Rehab", "doc_type": "bill",
+              "date": "2025-05-20", "status": "received"},
+             {"provider": "County General Hospital", "doc_type": "bill",
+              "date": "2025-06-02", "status": "received"}]
+    flaky["portal"]["records"] = flaky["portal"]["records"] + extra
+    flaky["expected"]["portal_record_count"] = len(flaky["portal"]["records"])
+    flaky["expected"]["portal_pages"] = (len(flaky["portal"]["records"]) + 3) // 4
     out.append(flaky)
     changed = build_case(random.Random(9004), 904, liability="clear_other_party", flaky=True)
     changed["id"] = "EDGE-04"; changed["portal"]["case_ref"] = "EDGE-04"
