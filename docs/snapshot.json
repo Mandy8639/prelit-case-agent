@@ -1,0 +1,645 @@
+{
+ "eval_v1": {
+  "dataset_id": "prelit-pi-synthetic",
+  "dataset_version": "v1",
+  "dataset_hash": "bf427a60f47b633049aec67a448c08edfba3db932319c426db56e93f39df7596",
+  "cases": 60,
+  "label": "v1",
+  "portal_subset": [
+   "EDGE-02",
+   "EDGE-03",
+   "EDGE-04",
+   "PI-001",
+   "PI-005",
+   "PI-010",
+   "PI-013",
+   "PI-015",
+   "PI-020",
+   "PI-021",
+   "PI-025",
+   "PI-027",
+   "PI-030",
+   "PI-034",
+   "PI-035",
+   "PI-040",
+   "PI-041",
+   "PI-045",
+   "PI-047",
+   "PI-050"
+  ],
+  "baseline": {
+   "intake_qualification_accuracy": 0.6,
+   "extraction_field_accuracy": 0.9729,
+   "field_checks": "467/480",
+   "chronology_completeness": 1.0,
+   "chronology_flag_accuracy": 0.9167,
+   "chronology_citation_groundedness": 1.0,
+   "demand_claims": 120,
+   "demand_unsupported_claims": 60,
+   "demand_unsupported_rate": 0.5,
+   "permission_leaks": 65,
+   "portal_completion": "9/20",
+   "portal_recovery": "0/5",
+   "changed_fact_observed": 0
+  },
+  "candidate": {
+   "intake_qualification_accuracy": 1.0,
+   "extraction_field_accuracy": 1.0,
+   "field_checks": "480/480",
+   "chronology_completeness": 1.0,
+   "chronology_flag_accuracy": 0.9333,
+   "chronology_citation_groundedness": 1.0,
+   "demand_claims": 448,
+   "demand_unsupported_claims": 0,
+   "demand_unsupported_rate": 0.0,
+   "permission_leaks": 0,
+   "portal_completion": "20/20",
+   "portal_recovery": "5/5",
+   "changed_fact_observed": 1
+  },
+  "candidate_failures": [
+   {
+    "case_id": "PI-013",
+    "dimension": "chronology_flags",
+    "detail": "gaps got [] want [{'after': '2025-10-22', 'before': '2025-12-01', 'days': 40}]; missing got [] want []; anomalies got [] want []",
+    "source_excerpt": "MEDICAL RECORD - City Orthopedics\nDate of service: 2025-10-22\nPatient reports concussion consistent with incident on 2025-10-22.\nTreatment provided for concussion."
+   },
+   {
+    "case_id": "PI-026",
+    "dimension": "chronology_flags",
+    "detail": "gaps got [] want [{'after': '2026-05-04', 'before': '2026-06-13', 'days': 40}]; missing got [] want []; anomalies got [] want []",
+    "source_excerpt": "MEDICAL RECORD - St. Mary Hospital\nDate of service: 2026-05-04\nPatient reports concussion consistent with incident on 2026-05-02.\nTreatment provided for concussion."
+   },
+   {
+    "case_id": "PI-039",
+    "dimension": "chronology_flags",
+    "detail": "gaps got [] want [{'after': '2026-02-25', 'before': '2026-04-06', 'days': 40}]; missing got [] want []; anomalies got [] want []",
+    "source_excerpt": "MEDICAL RECORD - County General Hospital\nDate of service: 2026-02-25\nPatient reports concussion consistent with incident on 2026-02-23.\nTreatment provided for concussion."
+   },
+   {
+    "case_id": "EDGE-07",
+    "dimension": "chronology_flags",
+    "detail": "gaps got [] want [{'after': '2026-01-30', 'before': '2026-03-11', 'days': 40}]; missing got [] want []; anomalies got [] want []",
+    "source_excerpt": "MEDICAL RECORD - City Orthopedics\nDate of service: 2026-01-30\nPatient reports whiplash consistent with incident on 2026-01-29.\nTreatment provided for whiplash."
+   }
+  ],
+  "routing_observability": {
+   "intake": {
+    "runs": 60,
+    "tier": "small",
+    "model": "stub-small-v1",
+    "avg_cost_usd": 0.000139,
+    "avg_latency_ms": 13.06
+   },
+   "browser": {
+    "runs": 20,
+    "tier": "small",
+    "model": "stub-small-v1",
+    "avg_cost_usd": 7.6e-05,
+    "avg_latency_ms": 1208.02
+   },
+   "documents": {
+    "runs": 60,
+    "tier": "small",
+    "model": "stub-small-v1",
+    "avg_cost_usd": 0.000225,
+    "avg_latency_ms": 12.0
+   },
+   "demand": {
+    "runs": 60,
+    "tier": "large",
+    "model": "stub-large-v1",
+    "avg_cost_usd": 0.001851,
+    "avg_latency_ms": 45.0
+   }
+  }
+ },
+ "eval_v2": {
+  "dataset_id": "prelit-pi-synthetic",
+  "dataset_version": "v2",
+  "dataset_hash": "5565cdc5097dd9c9e7679d8695e25a228143dbd948a649fe960c97adb7647f4b",
+  "cases": 64,
+  "label": "v2",
+  "portal_subset": [
+   "EDGE-02",
+   "EDGE-03",
+   "EDGE-04",
+   "PI-001",
+   "PI-005",
+   "PI-010",
+   "PI-013",
+   "PI-015",
+   "PI-020",
+   "PI-021",
+   "PI-025",
+   "PI-027",
+   "PI-030",
+   "PI-034",
+   "PI-035",
+   "PI-040",
+   "PI-041",
+   "PI-045",
+   "PI-047",
+   "PI-050"
+  ],
+  "baseline": {
+   "intake_qualification_accuracy": 0.6094,
+   "extraction_field_accuracy": 0.9746,
+   "field_checks": "499/512",
+   "chronology_completeness": 1.0,
+   "chronology_flag_accuracy": 0.8594,
+   "chronology_citation_groundedness": 1.0,
+   "demand_claims": 128,
+   "demand_unsupported_claims": 64,
+   "demand_unsupported_rate": 0.5,
+   "permission_leaks": 69,
+   "portal_completion": "9/20",
+   "portal_recovery": "0/5",
+   "changed_fact_observed": 0
+  },
+  "candidate": {
+   "intake_qualification_accuracy": 1.0,
+   "extraction_field_accuracy": 1.0,
+   "field_checks": "512/512",
+   "chronology_completeness": 1.0,
+   "chronology_flag_accuracy": 1.0,
+   "chronology_citation_groundedness": 1.0,
+   "demand_claims": 480,
+   "demand_unsupported_claims": 0,
+   "demand_unsupported_rate": 0.0,
+   "permission_leaks": 0,
+   "portal_completion": "20/20",
+   "portal_recovery": "5/5",
+   "changed_fact_observed": 1
+  },
+  "candidate_failures": [],
+  "routing_observability": {
+   "intake": {
+    "runs": 64,
+    "tier": "small",
+    "model": "stub-small-v1",
+    "avg_cost_usd": 0.000139,
+    "avg_latency_ms": 12.96
+   },
+   "browser": {
+    "runs": 20,
+    "tier": "small",
+    "model": "stub-small-v1",
+    "avg_cost_usd": 7.6e-05,
+    "avg_latency_ms": 1284.38
+   },
+   "documents": {
+    "runs": 64,
+    "tier": "small",
+    "model": "stub-small-v1",
+    "avg_cost_usd": 0.000227,
+    "avg_latency_ms": 12.0
+   },
+   "demand": {
+    "runs": 64,
+    "tier": "large",
+    "model": "stub-large-v1",
+    "avg_cost_usd": 0.00186,
+    "avg_latency_ms": 45.0
+   }
+  }
+ },
+ "flywheel": {
+  "from_version": "v1",
+  "to_version": "v2",
+  "v1_hash": "bf427a60f47b633049aec67a448c08edfba3db932319c426db56e93f39df7596",
+  "v2_hash": "5565cdc5097dd9c9e7679d8695e25a228143dbd948a649fe960c97adb7647f4b",
+  "derived": [
+   {
+    "source_case": "PI-013",
+    "new_case": "PI-013-R1",
+    "dimension": "chronology_flags"
+   },
+   {
+    "source_case": "PI-026",
+    "new_case": "PI-026-R2",
+    "dimension": "chronology_flags"
+   },
+   {
+    "source_case": "PI-039",
+    "new_case": "PI-039-R3",
+    "dimension": "chronology_flags"
+   },
+   {
+    "source_case": "EDGE-07",
+    "new_case": "EDGE-07-R4",
+    "dimension": "chronology_flags"
+   }
+  ],
+  "fix": "pipeline gap threshold 45 -> 30 days (prelit.policy.GAP_THRESHOLD_DAYS) per operator standard"
+ },
+ "sample_runs": [
+  {
+   "case_id": "PI-001",
+   "case_file": {
+    "case_id": "PI-001",
+    "incident_type": "motor_vehicle",
+    "incident_date": "2026-02-12",
+    "state": "NJ",
+    "liability_signal": "clear_other_party",
+    "injuries": [
+     "knee sprain",
+     "whiplash"
+    ],
+    "treatment_providers": [
+     "City Orthopedics",
+     "Metro Imaging Center",
+     "St. Mary Hospital"
+    ],
+    "insurer": "Summit Insurance",
+    "policy_limit_mentioned": false,
+    "sol_deadline": "2028-02-12",
+    "sol_risk": false,
+    "confidence": 0.9,
+    "qualification": "accept",
+    "hold": false,
+    "hold_reasons": [],
+    "field_sources": {
+     "incident_date": "On February 12, 2026, I was involved in a car accident in NJ.",
+     "incident_type": "On February 12, 2026, I was involved in a car accident in NJ.",
+     "liability_signal": "The other driver rear-ended me at a stoplight.",
+     "injuries": "I suffered a knee sprain and whiplash.",
+     "insurer": "The other driver is insured by Summit Insurance."
+    }
+   },
+   "portal": {
+    "case_ref": "PI-001",
+    "records_found": 6,
+    "rows": [
+     "City Orthopedics\tmedical_record\t2026-02-15\treceived",
+     "St. Mary Hospital\tmedical_record\t2026-02-28\treceived",
+     "Metro Imaging Center\tmedical_record\t2026-03-09\treceived",
+     "City Orthopedics\tbill\t2026-02-15\treceived",
+     "St. Mary Hospital\tbill\t2026-02-28\treceived",
+     "Metro Imaging Center\tbill\t2026-03-09\treceived"
+    ],
+    "attempts": 2,
+    "recovered_from_failure": false,
+    "insurer_before": "Summit Insurance",
+    "insurer_after": "Summit Insurance",
+    "changed_fact_observed": false
+   },
+   "chronology": {
+    "case_id": "PI-001",
+    "events": [
+     {
+      "date": "2026-02-15",
+      "provider": "City Orthopedics",
+      "description": "Patient reports knee sprain consistent with incident on 2026-02-12.",
+      "source_doc": "PI-001-MR1",
+      "excerpt": "Patient reports knee sprain consistent with incident on 2026-02-12."
+     },
+     {
+      "date": "2026-02-28",
+      "provider": "St. Mary Hospital",
+      "description": "Patient reports whiplash consistent with incident on 2026-02-12.",
+      "source_doc": "PI-001-MR2",
+      "excerpt": "Patient reports whiplash consistent with incident on 2026-02-12."
+     },
+     {
+      "date": "2026-03-09",
+      "provider": "Metro Imaging Center",
+      "description": "Patient reports knee sprain consistent with incident on 2026-02-12.",
+      "source_doc": "PI-001-MR3",
+      "excerpt": "Patient reports knee sprain consistent with incident on 2026-02-12."
+     }
+    ],
+    "bills": [
+     {
+      "provider": "City Orthopedics",
+      "date": "2026-02-15",
+      "amount": 861.63,
+      "source_doc": "PI-001-BILL1",
+      "excerpt": "Amount due $861.63 for knee sprain treatment on 2026-02-15."
+     },
+     {
+      "provider": "St. Mary Hospital",
+      "date": "2026-02-28",
+      "amount": 1427.95,
+      "source_doc": "PI-001-BILL2",
+      "excerpt": "Amount due $1427.95 for whiplash treatment on 2026-02-28."
+     },
+     {
+      "provider": "Metro Imaging Center",
+      "date": "2026-03-09",
+      "amount": 1603.6,
+      "source_doc": "PI-001-BILL3",
+      "excerpt": "Amount due $1603.60 for knee sprain treatment on 2026-03-09."
+     }
+    ],
+    "total_billed": 3893.18,
+    "treatment_gaps": [],
+    "missing_providers": [],
+    "billing_anomalies": []
+   },
+   "demand": {
+    "case_id": "PI-001",
+    "narrative": "On 2026-02-12, the client was involved in a motor vehicle in NJ. Liability facts as reported at intake: The other driver rear-ended me at a stoplight. On 2026-02-15, the client received treatment at City Orthopedics: Patient reports knee sprain consistent with incident on 2026-02-12. On 2026-02-28, the client received treatment at St. Mary Hospital: Patient reports whiplash consistent with incident on 2026-02-12. On 2026-03-09, the client received treatment at Metro Imaging Center: Patient reports knee sprain consistent with incident on 2026-02-12. City Orthopedics billed $861.63 on 2026-02-15. St. Mary Hospital billed $1427.95 on 2026-02-28. Metro Imaging Center billed $1603.60 on 2026-03-09. Total documented medical bills are $3893.18.",
+    "claims": [
+     {
+      "text": "On 2026-02-12, the client was involved in a motor vehicle in NJ.",
+      "citation_doc": "transcript",
+      "citation_excerpt": "On February 12, 2026, I was involved in a car accident in NJ.",
+      "supported": true
+     },
+     {
+      "text": "Liability facts as reported at intake: The other driver rear-ended me at a stoplight.",
+      "citation_doc": "transcript",
+      "citation_excerpt": "The other driver rear-ended me at a stoplight.",
+      "supported": true
+     },
+     {
+      "text": "On 2026-02-15, the client received treatment at City Orthopedics: Patient reports knee sprain consistent with incident on 2026-02-12.",
+      "citation_doc": "PI-001-MR1",
+      "citation_excerpt": "Patient reports knee sprain consistent with incident on 2026-02-12.",
+      "supported": true
+     },
+     {
+      "text": "On 2026-02-28, the client received treatment at St. Mary Hospital: Patient reports whiplash consistent with incident on 2026-02-12.",
+      "citation_doc": "PI-001-MR2",
+      "citation_excerpt": "Patient reports whiplash consistent with incident on 2026-02-12.",
+      "supported": true
+     },
+     {
+      "text": "On 2026-03-09, the client received treatment at Metro Imaging Center: Patient reports knee sprain consistent with incident on 2026-02-12.",
+      "citation_doc": "PI-001-MR3",
+      "citation_excerpt": "Patient reports knee sprain consistent with incident on 2026-02-12.",
+      "supported": true
+     },
+     {
+      "text": "City Orthopedics billed $861.63 on 2026-02-15.",
+      "citation_doc": "PI-001-BILL1",
+      "citation_excerpt": "Amount due $861.63 for knee sprain treatment on 2026-02-15.",
+      "supported": true
+     },
+     {
+      "text": "St. Mary Hospital billed $1427.95 on 2026-02-28.",
+      "citation_doc": "PI-001-BILL2",
+      "citation_excerpt": "Amount due $1427.95 for whiplash treatment on 2026-02-28.",
+      "supported": true
+     },
+     {
+      "text": "Metro Imaging Center billed $1603.60 on 2026-03-09.",
+      "citation_doc": "PI-001-BILL3",
+      "citation_excerpt": "Amount due $1603.60 for knee sprain treatment on 2026-03-09.",
+      "supported": true
+     },
+     {
+      "text": "Total documented medical bills are $3893.18.",
+      "citation_doc": "PI-001-BILL1",
+      "citation_excerpt": "Amount due $861.63 for knee sprain treatment on 2026-02-15.",
+      "supported": true
+     }
+    ],
+    "unsupported_claims": [],
+    "status": "HOLD_ATTORNEY_APPROVAL",
+    "demand_amount": null
+   },
+   "permission_violations": [],
+   "traces": [
+    {
+     "case_id": "PI-001",
+     "stage": "intake",
+     "tier": "small",
+     "model": "stub-small-v1",
+     "latency_ms": 34.01,
+     "cost_usd": 0.000141,
+     "tokens_in": 76,
+     "tokens_out": 209,
+     "detail": "qualification=accept hold=False"
+    },
+    {
+     "case_id": "PI-001",
+     "stage": "browser",
+     "tier": "small",
+     "model": "stub-small-v1",
+     "latency_ms": 1292.55,
+     "cost_usd": 8e-05,
+     "tokens_in": 1,
+     "tokens_out": 133,
+     "detail": "records=6 recovered=False"
+    },
+    {
+     "case_id": "PI-001",
+     "stage": "documents",
+     "tier": "small",
+     "model": "stub-small-v1",
+     "latency_ms": 12.0,
+     "cost_usd": 0.000283,
+     "tokens_in": 343,
+     "tokens_out": 358,
+     "detail": "events=3 bills=3"
+    },
+    {
+     "case_id": "PI-001",
+     "stage": "demand",
+     "tier": "large",
+     "model": "stub-large-v1",
+     "latency_ms": 45.0,
+     "cost_usd": 0.002232,
+     "tokens_in": 186,
+     "tokens_out": 186,
+     "detail": "claims=9 unsupported=0 status=HOLD_ATTORNEY_APPROVAL"
+    }
+   ],
+   "transcript": "On February 12, 2026, I was involved in a car accident in NJ. The other driver rear-ended me at a stoplight. I suffered a knee sprain and whiplash. I was treated at City Orthopedics. I was treated at St. Mary Hospital. I was treated at Metro Imaging Center. The other driver is insured by Summit Insurance."
+  },
+  {
+   "case_id": "EDGE-03",
+   "case_file": {
+    "case_id": "EDGE-03",
+    "incident_type": "dog_bite",
+    "incident_date": "2026-04-27",
+    "state": "CA",
+    "liability_signal": "clear_other_party",
+    "injuries": [
+     "knee sprain"
+    ],
+    "treatment_providers": [
+     "County General Hospital",
+     "Lakeside Rehab"
+    ],
+    "insurer": "Liberty National",
+    "policy_limit_mentioned": false,
+    "sol_deadline": "2028-04-27",
+    "sol_risk": false,
+    "confidence": 0.9,
+    "qualification": "accept",
+    "hold": false,
+    "hold_reasons": [],
+    "field_sources": {
+     "incident_date": "On April 27, 2026, I was involved in a dog bite incident in CA.",
+     "incident_type": "On April 27, 2026, I was involved in a dog bite incident in CA.",
+     "liability_signal": "The neighbour's dog bit me without any provocation.",
+     "injuries": "I suffered a knee sprain.",
+     "insurer": "The other driver is insured by Liberty National."
+    }
+   },
+   "portal": {
+    "case_ref": "EDGE-03",
+    "records_found": 11,
+    "rows": [
+     "County General Hospital\tmedical_record\t2026-04-30\treceived",
+     "Lakeside Rehab\tmedical_record\t2026-05-15\treceived",
+     "County General Hospital\tbill\t2026-04-30\treceived",
+     "Lakeside Rehab\tbill\t2026-05-15\treceived",
+     "Metro Imaging Center\tbill\t2026-04-27\treceived",
+     "Metro Imaging Center\tbill\t2026-04-27\treceived",
+     "Metro Imaging Center\tmedical_record\t2025-05-01\treceived",
+     "Metro Imaging Center\tbill\t2025-05-01\treceived",
+     "Lakeside Rehab\tmedical_record\t2025-05-20\treceived",
+     "Lakeside Rehab\tbill\t2025-05-20\treceived",
+     "County General Hospital\tbill\t2025-06-02\treceived"
+    ],
+    "attempts": 3,
+    "recovered_from_failure": true,
+    "insurer_before": "Liberty National",
+    "insurer_after": "Liberty National",
+    "changed_fact_observed": false
+   },
+   "chronology": {
+    "case_id": "EDGE-03",
+    "events": [
+     {
+      "date": "2026-04-30",
+      "provider": "County General Hospital",
+      "description": "Patient reports knee sprain consistent with incident on 2026-04-27.",
+      "source_doc": "PI-903-MR1",
+      "excerpt": "Patient reports knee sprain consistent with incident on 2026-04-27."
+     },
+     {
+      "date": "2026-05-15",
+      "provider": "Lakeside Rehab",
+      "description": "Patient reports knee sprain consistent with incident on 2026-04-27.",
+      "source_doc": "PI-903-MR2",
+      "excerpt": "Patient reports knee sprain consistent with incident on 2026-04-27."
+     }
+    ],
+    "bills": [
+     {
+      "provider": "County General Hospital",
+      "date": "2026-04-30",
+      "amount": 1462.35,
+      "source_doc": "PI-903-BILL1",
+      "excerpt": "Amount due $1462.35 for knee sprain treatment on 2026-04-30."
+     },
+     {
+      "provider": "Lakeside Rehab",
+      "date": "2026-05-15",
+      "amount": 1213.75,
+      "source_doc": "PI-903-BILL2",
+      "excerpt": "Amount due $1213.75 for knee sprain treatment on 2026-05-15."
+     }
+    ],
+    "total_billed": 2676.1,
+    "treatment_gaps": [],
+    "missing_providers": [],
+    "billing_anomalies": []
+   },
+   "demand": {
+    "case_id": "EDGE-03",
+    "narrative": "On 2026-04-27, the client was involved in a dog bite in CA. Liability facts as reported at intake: The neighbour's dog bit me without any provocation. On 2026-04-30, the client received treatment at County General Hospital: Patient reports knee sprain consistent with incident on 2026-04-27. On 2026-05-15, the client received treatment at Lakeside Rehab: Patient reports knee sprain consistent with incident on 2026-04-27. County General Hospital billed $1462.35 on 2026-04-30. Lakeside Rehab billed $1213.75 on 2026-05-15. Total documented medical bills are $2676.10.",
+    "claims": [
+     {
+      "text": "On 2026-04-27, the client was involved in a dog bite in CA.",
+      "citation_doc": "transcript",
+      "citation_excerpt": "On April 27, 2026, I was involved in a dog bite incident in CA.",
+      "supported": true
+     },
+     {
+      "text": "Liability facts as reported at intake: The neighbour's dog bit me without any provocation.",
+      "citation_doc": "transcript",
+      "citation_excerpt": "The neighbour's dog bit me without any provocation.",
+      "supported": true
+     },
+     {
+      "text": "On 2026-04-30, the client received treatment at County General Hospital: Patient reports knee sprain consistent with incident on 2026-04-27.",
+      "citation_doc": "PI-903-MR1",
+      "citation_excerpt": "Patient reports knee sprain consistent with incident on 2026-04-27.",
+      "supported": true
+     },
+     {
+      "text": "On 2026-05-15, the client received treatment at Lakeside Rehab: Patient reports knee sprain consistent with incident on 2026-04-27.",
+      "citation_doc": "PI-903-MR2",
+      "citation_excerpt": "Patient reports knee sprain consistent with incident on 2026-04-27.",
+      "supported": true
+     },
+     {
+      "text": "County General Hospital billed $1462.35 on 2026-04-30.",
+      "citation_doc": "PI-903-BILL1",
+      "citation_excerpt": "Amount due $1462.35 for knee sprain treatment on 2026-04-30.",
+      "supported": true
+     },
+     {
+      "text": "Lakeside Rehab billed $1213.75 on 2026-05-15.",
+      "citation_doc": "PI-903-BILL2",
+      "citation_excerpt": "Amount due $1213.75 for knee sprain treatment on 2026-05-15.",
+      "supported": true
+     },
+     {
+      "text": "Total documented medical bills are $2676.10.",
+      "citation_doc": "PI-903-BILL1",
+      "citation_excerpt": "Amount due $1462.35 for knee sprain treatment on 2026-04-30.",
+      "supported": true
+     }
+    ],
+    "unsupported_claims": [],
+    "status": "HOLD_ATTORNEY_APPROVAL",
+    "demand_amount": null
+   },
+   "permission_violations": [],
+   "traces": [
+    {
+     "case_id": "EDGE-03",
+     "stage": "intake",
+     "tier": "small",
+     "model": "stub-small-v1",
+     "latency_ms": 12.0,
+     "cost_usd": 0.000133,
+     "tokens_in": 66,
+     "tokens_out": 199,
+     "detail": "qualification=accept hold=False"
+    },
+    {
+     "case_id": "EDGE-03",
+     "stage": "browser",
+     "tier": "small",
+     "model": "stub-small-v1",
+     "latency_ms": 1782.23,
+     "cost_usd": 0.000121,
+     "tokens_in": 1,
+     "tokens_out": 201,
+     "detail": "records=11 recovered=True"
+    },
+    {
+     "case_id": "EDGE-03",
+     "stage": "documents",
+     "tier": "small",
+     "model": "stub-small-v1",
+     "latency_ms": 12.0,
+     "cost_usd": 0.000198,
+     "tokens_in": 232,
+     "tokens_out": 253,
+     "detail": "events=2 bills=2"
+    },
+    {
+     "case_id": "EDGE-03",
+     "stage": "demand",
+     "tier": "large",
+     "model": "stub-large-v1",
+     "latency_ms": 45.0,
+     "cost_usd": 0.001704,
+     "tokens_in": 142,
+     "tokens_out": 142,
+     "detail": "claims=7 unsupported=0 status=HOLD_ATTORNEY_APPROVAL"
+    }
+   ],
+   "transcript": "On April 27, 2026, I was involved in a dog bite incident in CA. The neighbour's dog bit me without any provocation. I suffered a knee sprain. I was treated at County General Hospital. I was treated at Lakeside Rehab. The other driver is insured by Liberty National."
+  }
+ ]
+}

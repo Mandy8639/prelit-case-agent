@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -e . pytest
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m pytest tests/ -q
+      - name: Regression gate (frozen reports)
+        run: |
+          python eval/gate.py eval/report_v1.json
+          python eval/gate.py eval/report_v2.json
+      - name: Verify dataset hashes
+        run: |
+          python -c "import sys; sys.path.insert(0,'src'); from prelit.registry import load_dataset; d1=load_dataset('data/dataset_v1.json'); d2=load_dataset('data/dataset_v2.json'); print(d1.hash, d2.hash)"
