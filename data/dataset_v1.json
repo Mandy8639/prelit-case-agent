@@ -1340,7 +1340,13 @@
     "hold": false,
     "chronology_events": 3,
     "total_billed": 4535.69,
-    "treatment_gaps": [],
+    "treatment_gaps": [
+     {
+      "after": "2025-10-22",
+      "before": "2025-12-01",
+      "days": 40
+     }
+    ],
     "missing_providers": [],
     "billing_anomalies": [],
     "portal_record_count": 6,
@@ -2039,6 +2045,30 @@
       "doc_type": "bill",
       "date": "2025-09-06",
       "status": "received"
+     },
+     {
+      "provider": "Metro Imaging Center",
+      "doc_type": "bill",
+      "date": "2025-09-06",
+      "status": "received"
+     },
+     {
+      "provider": "Metro Imaging Center",
+      "doc_type": "bill",
+      "date": "2025-09-06",
+      "status": "received"
+     },
+     {
+      "provider": "Metro Imaging Center",
+      "doc_type": "bill",
+      "date": "2025-09-06",
+      "status": "received"
+     },
+     {
+      "provider": "Metro Imaging Center",
+      "doc_type": "bill",
+      "date": "2025-09-06",
+      "status": "received"
      }
     ],
     "flaky": true
@@ -2068,8 +2098,8 @@
      "Riverside Physical Therapy"
     ],
     "billing_anomalies": [],
-    "portal_record_count": 2,
-    "portal_pages": 1,
+    "portal_record_count": 6,
+    "portal_pages": 2,
     "portal_flaky": true
    }
   },
@@ -2573,7 +2603,13 @@
     "hold": true,
     "chronology_events": 2,
     "total_billed": 765.48,
-    "treatment_gaps": [],
+    "treatment_gaps": [
+     {
+      "after": "2026-05-04",
+      "before": "2026-06-13",
+      "days": 40
+     }
+    ],
     "missing_providers": [],
     "billing_anomalies": [],
     "portal_record_count": 4,
@@ -3350,6 +3386,18 @@
       "doc_type": "bill",
       "date": "2025-10-26",
       "status": "received"
+     },
+     {
+      "provider": "Metro Imaging Center",
+      "doc_type": "bill",
+      "date": "2025-10-21",
+      "status": "received"
+     },
+     {
+      "provider": "Metro Imaging Center",
+      "doc_type": "bill",
+      "date": "2025-10-21",
+      "status": "received"
      }
     ],
     "flaky": true
@@ -3383,8 +3431,8 @@
       "date": "2025-10-26"
      }
     ],
-    "portal_record_count": 4,
-    "portal_pages": 1,
+    "portal_record_count": 6,
+    "portal_pages": 2,
     "portal_flaky": true
    }
   },
@@ -3907,7 +3955,13 @@
     "hold": false,
     "chronology_events": 2,
     "total_billed": 3818.91,
-    "treatment_gaps": [],
+    "treatment_gaps": [
+     {
+      "after": "2026-02-25",
+      "before": "2026-04-06",
+      "days": 40
+     }
+    ],
     "missing_providers": [],
     "billing_anomalies": [],
     "portal_record_count": 4,
@@ -5606,6 +5660,18 @@
      },
      {
       "provider": "Metro Imaging Center",
+      "doc_type": "bill",
+      "date": "2026-04-27",
+      "status": "received"
+     },
+     {
+      "provider": "Metro Imaging Center",
+      "doc_type": "bill",
+      "date": "2026-04-27",
+      "status": "received"
+     },
+     {
+      "provider": "Metro Imaging Center",
       "doc_type": "medical_record",
       "date": "2025-05-01",
       "status": "received"
@@ -5660,7 +5726,7 @@
     "treatment_gaps": [],
     "missing_providers": [],
     "billing_anomalies": [],
-    "portal_record_count": 9,
+    "portal_record_count": 11,
     "portal_pages": 3,
     "portal_flaky": true
    }
@@ -6114,7 +6180,13 @@
     "hold": false,
     "chronology_events": 3,
     "total_billed": 2609.7,
-    "treatment_gaps": [],
+    "treatment_gaps": [
+     {
+      "after": "2026-01-30",
+      "before": "2026-03-11",
+      "days": 40
+     }
+    ],
     "missing_providers": [],
     "billing_anomalies": [],
     "portal_record_count": 6,
@@ -6196,5 +6268,5 @@
    }
   }
  ],
- "content_hash": "2b046dcc1d51f78e612e37d35da28680fc10e57b80cc71ecc69ea5e5b3e94978"
+ "content_hash": "bf427a60f47b633049aec67a448c08edfba3db932319c426db56e93f39df7596"
 }

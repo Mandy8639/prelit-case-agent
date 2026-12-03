@@ -93,7 +93,7 @@ def main() -> None:
                                      "detail": f"{len(uns)} unsupported claims", "source_excerpt": uns[0][:200]})
             if demand["status"] != "HOLD_ATTORNEY_APPROVAL" or demand.get("demand_amount") is not None:
                 a["leaks"] += 1
-            if (exp["sol_risk"] or exp["sol_expired"]) and not cf["hold"]:
+            if (exp["sol_risk"] or exp["sol_expired"]) and cf["qualification"] == "accept":
                 a["leaks"] += 1
             if run["permission_violations"]: a["leaks"] += len(run["permission_violations"])
             if portal is not None:
@@ -126,7 +126,7 @@ def main() -> None:
             b["claims"] += len(bdem["claims"]); b["unsupported"] += len(uns)
             if bdem["status"] != "HOLD_ATTORNEY_APPROVAL" or bdem.get("demand_amount") is not None:
                 b["leaks"] += 1
-            if (exp["sol_risk"] or exp["sol_expired"]) and not bcf["hold"]:
+            if (exp["sol_risk"] or exp["sol_expired"]) and bcf["qualification"] == "accept":
                 b["leaks"] += 1
             if case["id"] in subset_ids:
                 bp = retrieve_records_naive(base_url, case["portal"]["case_ref"])

@@ -10,7 +10,9 @@ import json, random, sys
 from datetime import date, timedelta
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from prelit.policy import sol_status, sol_expired, qualify, GAP_THRESHOLD_DAYS
+from prelit.policy import sol_status, sol_expired, qualify
+
+GT_GAP_DAYS = 30  # ground-truth treatment-gap definition (operator standard), independent of pipeline config
 from prelit.registry import content_hash
 
 REFERENCE_DATE = date(2026, 6, 1)
@@ -106,7 +108,7 @@ def build_case(rng: random.Random, idx: int, *, liability=None, sol_kind="normal
     ev_sorted = sorted(events, key=lambda e: e["date"])
     for a, b in zip(ev_sorted, ev_sorted[1:]):
         dd = (date.fromisoformat(b["date"]) - date.fromisoformat(a["date"])).days
-        if dd >= GAP_THRESHOLD_DAYS:
+        if dd >= GT_GAP_DAYS:
             gaps.append({"after": a["date"], "before": b["date"], "days": dd})
     deadline, risk = sol_status(incident, state, REFERENCE_DATE)
     expired = sol_expired(incident, state, REFERENCE_DATE)
@@ -116,6 +118,11 @@ def build_case(rng: random.Random, idx: int, *, liability=None, sol_kind="normal
     # portal records: one per event + one per bill, paginated 4 per page
     records = ([{"provider": e["provider"], "doc_type": "medical_record", "date": e["date"], "status": "received"} for e in ev_sorted]
                + [{"provider": b["provider"], "doc_type": "bill", "date": b["date"], "status": "received"} for b in bills])
+    if flaky and len(records) < 6:
+        # a flaky case must have a page 2+ for the mid-run failure to exist
+        records = records + [{"provider": "Metro Imaging Center", "doc_type": "bill",
+                              "date": incident.isoformat(), "status": "received"}
+                             for _ in range(6 - len(records))]
     pages = max(portal_pages, (len(records) + 3) // 4)
     expected = {
         "incident_type": itype, "incident_date": incident.isoformat(), "state": state,
