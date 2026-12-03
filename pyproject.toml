@@ -7,7 +7,7 @@ name = "prelit-case-agent"
 version = "0.1.0"
 description = "Personal-injury pre-litigation case-workflow agent with an operator-fed eval flywheel. Fully synthetic data, deterministic stub mode at $0."
 requires-python = ">=3.11"
-dependencies = ["fastapi", "pydantic>=2", "pydantic-ai", "playwright", "uvicorn", "httpx"]
+dependencies = ["fastapi", "pydantic>=2", "pydantic-ai", "playwright", "uvicorn", "httpx", "fastmcp"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
