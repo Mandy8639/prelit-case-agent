@@ -4,7 +4,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 v1 = json.loads((ROOT / "eval" / "report_v1.json").read_text())
 v2 = json.loads((ROOT / "eval" / "report_v2.json").read_text())
+v3 = json.loads((ROOT / "eval" / "report_v3.json").read_text())
 fw = json.loads((ROOT / "eval" / "flywheel_log.json").read_text())
+e3 = v3["extension"]
+qs = e3["queue_scenarios"]
+scenario_rows = "\n".join(
+    f"| {d['case_id']} | {d['kind']} @ {d['stage']} | {'PASS' if d['passed'] else 'FAIL'} |"
+    for d in qs["details"])
 
 def table(rep):
     b, c = rep["baseline"], rep["candidate"]
@@ -63,6 +69,38 @@ The pipeline fix that came out of the review: gap threshold 45 -> 30 days.
 
 Gate on v2: PASS (see CI). The v1 failures are closed: candidate chronology
 flag accuracy on v2 is {v2['candidate']['chronology_flag_accuracy']}.
+
+Note on re-running v1 today: the committed v1 report is the historical
+pre-fix run (45-day gap threshold). Current code scores flag accuracy 1.0
+on v1 — the improvement is the flywheel fix itself; the committed report
+is kept as the record of what the flywheel reviewed.
+
+## Dataset v3 — {v3['cases']} scored cases + 3 queue scenarios, sha256 `{v3['dataset_hash']}`
+
+Dataset v3 is dataset v2 byte-identical (the same 64 scored cases) plus 3
+frozen scenarios for the execution-layer extension. The candidate now runs
+through the state-machine worker queue; every scored number is unchanged
+from v2 — the extension changed *how* stages execute, not what they
+compute, and the eval proves it.
+
+{table(v3)}
+
+### Extension checks (candidate, v3)
+
+| Check | Result |
+|---|---|
+| Jobs completed / dead-lettered on the scored set | {e3['jobs_completed']} / {e3['jobs_dead_lettered']} |
+| Stage effects applied (idempotency-keyed) | {e3['stage_effects_applied']} |
+| Stage retries on the scored set | {e3['stage_retries']} |
+| Trace completeness | {e3['trace_completeness']['checked']} stage traces checked, complete: {e3['trace_completeness']['complete']} |
+| Queue scenarios | {qs['passed']}/{qs['total']} passed |
+
+| Scenario case | Kind | Result |
+|---|---|---|
+{scenario_rows}
+
+Gate on v3: PASS (see CI) — the gate also fails on incomplete traces or a
+failed queue scenario.
 """
 (ROOT / "EVAL.md").write_text(md, encoding="utf-8")
 print("EVAL.md written")

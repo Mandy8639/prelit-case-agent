@@ -19,7 +19,8 @@ _cases: dict[str, dict] = {}
 def load_cases(dataset_path: str) -> None:
     raw = json.loads(Path(dataset_path).read_text(encoding="utf-8"))
     for c in raw["cases"]:
-        _cases[c["portal"]["case_ref"]] = c
+        if "portal" in c:  # dataset v3+ scenario cases carry no portal step
+            _cases[c["portal"]["case_ref"]] = c
 
 HTML = """<!DOCTYPE html><html><head><title>SIMULATED Provider Portal</title></head>
 <body><h1>SIMULATED Provider Portal</h1><p>Synthetic data only. Not a real portal.</p>

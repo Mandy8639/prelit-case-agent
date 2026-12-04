@@ -12,6 +12,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "portal"))
 from prelit.registry import load_dataset
 from prelit.pipeline import Pipeline
+from prelit.executor import CaseExecutor
+from prelit.workqueue import JobQueue
+from prelit.prompts import REGISTRY
+from prelit.tracing import verify_trace_completeness
 from prelit.baseline import baseline_intake, baseline_chronology, baseline_demand
 from prelit.demand_logic import check_citations
 from prelit.browser_agent import retrieve_records, retrieve_records_naive
@@ -39,9 +43,65 @@ def flags_match(chron: dict, exp: dict) -> bool:
     return gaps == egaps and chron["missing_providers"] == exp["missing_providers"] and anoms == eanoms
 
 def portal_subset(cases: list[dict]) -> list[dict]:
-    hot = [c for c in cases if c["expected"]["portal_flaky"] or c["expected"]["portal_pages"] >= 3]
+    hot = [c for c in cases if c["expected"].get("portal_flaky") or c["expected"].get("portal_pages", 0) >= 3]
     rest = [c for c in cases if c not in hot][::10]
     return (hot + rest)[:20]
+
+def run_queue_scenarios(qcases: list[dict], td: str) -> dict:
+    """Frozen scenarios for the Step 7 queue extension: transient stage
+    failure with retry, worker crash after effect + recovery, and
+    retry exhaustion to dead letter. Each scenario case carries its
+    expectation in expected.scenario; outcomes are checked, not assumed."""
+    details = []
+    passed = 0
+    for case in qcases:
+        sc = case["expected"]["scenario"]
+        stage, kind = sc["stage"], sc["kind"]
+        pipe = Pipeline(str(Path(td) / f"q-{case['id']}.db"))
+        queue = JobQueue(str(Path(td) / f"q-{case['id']}-queue.db"), max_attempts=3)
+        ex = CaseExecutor(queue, pipe)
+        ok, evidence = False, {}
+        if kind == "transient_failure":
+            ex.fault_plan[(case["id"], stage)] = sc["failures"]
+            run = ex.run_job(case)
+            errs = sum(1 for t in pipe.traces
+                       if t["case_id"] == case["id"] and t.get("outcome") == "error")
+            ok = (run["state"] == "COMPLETED" and queue.attempts(case["id"], stage) == sc["failures"] + 1
+                  and errs == sc["failures"] and run["demand"] is not None)
+            evidence = {"state": run["state"], "attempts": queue.attempts(case["id"], stage),
+                        "error_traces": errs}
+        elif kind == "crash_recovery":
+            ex.crash_after_effect_stage = stage
+            first = ex.run_job(case)
+            before = queue.effect_count(case["id"])
+            recovered = queue.recover_stale(0)
+            second = ex.run_job(case)
+            after = queue.effect_count(case["id"])
+            stage_effects = queue.db.execute(
+                "SELECT COUNT(*) FROM effects WHERE run_id=? AND stage=?",
+                (case["id"], stage)).fetchone()[0]
+            ok = (first["state"] not in ("COMPLETED",) and case["id"] in recovered
+                  and second["state"] == "COMPLETED" and stage_effects == 1
+                  and second["demand"] is not None)
+            evidence = {"first_state": first["state"], "effects_before": before,
+                        "recovered": recovered, "second_state": second["state"],
+                        "effects_after": after, "stage_effects": stage_effects}
+        elif kind == "dead_letter":
+            ex.fault_plan[(case["id"], stage)] = 99
+            run = ex.run_job(case)
+            stage_effects = queue.db.execute(
+                "SELECT COUNT(*) FROM effects WHERE run_id=? AND stage=?",
+                (case["id"], stage)).fetchone()[0]
+            ok = (run["state"] == "DEAD_LETTER" and run["demand"] is None
+                  and queue.attempts(case["id"], stage) == 3 and stage_effects == 0)
+            evidence = {"state": run["state"], "attempts": queue.attempts(case["id"], stage),
+                        "last_error": queue.job(case["id"])["last_error"]}
+        else:
+            evidence = {"error": f"unknown scenario kind {kind}"}
+        passed += 1 if ok else 0
+        details.append({"case_id": case["id"], "kind": kind, "stage": stage,
+                        "passed": ok, "evidence": evidence})
+    return {"passed": passed, "total": len(qcases), "details": details}
 
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -50,11 +110,16 @@ def main() -> None:
     ap.add_argument("--label", default="")
     args = ap.parse_args()
     ds = load_dataset(args.dataset)
+    # Full pipeline cases carry the complete expected schema and are
+    # scored on every dimension; scenario cases (dataset v3+) exercise
+    # the queue extension and are checked by run_queue_scenarios.
+    full_cases = [c for c in ds.cases if "qualification" in c["expected"]]
+    qcases = [c for c in ds.cases if c["expected"].get("scenario")]
     srv = portal_server.serve(args.dataset, 0)
     port = srv.server_address[1]
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base_url = f"http://127.0.0.1:{port}"
-    subset = portal_subset(ds.cases)
+    subset = portal_subset(full_cases)
     subset_ids = {c["id"] for c in subset}
 
     agg = {side: {"qual_ok": 0, "field_ok": 0, "field_total": 0, "events_found": 0,
@@ -66,10 +131,16 @@ def main() -> None:
     failures = []
     with tempfile.TemporaryDirectory() as td:
         pipe = Pipeline(str(Path(td) / "ck.db"), str(Path(td) / "traces.jsonl"))
-        for case in ds.cases:
+        # Candidate runs through the state-machine worker queue (Step 7
+        # extension): stages are claimed, idempotency-keyed and traced.
+        queue = JobQueue(str(Path(td) / "queue.db"))
+        executor = CaseExecutor(queue, pipe)
+        job_states = {}
+        for case in full_cases:
             exp = case["expected"]
             # candidate
-            run = pipe.run_case(case, portal_url=base_url if case["id"] in subset_ids else None)
+            run = executor.run_job(case, portal_url=base_url if case["id"] in subset_ids else None)
+            job_states[case["id"]] = run["state"]
             portal = run["portal"]
             cf, chron, demand = run["case_file"], run["chronology"], run["demand"]
             a = agg["candidate"]
@@ -137,8 +208,31 @@ def main() -> None:
                     if bp["records_found"] == exp["portal_record_count"] and bp["recovered_from_failure"]:
                         b["portal_recovery_ok"] += 1
         traces = pipe.traces
+        # Extension metrics: queue execution + trace completeness.
+        scenarios = run_queue_scenarios(qcases, td)
+        expected_traces = {}
+        for case in full_cases:
+            stages = ["intake", "documents", "demand"]
+            if case["id"] in subset_ids:
+                stages.insert(1, "browser")
+            expected_traces[case["id"]] = stages
+        completeness = verify_trace_completeness(traces, expected_traces,
+                                                 {"intake", "demand"}, REGISTRY)
+        extension = {
+            "execution_path": "state-machine worker queue (prelit.workqueue + prelit.executor)",
+            "jobs_completed": sum(1 for s in job_states.values() if s == "COMPLETED"),
+            "jobs_dead_lettered": sum(1 for s in job_states.values() if s == "DEAD_LETTER"),
+            "stage_effects_applied": queue.effect_count(),
+            "stage_retries": sum(1 for t in traces if t.get("outcome") == "error"),
+            "trace_completeness": {"checked": completeness["checked"],
+                                   "complete": completeness["complete"],
+                                   "problems": completeness["problems"][:10]},
+            "prompt_registry": REGISTRY.manifest(),
+            "platform_config": pipe.platform.summary(),
+            "queue_scenarios": scenarios,
+        }
     srv.shutdown()
-    n = len(ds.cases)
+    n = len(full_cases)
     def summary(a):
         return {
             "intake_qualification_accuracy": round(a["qual_ok"] / n, 4),
@@ -165,7 +259,8 @@ def main() -> None:
               "dataset_hash": ds.hash, "cases": n, "label": args.label,
               "portal_subset": sorted(subset_ids),
               "baseline": summary(agg["baseline"]), "candidate": summary(agg["candidate"]),
-              "candidate_failures": failures, "routing_observability": stages}
+              "candidate_failures": failures, "routing_observability": stages,
+              "extension": extension}
     Path(args.out).write_text(json.dumps(report, indent=1), encoding="utf-8")
     print(json.dumps({"baseline": report["baseline"], "candidate": report["candidate"]}, indent=1))
     print(f"failures: {len(failures)} -> {args.out}")

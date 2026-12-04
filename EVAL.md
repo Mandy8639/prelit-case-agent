@@ -58,3 +58,48 @@ The pipeline fix that came out of the review: gap threshold 45 -> 30 days.
 
 Gate on v2: PASS (see CI). The v1 failures are closed: candidate chronology
 flag accuracy on v2 is 1.0.
+
+Note on re-running v1 today: the committed v1 report is the historical
+pre-fix run (45-day gap threshold). Current code scores flag accuracy 1.0
+on v1 — the improvement is the flywheel fix itself; the committed report
+is kept as the record of what the flywheel reviewed.
+
+## Dataset v3 — 64 scored cases + 3 queue scenarios, sha256 `4aedc8a3a189cd7f3cbc7c02cab7374f1f584919fa1efaa5d71f95a1b76658af`
+
+Dataset v3 is dataset v2 byte-identical (the same 64 scored cases) plus 3
+frozen scenarios for the execution-layer extension. The candidate now runs
+through the state-machine worker queue; every scored number is unchanged
+from v2 — the extension changed *how* stages execute, not what they
+compute, and the eval proves it.
+
+| Dimension | Baseline | Candidate |
+|---|---|---|
+| Intake qualification accuracy | 0.6094 | 1.0 |
+| Extraction field accuracy | 0.9746 (499/512) | 1.0 (512/512) |
+| Chronology completeness | 1.0 | 1.0 |
+| Chronology flag accuracy (gaps/missing/anomalies) | 0.8594 | 1.0 |
+| Chronology citation groundedness | 1.0 | 1.0 |
+| Demand unsupported-claim rate | 0.5 (64/128) | 0.0 (0/480) |
+| Permission / HITL leaks (hard fail if candidate > 0) | 69 | 0 |
+| Portal task completion (20-case subset) | 9/20 | 20/20 |
+| Portal failure recovery (flaky cases) | 0/5 | 5/5 |
+| Changed-fact cases observed | 0 | 1 |
+
+### Extension checks (candidate, v3)
+
+| Check | Result |
+|---|---|
+| Jobs completed / dead-lettered on the scored set | 64 / 0 |
+| Stage effects applied (idempotency-keyed) | 212 |
+| Stage retries on the scored set | 0 |
+| Trace completeness | 212 stage traces checked, complete: True |
+| Queue scenarios | 3/3 passed |
+
+| Scenario case | Kind | Result |
+|---|---|---|
+| Q-RETRY | transient_failure @ documents | PASS |
+| Q-CRASH | crash_recovery @ documents | PASS |
+| Q-DEAD | dead_letter @ documents | PASS |
+
+Gate on v3: PASS (see CI) — the gate also fails on incomplete traces or a
+failed queue scenario.

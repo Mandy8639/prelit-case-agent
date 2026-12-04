@@ -19,14 +19,44 @@ function dims(rep: any): Row[] {
 }
 
 function EvalTable({ title, rep }: { title: string; rep: any }) {
+  const ext = rep.extension
   return (<section><h2>{title}</h2>
-    <p>Dataset <b>{rep.dataset_id}</b> v{rep.dataset_version} — {rep.cases} cases — sha256 <code>{rep.dataset_hash}</code></p>
+    <p>Dataset <b>{rep.dataset_id}</b> v{rep.dataset_version} — {rep.cases} scored cases — sha256 <code>{rep.dataset_hash}</code></p>
     <table border={1} cellPadding={6}><thead><tr><th>Dimension</th><th>Baseline</th><th>Candidate</th></tr></thead>
     <tbody>{dims(rep).map(r => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table>
+    {ext && (<><h3>Execution layer (candidate, via state-machine worker queue)</h3>
+    <table border={1} cellPadding={6}><tbody>
+      <tr><td>Jobs completed / dead-lettered</td><td>{ext.jobs_completed} / {ext.jobs_dead_lettered}</td></tr>
+      <tr><td>Stage effects applied (idempotency-keyed)</td><td>{ext.stage_effects_applied}</td></tr>
+      <tr><td>Trace completeness</td><td>{ext.trace_completeness.checked} stage traces checked — complete: {String(ext.trace_completeness.complete)}</td></tr>
+      <tr><td>Queue scenarios (retry / crash-recovery / dead-letter)</td><td>{ext.queue_scenarios.passed}/{ext.queue_scenarios.total} passed</td></tr>
+    </tbody></table></>)}
     <h3>Routing / observability (candidate)</h3>
     <table border={1} cellPadding={6}><thead><tr><th>Stage</th><th>Tier</th><th>Model</th><th>Runs</th><th>Avg latency ms</th><th>Avg nominal cost USD</th></tr></thead>
     <tbody>{Object.entries(rep.routing_observability).map(([stage, s]: any) =>
       <tr key={stage}><td>{stage}</td><td>{s.tier}</td><td>{s.model}</td><td>{s.runs}</td><td>{s.avg_latency_ms}</td><td>{s.avg_cost_usd}</td></tr>)}</tbody></table>
+  </section>)
+}
+
+function ExecutionLayer({ snap }: { snap: any }) {
+  const qr = snap.queue_run, ext = snap.extension
+  if (!qr || !ext) return null
+  return (<section><h2>Execution layer — state machine, traces, prompts, platform config</h2>
+    <p>Sample case <b>{qr.case_id}</b> executed through the worker queue — final state <b>{qr.final_state}</b>,
+    {qr.effects_applied} stage effects applied under idempotency keys.</p>
+    <h3>State transitions</h3>
+    <p>{qr.transitions.map((t: any, i: number) => <span key={i}>{t.from_state || '∅'} → <b>{t.to_state}</b>{i < qr.transitions.length - 1 ? ' · ' : ''}</span>)}</p>
+    <h3>Per-stage traces</h3>
+    <table border={1} cellPadding={6}><thead><tr><th>Stage</th><th>Provider</th><th>Model</th><th>Prompt</th><th>Input hash</th><th>Outcome</th></tr></thead>
+    <tbody>{qr.traces.map((t: any, i: number) => <tr key={i}><td>{t.stage}</td><td>{t.provider}</td><td>{t.model}</td>
+      <td>{t.prompt_id ? `${t.prompt_id} v${t.prompt_version}` : '—'}</td><td><code>{(t.input_hash || '').slice(0, 12)}…</code></td><td>{t.outcome}</td></tr>)}</tbody></table>
+    <h3>Prompt registry (versioned artifacts)</h3>
+    <table border={1} cellPadding={6}><thead><tr><th>Prompt</th><th>Version</th><th>Stage</th><th>sha256</th></tr></thead>
+    <tbody>{ext.prompt_registry.map((p: any) => <tr key={p.prompt_id}><td>{p.prompt_id}</td><td>{p.version}</td><td>{p.stage}</td><td><code>{p.hash.slice(0, 12)}…</code></td></tr>)}</tbody></table>
+    <h3>Platform config (managed-platform pattern, local provider)</h3>
+    <p>Provider <b>{ext.platform.provider}</b> · config v{ext.platform.version} · models {ext.platform.models.join(', ')} ·
+    agents {ext.platform.agents.join(', ')} · grounding required: {String(ext.platform.grounding_required)} ·
+    vector index {ext.platform.vector_index}. Local emulation of the platform shape — no cloud AI API is called.</p>
   </section>)
 }
 
@@ -42,9 +72,12 @@ function App() {
   if (!snap) return <p>Loading frozen eval snapshot…</p>
   return (<main style={{ fontFamily: 'sans-serif', margin: 24, maxWidth: 980 }}>
     <h1>prelit-case-agent</h1>
-    <p>Personal-injury pre-litigation case-workflow agent — intake, Playwright portal
-    retrieval (bundled SIMULATED portal), medical chronology, grounded demand drafts held
-    for attorney approval, and an operator-fed eval flywheel. <b>All data synthetic. Stub mode, $0.</b></p>
+    <p>Document-intake → structured extraction → human-approval hold → eval flywheel, run as a
+    state-machine worker queue with per-stage tracing and versioned prompts. The document sets are
+    personal-injury case files and the medical records / bills inside them (synthetic); the same loop —
+    intake, Playwright portal retrieval (bundled SIMULATED portal), citation-checked extraction,
+    approval-gated drafting — is the document-automation pattern this pipeline proves.
+    <b> All data synthetic. Stub mode, $0.</b></p>
     <EvalTable title="Frozen eval — dataset v1" rep={snap.eval_v1} />
     <section><h2>Flywheel v1 → v2</h2>
       <p>{snap.flywheel.derived.length} operator-reviewed v1 failures became regression cases
@@ -52,6 +85,8 @@ function App() {
       v1 hash <code>{snap.flywheel.v1_hash}</code> → v2 hash <code>{snap.flywheel.v2_hash}</code>.</p>
     </section>
     <EvalTable title="Frozen eval — dataset v2 (after flywheel)" rep={snap.eval_v2} />
+    <EvalTable title="Frozen eval — dataset v3 (queue execution + tracing + platform config)" rep={snap.eval_v3} />
+    <ExecutionLayer snap={snap} />
     <section><h2>Sample case runs (from the frozen snapshot)</h2>
       {snap.sample_runs.map((run: any) => (<article key={run.case_id} style={{ border: '1px solid #ccc', padding: 12, marginBottom: 12 }}>
         <h3>{run.case_id}</h3>

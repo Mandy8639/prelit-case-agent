@@ -22,11 +22,27 @@ def health():
 @app.get("/api/eval")
 def eval_report():
     out = {}
-    for name in ("report_v1.json", "report_v2.json"):
+    for name in ("report_v1.json", "report_v2.json", "report_v3.json"):
         p = ROOT / "eval" / name
         if p.exists():
             out[name.replace("report_", "").replace(".json", "")] = json.loads(p.read_text())
     return out
+
+@app.get("/api/prompts")
+def prompts():
+    from .prompts import REGISTRY
+    return {"prompts": REGISTRY.manifest()}
+
+@app.get("/api/platform")
+def platform():
+    from .platform_config import default_config
+    cfg = default_config()
+    return {**cfg.summary(), "safety": cfg.safety, "quotas": cfg.quotas,
+            "models_detail": {mid: {"endpoint": m.endpoint, "tier": m.tier,
+                                    "capabilities": m.capabilities, "quota": m.quota}
+                              for mid, m in cfg.models.items()},
+            "note": "Local emulation of the managed-platform config pattern; "
+                    "no cloud AI API is called."}
 
 @app.get("/api/cases")
 def cases():

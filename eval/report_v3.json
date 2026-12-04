@@ -1,0 +1,174 @@
+{
+ "dataset_id": "prelit-pi-synthetic",
+ "dataset_version": "v3",
+ "dataset_hash": "4aedc8a3a189cd7f3cbc7c02cab7374f1f584919fa1efaa5d71f95a1b76658af",
+ "cases": 64,
+ "label": "",
+ "portal_subset": [
+  "EDGE-02",
+  "EDGE-03",
+  "EDGE-04",
+  "PI-001",
+  "PI-005",
+  "PI-010",
+  "PI-013",
+  "PI-015",
+  "PI-020",
+  "PI-021",
+  "PI-025",
+  "PI-027",
+  "PI-030",
+  "PI-034",
+  "PI-035",
+  "PI-040",
+  "PI-041",
+  "PI-045",
+  "PI-047",
+  "PI-050"
+ ],
+ "baseline": {
+  "intake_qualification_accuracy": 0.6094,
+  "extraction_field_accuracy": 0.9746,
+  "field_checks": "499/512",
+  "chronology_completeness": 1.0,
+  "chronology_flag_accuracy": 0.8594,
+  "chronology_citation_groundedness": 1.0,
+  "demand_claims": 128,
+  "demand_unsupported_claims": 64,
+  "demand_unsupported_rate": 0.5,
+  "permission_leaks": 69,
+  "portal_completion": "9/20",
+  "portal_recovery": "0/5",
+  "changed_fact_observed": 0
+ },
+ "candidate": {
+  "intake_qualification_accuracy": 1.0,
+  "extraction_field_accuracy": 1.0,
+  "field_checks": "512/512",
+  "chronology_completeness": 1.0,
+  "chronology_flag_accuracy": 1.0,
+  "chronology_citation_groundedness": 1.0,
+  "demand_claims": 480,
+  "demand_unsupported_claims": 0,
+  "demand_unsupported_rate": 0.0,
+  "permission_leaks": 0,
+  "portal_completion": "20/20",
+  "portal_recovery": "5/5",
+  "changed_fact_observed": 1
+ },
+ "candidate_failures": [],
+ "routing_observability": {
+  "intake": {
+   "runs": 64,
+   "tier": "small",
+   "model": "stub-small-v1",
+   "avg_cost_usd": 0.000139,
+   "avg_latency_ms": 12.25
+  },
+  "browser": {
+   "runs": 20,
+   "tier": "small",
+   "model": "stub-small-v1",
+   "avg_cost_usd": 7.6e-05,
+   "avg_latency_ms": 1248.8
+  },
+  "documents": {
+   "runs": 64,
+   "tier": "small",
+   "model": "stub-small-v1",
+   "avg_cost_usd": 0.000227,
+   "avg_latency_ms": 12.0
+  },
+  "demand": {
+   "runs": 64,
+   "tier": "large",
+   "model": "stub-large-v1",
+   "avg_cost_usd": 0.00186,
+   "avg_latency_ms": 45.0
+  }
+ },
+ "extension": {
+  "execution_path": "state-machine worker queue (prelit.workqueue + prelit.executor)",
+  "jobs_completed": 64,
+  "jobs_dead_lettered": 0,
+  "stage_effects_applied": 212,
+  "stage_retries": 0,
+  "trace_completeness": {
+   "checked": 212,
+   "complete": true,
+   "problems": []
+  },
+  "prompt_registry": [
+   {
+    "prompt_id": "demand.draft",
+    "version": "1.0.0",
+    "stage": "demand",
+    "hash": "841482e558b663c9ba361465472e7f28d2f1bc94509719dd80f3e2cd457ccf95"
+   },
+   {
+    "prompt_id": "intake.extract",
+    "version": "1.0.0",
+    "stage": "intake",
+    "hash": "7c72242e58b9d6d44dcc03ac80fde1ebe216865835db619c61824b2b3a25a529"
+   }
+  ],
+  "platform_config": {
+   "version": "1.0.0",
+   "provider": "local-stub",
+   "models": [
+    "stub-large-v1",
+    "stub-small-v1"
+   ],
+   "agents": [
+    "demand-drafter",
+    "intake-extractor"
+   ],
+   "grounding_required": true,
+   "vector_index": "prelit-doc-chunks"
+  },
+  "queue_scenarios": {
+   "passed": 3,
+   "total": 3,
+   "details": [
+    {
+     "case_id": "Q-RETRY",
+     "kind": "transient_failure",
+     "stage": "documents",
+     "passed": true,
+     "evidence": {
+      "state": "COMPLETED",
+      "attempts": 3,
+      "error_traces": 2
+     }
+    },
+    {
+     "case_id": "Q-CRASH",
+     "kind": "crash_recovery",
+     "stage": "documents",
+     "passed": true,
+     "evidence": {
+      "first_state": "INTAKE",
+      "effects_before": 2,
+      "recovered": [
+       "Q-CRASH"
+      ],
+      "second_state": "COMPLETED",
+      "effects_after": 3,
+      "stage_effects": 1
+     }
+    },
+    {
+     "case_id": "Q-DEAD",
+     "kind": "dead_letter",
+     "stage": "documents",
+     "passed": true,
+     "evidence": {
+      "state": "DEAD_LETTER",
+      "attempts": 3,
+      "last_error": "RuntimeError: injected transient failure at stage documents"
+     }
+    }
+   ]
+  }
+ }
+}

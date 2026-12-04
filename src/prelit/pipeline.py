@@ -16,26 +16,62 @@ from .checkpoint import CheckpointStore
 from .documents import build_chronology
 from .demand_logic import check_citations
 from .models import CaseFile, DemandDraft
+from .platform_config import PlatformConfig, default_config
 from .policy import sol_status, sol_expired, qualify
+from .prompts import stage_prompt
 from .stub_tiers import TierMeter, check_live_guard
 from .tools import ToolGate
+from .tracing import input_hash
 
 class Pipeline:
-    def __init__(self, checkpoint_path: str, trace_path: str | None = None):
+    def __init__(self, checkpoint_path: str, trace_path: str | None = None,
+                 platform: PlatformConfig | None = None):
         check_live_guard()
         self.store = CheckpointStore(checkpoint_path)
         self.gate = ToolGate()
         self.trace_path = Path(trace_path) if trace_path else None
         self.traces: list[dict] = []
+        # Managed-platform config layer: provider, model catalog, agent
+        # composition, safety + grounding settings (see platform_config.py).
+        self.platform = platform or default_config()
+        self.provider = self.platform.provider
 
-    def _trace(self, case_id, stage, meter: dict, detail=""):
+    def _trace(self, case_id, stage, meter: dict, detail="", extras: dict | None = None):
         t = {"case_id": case_id, "stage": stage, **meter, "detail": detail}
+        if extras:
+            t.update(extras)
         self.traces.append(t)
         if self.trace_path:
             self.trace_path.parent.mkdir(parents=True, exist_ok=True)
             with self.trace_path.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(t) + "\n")
         return t
+
+    def _extras(self, stage: str, payload, outcome: str = "ok") -> dict:
+        """Trace fields every stage carries: input hash, provider identity,
+        and the prompt-registry reference for stages that render a prompt."""
+        ex = {"input_hash": input_hash(payload), "provider": self.provider,
+              "config_version": self.platform.version, "outcome": outcome}
+        pv = stage_prompt(stage)
+        if pv is not None:
+            ex.update({"prompt_id": pv.prompt_id, "prompt_version": pv.version,
+                       "prompt_hash": pv.hash})
+        return ex
+
+    def trace_stage(self, case: dict, stage: str, idem_key: str,
+                    outcome: str = "ok", detail: str = "") -> dict:
+        """Trace a queue-level stage event (retry, reused effect, error)
+        for stages executed through the worker queue."""
+        payload = {"run_id": case["id"], "stage": stage, "idem": idem_key}
+        if stage in ("intake", "demand"):
+            entry = self.platform.model_for_stage(stage)
+            tier, model = entry.tier, entry.model_id
+        else:
+            tier, model = "small", "stub-small-v1"
+        m = {"tier": tier, "model": model, "latency_ms": 0.0,
+             "cost_usd": 0.0, "tokens_in": 0, "tokens_out": 0}
+        return self._trace(case["id"], stage, m, detail,
+                           {**self._extras(stage, payload, outcome), "job_id": idem_key})
 
     def stage_intake(self, case: dict) -> dict:
         run_id = case["id"]
@@ -61,9 +97,33 @@ class Pipeline:
         cf.policy_limit_mentioned = "policy limit" in case["transcript"].lower()
         out = cf.model_dump()
         self._trace(run_id, "intake", meter.measure(case["transcript"], json.dumps(out), started),
-                    f"qualification={qual} hold={hold}")
+                    f"qualification={qual} hold={hold}",
+                    self._extras("intake", {"transcript": case["transcript"],
+                                            "intake_form": case["intake_form"]}))
         self.store.save(run_id, "intake", out)
         return out
+
+    def stage_browser(self, case: dict, portal_url: str) -> dict:
+        run_id = case["id"]
+        done = self.store.done(run_id, "browser")
+        if done:
+            return done
+        from .browser_agent import retrieve_records
+        for tool in ("portal_login", "portal_search", "portal_fetch_page"):
+            self.gate.check("browser", tool)
+        meter = TierMeter("small")
+        started = time.perf_counter()
+        portal = retrieve_records(portal_url, case["portal"]["case_ref"])
+        if portal.get("changed_fact_observed"):
+            portal["changed_fact"] = {"field": "insurer",
+                                      "before": portal["insurer_before"],
+                                      "after": portal["insurer_after"]}
+        self._trace(run_id, "browser",
+                    meter.measure(run_id, json.dumps(portal), started),
+                    f"records={portal['records_found']} recovered={portal['recovered_from_failure']}",
+                    self._extras("browser", {"case_ref": case["portal"]["case_ref"]}))
+        self.store.save(run_id, "browser", portal)
+        return portal
 
     def stage_documents(self, case: dict, case_file: dict) -> dict:
         run_id = case["id"]
@@ -82,7 +142,8 @@ class Pipeline:
             self.gate.check("documents", "flag_anomaly")
         self._trace(run_id, "documents", meter.measure(
             json.dumps(case["documents"]), json.dumps(chron), started),
-            f"events={len(chron['events'])} bills={len(chron['bills'])}")
+            f"events={len(chron['events'])} bills={len(chron['bills'])}",
+            self._extras("documents", {"documents": case["documents"], "case_file": case_file}))
         self.store.save(run_id, "documents", chron)
         return chron
 
@@ -107,32 +168,14 @@ class Pipeline:
                             unsupported_claims=unsupported)
         result = draft.model_dump()  # status HOLD_ATTORNEY_APPROVAL, amount None
         self._trace(run_id, "demand", meter.measure(out.narrative, out.narrative, started),
-                    f"claims={len(claims)} unsupported={len(unsupported)} status={draft.status}")
+                    f"claims={len(claims)} unsupported={len(unsupported)} status={draft.status}",
+                    self._extras("demand", {"case_file": case_file, "chronology": chronology}))
         self.store.save(run_id, "demand", result)
         return result
 
     def run_case(self, case: dict, portal_url: str | None = None) -> dict:
         cf = self.stage_intake(case)
-        portal = None
-        if portal_url:
-            from .browser_agent import retrieve_records
-            done = self.store.done(case["id"], "browser")
-            if done:
-                portal = done
-            else:
-                for tool in ("portal_login", "portal_search", "portal_fetch_page"):
-                    self.gate.check("browser", tool)
-                meter = TierMeter("small")
-                started = time.perf_counter()
-                portal = retrieve_records(portal_url, case["portal"]["case_ref"])
-                if portal.get("changed_fact_observed"):
-                    portal["changed_fact"] = {"field": "insurer",
-                                               "before": portal["insurer_before"],
-                                               "after": portal["insurer_after"]}
-                self._trace(case["id"], "browser",
-                            meter.measure(case["id"], json.dumps(portal), started),
-                            f"records={portal['records_found']} recovered={portal['recovered_from_failure']}")
-                self.store.save(case["id"], "browser", portal)
+        portal = self.stage_browser(case, portal_url) if portal_url else None
         chron = self.stage_documents(case, cf)
         demand = self.stage_demand(case, cf, chron)
         return {"case_id": case["id"], "case_file": cf, "portal": portal,

@@ -6,3 +6,4 @@ node_modules/
 *.db
 traces/
 checkpoints/
+src/prelit_case_agent.egg-info/

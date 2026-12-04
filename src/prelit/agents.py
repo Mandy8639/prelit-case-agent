@@ -15,6 +15,12 @@ from pydantic_ai.models.function import FunctionModel
 
 from .extract import extract_fields, parse_payload
 from .demand_logic import build_demand_claims
+from .prompts import REGISTRY
+
+# Prompt text lives in the versioned prompt registry (prelit.prompts);
+# the agents render the current registered version of their artifact.
+_INTAKE_PROMPT = REGISTRY.get("intake.extract")
+_DEMAND_PROMPT = REGISTRY.get("demand.draft")
 
 class IntakeExtraction(BaseModel):
     incident_type: str = ""
@@ -53,12 +59,12 @@ def _demand_stub(messages, info) -> ModelResponse:
 intake_agent = Agent(
     FunctionModel(_intake_stub, model_name="stub-small-v1"),
     output_type=IntakeExtraction,
-    instructions="Extract a structured PI case file from the intake transcript and form JSON.",
+    instructions=_INTAKE_PROMPT.text,
 )
 demand_agent = Agent(
     FunctionModel(_demand_stub, model_name="stub-large-v1"),
     output_type=DemandOutput,
-    instructions="Draft a demand narrative using ONLY the supplied chronology and bills; cite every claim.",
+    instructions=_DEMAND_PROMPT.text,
 )
 
 def run_intake_agent(transcript: str, form: dict) -> IntakeExtraction:

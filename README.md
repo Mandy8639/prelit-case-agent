@@ -51,6 +51,44 @@ available under `/api/eval`.
 Checkpoint/resume per stage follows the durable-agent-workflows pattern
 (SQLite checkpoint store; a resumed run never re-runs a checkpointed stage).
 
+## Execution layer (extension)
+
+The pipeline stages also run as jobs in an explicit **state machine +
+worker queue** (`src/prelit/workqueue.py`, `src/prelit/executor.py`):
+
+- **State machine** — a job's state names its last completed stage
+  (QUEUED → INTAKE → BROWSER → DOCUMENTS → COMPLETED); illegal
+  transitions raise instead of corrupting the run.
+- **Retries + dead letter** — a failing stage retries up to a recorded
+  attempt budget, then the job dead-letters with the last error attached.
+- **Exactly-once stage effects** — every stage execution is keyed by an
+  idempotency key (run + stage + sha256 of the stage input); a worker
+  that crashes after applying an effect but before recording completion
+  is recovered by re-claiming the stage, which adopts the recorded
+  effect instead of re-executing. Frozen proof: dataset v3 scenarios
+  Q-RETRY (transient failure ×2 → completes on attempt 3), Q-CRASH
+  (crash after effect → recovered, stage effect count stays 1), Q-DEAD
+  (retries exhausted → DEAD_LETTER, no downstream stage runs).
+- **Per-stage tracing** (`src/prelit/tracing.py`) — every stage emits a
+  trace record with the sha256 of its input, the provider/model/config
+  identity, latency/cost accounting, and — for prompt stages — the exact
+  prompt artifact reference. The v3 eval verifies trace completeness:
+  exactly one successful, fully-attributed trace per stage per case
+  (212/212 on the scored set).
+- **Prompt-version registry** (`src/prelit/prompts.py`) — prompts are
+  versioned repo artifacts with content hashes; re-registering a version
+  with different text raises (the dataset registry's immutability rule
+  applied to prompts). Agents render the registered current version.
+- **Platform config layer** (`src/prelit/platform_config.py`,
+  `config/platform.json`) — the managed-platform *shape* as data: a
+  model catalog (endpoint, capabilities, quotas), agent composition
+  (model + prompt + tools per stage), safety thresholds, a grounding
+  requirement, and a vector-index config — validated on load. The only
+  provider implemented is `local-stub` (the deterministic tiers above).
+  This emulates how a managed platform like Vertex AI is *consumed*
+  (configuration over wiring); **no GCP/Vertex API is called and no
+  Vertex AI production use is claimed** — see Honest non-coverage.
+
 ## Stack — what is actually in the code
 
 - **Pydantic AI** — real `pydantic_ai.Agent` objects (`src/prelit/agents.py`)
@@ -79,9 +117,10 @@ Checkpoint/resume per stage follows the durable-agent-workflows pattern
 ```bash
 python -m venv .venv && .venv/bin/pip install -e .
 .venv/bin/python -m playwright install chromium
-.venv/bin/python -m pytest tests/ -q            # 13 tests incl. real Playwright runs
+.venv/bin/python -m pytest tests/ -q            # 32 tests incl. real Playwright runs
 .venv/bin/python eval/run_eval.py --dataset data/dataset_v1.json --out eval/report_v1.json
-.venv/bin/python eval/gate.py eval/report_v2.json
+.venv/bin/python eval/run_eval.py --dataset data/dataset_v3.json --out eval/report_v3.json
+.venv/bin/python eval/gate.py eval/report_v3.json
 .venv/bin/uvicorn prelit.api:app --app-dir src  # API on :8000
 cd frontend && npm install && npm run build     # dashboard -> ../docs
 ```
@@ -118,6 +157,15 @@ scores flag accuracy 1.0 with 0 leaks and 0 unsupported claims; both gates
 PASS. Full tables, routing numbers, and failure traces: `EVAL.md`,
 `eval/report_v1.json`, `eval/report_v2.json`.
 
+Dataset v3 (sha256
+`4aedc8a3a189cd7f3cbc7c02cab7374f1f584919fa1efaa5d71f95a1b76658af`) is v2
+byte-identical on the scored cases, plus 3 frozen queue scenarios. On v3
+the candidate executes through the state-machine worker queue and every
+scored number is unchanged from v2 (512/512 fields, flag accuracy 1.0, 0
+unsupported, 0 leaks, portal 20/20 + 5/5); the extension checks pass:
+64/64 jobs completed, 212 stage effects, trace completeness 212/212,
+queue scenarios 3/3. Gate PASS. See `EVAL.md`, `eval/report_v3.json`.
+
 ## Honest non-coverage
 
 - **Real telephony / streaming voice** — intake is transcript-only; no live
@@ -125,6 +173,27 @@ PASS. Full tables, routing numbers, and failure traces: `EVAL.md`,
 - **Temporal** — checkpointing is hand-rolled (SQLite), named as such.
 - **Django** — the backend is FastAPI.
 - **AWS** — no AWS deployment; the demo is GitHub Pages + local runs.
+- **GCP / Vertex AI** — the platform config layer emulates the
+  managed-platform shape locally (model catalog, agent composition,
+  safety settings, vector-index config). No Google Cloud service, Vertex
+  AI API, or cloud SDK is used anywhere in this repo; nothing here is
+  GCP production experience.
+- **UiPath / Document AI / Gemini Studio** — never used. The document
+  intelligence here is this repo's own structured extraction over
+  synthetic documents, and the portal automation is Playwright against
+  the bundled simulated portal.
+- **Message brokers (Pub/Sub / Redis / RabbitMQ)** — the worker queue is
+  SQLite-backed, in-process, single-host. It implements the
+  queue/state-machine semantics (claim, retry, dead-letter, idempotent
+  effects) without any broker, and claims none.
+- **LangSmith / OpenTelemetry / Arize Phoenix** — not used. Observability
+  is this repo's own per-stage trace records (input hashes, prompt
+  versions, provider identity), exported as JSONL.
+- **GitLab / MySQL** — version control here is GitHub; the stores are
+  SQLite. (The author's Text-to-SQL project covers PostgreSQL/pgvector.)
+- **Production healthcare employment / real patient data** — the medical
+  records and bills are synthetic documents inside synthetic PI cases;
+  no real healthcare system or patient data is touched.
 - **Real CMS integrations** (Filevine / Smokeball / Litify) — the portal is a
   bundled simulation owned by this repo.
 - **Real case data** — every case, document, and operator review is
