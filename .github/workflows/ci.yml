@@ -15,6 +15,7 @@ jobs:
           python eval/gate.py eval/report_v1.json
           python eval/gate.py eval/report_v2.json
           python eval/gate.py eval/report_v3.json
+          python eval/clinical_gate.py eval/clinical_report_v1.json
       - name: Verify dataset hashes
         run: |
-          python -c "import sys; sys.path.insert(0,'src'); from prelit.registry import load_dataset; d1=load_dataset('data/dataset_v1.json'); d2=load_dataset('data/dataset_v2.json'); d3=load_dataset('data/dataset_v3.json'); print(d1.hash, d2.hash, d3.hash)"
+          python -c "import sys; sys.path.insert(0,'src'); from prelit.registry import load_dataset; d1=load_dataset('data/dataset_v1.json'); d2=load_dataset('data/dataset_v2.json'); d3=load_dataset('data/dataset_v3.json'); d4=load_dataset('data/clinical_v1.json'); print(d1.hash, d2.hash, d3.hash, d4.hash)"

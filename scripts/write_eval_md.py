@@ -6,6 +6,14 @@ v1 = json.loads((ROOT / "eval" / "report_v1.json").read_text())
 v2 = json.loads((ROOT / "eval" / "report_v2.json").read_text())
 v3 = json.loads((ROOT / "eval" / "report_v3.json").read_text())
 fw = json.loads((ROOT / "eval" / "flywheel_log.json").read_text())
+clin = json.loads((ROOT / "eval" / "clinical_report_v1.json").read_text())
+cc = clin["cohort"]
+ce = clin["extension"]
+clin_rows = "\n".join(
+    f"| {var} | {pv['accuracy']} ({pv['correct']}/{pv['instances']}) | "
+    f"{pv['gold_supported']} | {pv['gold_unsupported']} | {pv['abstained']} | "
+    f"{pv['fabricated_fills']} |"
+    for var, pv in cc["per_variable"].items())
 e3 = v3["extension"]
 qs = e3["queue_scenarios"]
 scenario_rows = "\n".join(
@@ -101,6 +109,34 @@ compute, and the eval proves it.
 
 Gate on v3: PASS (see CI) — the gate also fails on incomplete traces or a
 failed queue scenario.
+
+## Clinical-abstraction dataset v1 — {clin['cases']} cases, sha256 `{clin['dataset_hash']}`
+
+A separate frozen dataset (`prelit-clinical` v1) for the clinical-abstraction
+mode: 12 synthetic longitudinal neurology (MS clinic) patient records —
+multi-visit clinic notes, exam notes, MRI reports and referral summaries
+spanning months to years — abstracted into 6 structured specialty variables
+by two simulated abstractors and resolved by adjudication, executed through
+the same worker queue (abstract -> adjudicate). {clin['panel']}
+
+| Variable | Accuracy (correct/instances) | Gold supported | Gold unsupported | System abstained | Fabricated fills |
+|---|---|---|---|---|---|
+{clin_rows}
+
+| Check | Result |
+|---|---|
+| Variables correct | {cc['variables_correct']}/{cc['variables_checked']} |
+| Groundedness (supported outputs re-verified) | {cc['groundedness']} ({cc['grounded_checks']}) |
+| Fabricated fills (hard fail if > 0) | {cc['fabricated_fills']} |
+| Disagreements logged | {cc['disagreements_logged']} (missed: {len(cc['missed_disagreements'])}) |
+| Fabricated summary claims rejected | {cc['fabrications_caught']}/{cc['fabrications_expected']} |
+| Jobs completed / dead-lettered | {ce['jobs_completed']} / {ce['jobs_dead_lettered']} |
+| Stage effects applied (idempotency-keyed) | {ce['stage_effects_applied']} |
+| Trace completeness | {ce['trace_completeness']['checked']} stage traces checked, complete: {ce['trace_completeness']['complete']} |
+
+Gate on clinical v1: PASS (see CI) — `eval/clinical_gate.py` fails on any
+fabricated fill, groundedness < 1.0, a missed disagreement, a missed
+fabricated-support rejection, or per-variable accuracy < 1.0.
 """
 (ROOT / "EVAL.md").write_text(md, encoding="utf-8")
 print("EVAL.md written")

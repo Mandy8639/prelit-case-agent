@@ -103,3 +103,36 @@ compute, and the eval proves it.
 
 Gate on v3: PASS (see CI) — the gate also fails on incomplete traces or a
 failed queue scenario.
+
+## Clinical-abstraction dataset v1 — 12 cases, sha256 `7d06742ada61c01a8229976473fd59bee5774e8b4a29c0fb8619364175fcb921`
+
+A separate frozen dataset (`prelit-clinical` v1) for the clinical-abstraction
+mode: 12 synthetic longitudinal neurology (MS clinic) patient records —
+multi-visit clinic notes, exam notes, MRI reports and referral summaries
+spanning months to years — abstracted into 6 structured specialty variables
+by two simulated abstractors and resolved by adjudication, executed through
+the same worker queue (abstract -> adjudicate). Simulated panel: the two abstractors and the adjudicator are deterministic strategies standing in for clinician abstractors and an adjudicating clinician. No clinician participated and no real patient data is used — all records are synthetic.
+
+| Variable | Accuracy (correct/instances) | Gold supported | Gold unsupported | System abstained | Fabricated fills |
+|---|---|---|---|---|---|
+| diagnosis | 1.0 (12/12) | 11 | 1 | 1 | 0 |
+| current_dmt | 1.0 (12/12) | 11 | 1 | 1 | 0 |
+| latest_edss | 1.0 (12/12) | 11 | 1 | 1 | 0 |
+| last_relapse_date | 1.0 (12/12) | 6 | 6 | 6 | 0 |
+| relapse_count_12m | 1.0 (12/12) | 11 | 1 | 1 | 0 |
+| mri_new_t2_lesions_latest | 1.0 (12/12) | 5 | 7 | 7 | 0 |
+
+| Check | Result |
+|---|---|
+| Variables correct | 72/72 |
+| Groundedness (supported outputs re-verified) | 1.0 (55/55) |
+| Fabricated fills (hard fail if > 0) | 0 |
+| Disagreements logged | 11 (missed: 0) |
+| Fabricated summary claims rejected | 4/4 |
+| Jobs completed / dead-lettered | 12 / 0 |
+| Stage effects applied (idempotency-keyed) | 24 |
+| Trace completeness | 24 stage traces checked, complete: True |
+
+Gate on clinical v1: PASS (see CI) — `eval/clinical_gate.py` fails on any
+fabricated fill, groundedness < 1.0, a missed disagreement, a missed
+fabricated-support rejection, or per-variable accuracy < 1.0.

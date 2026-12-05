@@ -2,10 +2,12 @@
 
 - Repo: https://github.com/Mandy8639/prelit-case-agent
 - Demo: https://mandy8639.github.io/prelit-case-agent/
-- Tests: 32 passed (`python -m pytest tests/ -q`) — unit, flywheel, real
+- Tests: 46 passed (`python -m pytest tests/ -q`) — unit, flywheel, real
   Playwright browser tests against the locally served SIMULATED portal,
-  plus the execution-layer suites (state machine/queue, executor
-  retry/crash/dead-letter, prompt registry, tracing, platform config).
+  the execution-layer suites (state machine/queue, executor
+  retry/crash/dead-letter, prompt registry, tracing, platform config),
+  plus the clinical-abstraction suites (extraction discipline, support
+  verification, adjudication, abstention, queue execution).
 - Dataset v1: 60 synthetic PI cases, sha256
   bf427a60f47b633049aec67a448c08edfba3db932319c426db56e93f39df7596
   (committed before any eval results; see git history).
@@ -43,6 +45,31 @@
   `prompts.py` (versioned prompt registry, immutable versions),
   `platform_config.py` + `config/platform.json` (Vertex-shaped
   managed-platform config, local-stub provider only — no GCP/Vertex claim).
+- Clinical-abstraction dataset v1: 12 synthetic longitudinal neurology
+  (MS clinic) patient records, sha256
+  7d06742ada61c01a8229976473fd59bee5774e8b4a29c0fb8619364175fcb921
+  (committed before any clinical eval results; see git history).
+- Frozen clinical eval v1 (candidate executed through the worker queue,
+  stages abstract -> adjudicate): per-variable accuracy 1.0 on all 6
+  variables (72/72 variable instances), groundedness 1.0 (55/55
+  supported outputs re-verified against their cited sources), 0
+  fabricated fills, 11 adjudication disagreements logged (0 missed),
+  4/4 fabricated referral-summary claims rejected (EDSS, DMT, relapse
+  date + count), 12/12 jobs COMPLETED, 24 idempotency-keyed stage
+  effects, trace completeness 24/24. Clinical gate PASS. Eval v3
+  re-run after the extension: identical to the committed report on
+  every scored field.
+- Clinical-abstraction mode added Dec 4, 2026 (Century Health AI
+  Engineer target): `clinical.py` (two deterministic simulated
+  abstractors — primary-notes/latest-wins and summary-first/first-match
+  — strict-pattern extraction with verbatim source spans, support
+  re-verification, rule-based adjudication with a logged disagreement
+  record), `clinical_executor.py` (clinical jobs through the same
+  state-machine queue; workqueue gained an additive ABSTRACT ->
+  ADJUDICATE flow, case flow unchanged). The panel is SIMULATED —
+  deterministic strategies labelled as stand-ins for clinician
+  abstractors; no clinician participated and no real patient data
+  exists in the repo.
 
 ## One-line facts a resume bullet may honestly claim
 
@@ -51,3 +78,4 @@
 - Grounded demand drafts are citation-checked claim-by-claim and stop at an attorney-approval HOLD — the agent never sends a demand or sets an amount.
 - Rebuilt the pipeline's execution layer as an explicit state machine + worker queue with retries, dead-lettering, and idempotency-keyed exactly-once stage effects; a frozen 3-scenario eval (transient failure, crash-after-effect recovery, retry exhaustion) passes 3/3 and a trace-completeness check verifies all 212 stage traces carry input hashes and prompt-version references.
 - Added a versioned prompt registry (immutable, hash-locked prompt artifacts — the dataset registry's rule applied to prompts) and per-stage tracing across retrieval-free extraction, model calls, and drafting; prompts and platform settings (model catalog, safety thresholds, quotas) are configuration in a Vertex-shaped platform config layer, locally implemented — no cloud AI API is called.
+- Added a clinical-abstraction mode over 12 hash-locked synthetic longitudinal patient records: two simulated abstractors with verbatim-grounded extraction and adjudicated gold labels score per-variable accuracy 1.0 (72/72), with 0 fabricated fills and 4/4 fabricated referral-summary claims (an EDSS, a therapy, a relapse) rejected at adjudication when their citations failed re-verification.

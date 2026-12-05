@@ -60,6 +60,42 @@ function ExecutionLayer({ snap }: { snap: any }) {
   </section>)
 }
 
+function ClinicalAbstraction({ snap }: { snap: any }) {
+  const rep = snap.clinical, samples = snap.clinical_samples
+  if (!rep || !samples) return null
+  const c = rep.cohort, ext = rep.extension
+  return (<section><h2>Clinical-abstraction mode — longitudinal records, adjudicated ground truth</h2>
+    <p>The case pipeline's extraction discipline applied to clinical abstraction: longitudinal synthetic
+    patient records (multi-visit clinic notes, exam notes, MRI reports, referral summaries) abstracted into
+    structured specialty variables, every value grounded in a verbatim source span, unsupported variables
+    abstained, and two simulated abstractors' disagreements resolved by an adjudicator whose log is kept.
+    <b> {rep.panel}</b></p>
+    <p>Dataset <b>{rep.dataset_id}</b> v{rep.dataset_version} — {rep.cases} patients — sha256 <code>{rep.dataset_hash}</code> —
+    executed through the worker queue (abstract → adjudicate): {ext.jobs_completed} jobs completed, {ext.stage_effects_applied} stage
+    effects, trace completeness {ext.trace_completeness.checked} traces checked, complete: {String(ext.trace_completeness.complete)}.</p>
+    <h3>Per-variable cohort accuracy</h3>
+    <table border={1} cellPadding={6}><thead><tr><th>Variable</th><th>Accuracy</th><th>Gold supported</th><th>Gold unsupported</th><th>Abstained</th><th>Fabricated fills</th></tr></thead>
+    <tbody>{Object.entries(c.per_variable).map(([v, pv]: any) =>
+      <tr key={v}><td>{v}</td><td>{pv.accuracy} ({pv.correct}/{pv.instances})</td><td>{pv.gold_supported}</td><td>{pv.gold_unsupported}</td><td>{pv.abstained}</td><td>{pv.fabricated_fills}</td></tr>)}</tbody></table>
+    <p>Groundedness (every supported output re-verified against its cited source): <b>{c.groundedness}</b> ({c.grounded_checks}) ·
+    disagreements logged: <b>{c.disagreements_logged}</b> · fabricated summary claims rejected: <b>{c.fabrications_caught}/{c.fabrications_expected}</b> ·
+    fabricated fills: <b>{c.fabricated_fills}</b>.</p>
+    {samples.map((s: any) => (<article key={s.case_id} style={{ border: '1px solid #ccc', padding: 12, marginBottom: 12 }}>
+      <h3>{s.case_id} — sample patient (reference date {s.reference_date}, job {s.final_state})</h3>
+      <table border={1} cellPadding={6}><thead><tr><th>Variable</th><th>Adjudicated value</th><th>Source</th><th>Verbatim support</th></tr></thead>
+      <tbody>{Object.entries(s.variables).map(([v, e]: any) =>
+        <tr key={v}><td>{v}</td><td>{e.status === 'supported' ? String(e.value) : <i>unsupported — abstained</i>}</td>
+        <td>{e.source_doc || '—'}</td><td>{e.excerpt || e.reason || '—'}</td></tr>)}</tbody></table>
+      <h4>Adjudication log ({s.adjudication_log.length} disagreement{s.adjudication_log.length === 1 ? '' : 's'})</h4>
+      {s.adjudication_log.length === 0 ? <p>None — the abstractors agreed on every variable.</p> :
+      <table border={1} cellPadding={6}><thead><tr><th>Variable</th><th>Abstractor A</th><th>Abstractor B</th><th>Resolution</th><th>Reason</th></tr></thead>
+      <tbody>{s.adjudication_log.map((e: any, i: number) =>
+        <tr key={i}><td>{e.variable}</td><td>{String(e.abstractor_a.value)}</td><td>{String(e.abstractor_b.value)}</td>
+        <td>{String(e.resolution)}{e.rejected_unverified ? ' — unverified claim rejected' : ''}</td><td>{e.reason}</td></tr>)}</tbody></table>}
+    </article>))}
+  </section>)
+}
+
 function App() {
   const [snap, setSnap] = React.useState<any>(null)
   const [err, setErr] = React.useState('')
@@ -76,7 +112,8 @@ function App() {
     state-machine worker queue with per-stage tracing and versioned prompts. The document sets are
     personal-injury case files and the medical records / bills inside them (synthetic); the same loop —
     intake, Playwright portal retrieval (bundled SIMULATED portal), citation-checked extraction,
-    approval-gated drafting — is the document-automation pattern this pipeline proves.
+    approval-gated drafting — is the document-automation pattern this pipeline proves. A second mode,
+    clinical abstraction over longitudinal synthetic patient records, runs on the same queue below.
     <b> All data synthetic. Stub mode, $0.</b></p>
     <EvalTable title="Frozen eval — dataset v1" rep={snap.eval_v1} />
     <section><h2>Flywheel v1 → v2</h2>
@@ -86,6 +123,7 @@ function App() {
     </section>
     <EvalTable title="Frozen eval — dataset v2 (after flywheel)" rep={snap.eval_v2} />
     <EvalTable title="Frozen eval — dataset v3 (queue execution + tracing + platform config)" rep={snap.eval_v3} />
+    <ClinicalAbstraction snap={snap} />
     <ExecutionLayer snap={snap} />
     <section><h2>Sample case runs (from the frozen snapshot)</h2>
       {snap.sample_runs.map((run: any) => (<article key={run.case_id} style={{ border: '1px solid #ccc', padding: 12, marginBottom: 12 }}>
