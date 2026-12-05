@@ -6,6 +6,10 @@ Each case run is a job that moves through an explicit state machine:
                   \\________ any stage ________/ -> FAILED (terminal)
     a stage that exhausts its retries -> DEAD_LETTER (terminal)
 
+Clinical-abstraction jobs (prelit.clinical) run a second flow through the
+same machine: QUEUED -> ABSTRACT -> ADJUDICATE -> COMPLETED, with the
+same retry / dead-letter / recovery semantics.
+
 Workers claim one stage at a time. A stage attempt is executed under an
 **idempotency key** (run_id + stage + sha256 of the stage input): the
 effect store records each key exactly once, so a worker crash between
@@ -36,10 +40,17 @@ TERMINAL = {"COMPLETED", "FAILED", "DEAD_LETTER"}
 # A job's state names the last COMPLETED stage (QUEUED = none yet).
 # job state -> set of allowed next states
 TRANSITIONS: dict[str, set[str]] = {
-    "QUEUED": {"INTAKE", "DEAD_LETTER", "FAILED"},
+    "QUEUED": {"INTAKE", "ABSTRACT", "DEAD_LETTER", "FAILED"},
     "INTAKE": {"BROWSER", "DOCUMENTS", "DEAD_LETTER", "FAILED"},
     "BROWSER": {"DOCUMENTS", "DEAD_LETTER", "FAILED"},
     "DOCUMENTS": {"COMPLETED", "DEAD_LETTER", "FAILED"},
+    # Clinical-abstraction jobs (Step 7, Century Health extension):
+    # QUEUED -> ABSTRACT -> ADJUDICATE -> COMPLETED. The case flow above
+    # is unchanged; these states are only reachable for clinical jobs.
+    # (State names the last COMPLETED stage, so completing adjudicate
+    # transitions ABSTRACT -> COMPLETED, exactly as completing demand
+    # transitions DOCUMENTS -> COMPLETED in the case flow.)
+    "ABSTRACT": {"ADJUDICATE", "COMPLETED", "DEAD_LETTER", "FAILED"},
     "COMPLETED": set(),
     "FAILED": set(),
     "DEAD_LETTER": set(),
@@ -128,9 +139,11 @@ class JobQueue:
         return None
 
     # states from which each stage may be claimed (browser is optional:
-    # documents may follow intake directly when a case has no portal step)
+    # documents may follow intake directly when a case has no portal step;
+    # abstract/adjudicate are the clinical-abstraction job flow)
     PREDECESSORS = {"intake": {"QUEUED"}, "browser": {"INTAKE"},
-                    "documents": {"INTAKE", "BROWSER"}, "demand": {"DOCUMENTS"}}
+                    "documents": {"INTAKE", "BROWSER"}, "demand": {"DOCUMENTS"},
+                    "abstract": {"QUEUED"}, "adjudicate": {"ABSTRACT"}}
 
     def claim(self, run_id: str, stage: str, worker: str) -> None:
         st = self.state(run_id)
@@ -152,8 +165,10 @@ class JobQueue:
         return att[stage]
 
     def complete_stage(self, run_id: str, stage: str, has_portal: bool) -> str:
-        # state advances to the just-completed stage (COMPLETED after demand)
-        to = "COMPLETED" if stage == "demand" else stage_state(stage)
+        # state advances to the just-completed stage (COMPLETED after the
+        # terminal stage of either flow: demand for case jobs, adjudicate
+        # for clinical-abstraction jobs)
+        to = "COMPLETED" if stage in ("demand", "adjudicate") else stage_state(stage)
         self._set_state(run_id, to, note=f"stage {stage} done")
         return to
 
