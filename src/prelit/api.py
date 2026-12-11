@@ -28,6 +28,22 @@ def eval_report():
             out[name.replace("report_", "").replace(".json", "")] = json.loads(p.read_text())
     return out
 
+@app.get("/api/underwriting")
+def underwriting():
+    from .registry import load_dataset
+    from .underwriting import build_packet
+    out = {}
+    report = ROOT / "eval" / "underwriting_report_v1.json"
+    if report.exists():
+        out["report"] = json.loads(report.read_text())
+    ds = load_dataset(ROOT / "data" / "underwriting_v1.json")
+    samples = {}
+    for cid in ("U-01", "U-02"):
+        case = ds.case(cid)
+        samples[cid] = build_packet(case["application"], case["statements"])
+    out["samples"] = samples
+    return out
+
 @app.get("/api/prompts")
 def prompts():
     from .prompts import REGISTRY

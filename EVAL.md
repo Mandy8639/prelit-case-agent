@@ -136,3 +136,33 @@ the same worker queue (abstract -> adjudicate). Simulated panel: the two abstrac
 Gate on clinical v1: PASS (see CI) — `eval/clinical_gate.py` fails on any
 fabricated fill, groundedness < 1.0, a missed disagreement, a missed
 fabricated-support rejection, or per-variable accuracy < 1.0.
+
+## Underwriting Packet dataset v1 — 16 cases, sha256 `48aa0fa040dfc6a242a5e77f0db4f0f9b43aaa458ee2a9740826b2fa31448ea0`
+
+A separate frozen dataset (`prelit-underwriting` v1) for the Underwriting
+Packet mode: synthetic MCA applications plus synthetic bank statements,
+expectations hand-written in the generator (independent arithmetic, never
+importing the module) and recommendations scored against hand-written
+underwriter calls. All businesses, people, and documents invented.
+
+| Case | Proves | Result |
+|---|---|---|
+| U-01 | clean 3 months -> READY, exact features, RECOMMEND_APPROVE | PASS |
+| U-02 | missing third month -> HOLD naming 2026-09, no features | PASS |
+| U-03 | stated revenue contradicts deposits -> discrepancy flag, MORE_INFO | PASS |
+| U-04 | altered closing balance -> BLOCK, reconciliation failure named | PASS |
+| U-05 | existing daily MCA debits -> stacking flag, MORE_INFO | PASS |
+| U-06 | NSF / negative days counted exactly | PASS |
+| U-07 | thin file -> ABSTAIN to the underwriter | PASS |
+| V-01 | excerpt-less extracted field rejected from the packet | PASS |
+| V-02 | narrative citing an invented number caught | PASS |
+| V-03 | backtest vs hand-written underwriter calls: agreement 1.0 (5 cases) | PASS |
+| C-01 | connector retry after timeout -> exactly one CRM note | PASS |
+| C-02 | cache drift -> authoritative re-verification wins, drift logged | PASS |
+| C-03 | email send attempt HOLDs; draft only, outbox empty | PASS |
+| C-04 | cross-applicant isolation: no A data in B's packet or notes | PASS |
+| G-01 | auto-approve BLOCKED; named-human decision records | PASS |
+| G-02 | missing months-in-business -> ABSTAIN naming the input | PASS |
+
+Gate on underwriting v1: PASS — `eval/underwriting_gate.py` fails unless
+all 16 cases pass and false READY packets are 0.

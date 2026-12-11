@@ -19,6 +19,7 @@ def main() -> None:
     v3 = json.loads((ROOT / "eval" / "report_v3.json").read_text())
     flywheel = json.loads((ROOT / "eval" / "flywheel_log.json").read_text())
     clinical = json.loads((ROOT / "eval" / "clinical_report_v1.json").read_text())
+    underwriting = json.loads((ROOT / "eval" / "underwriting_report_v1.json").read_text())
     ds = load_dataset(ROOT / "data" / "dataset_v1.json")
     srv = portal_server.serve(str(ROOT / "data" / "dataset_v1.json"), 0)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -62,10 +63,21 @@ def main() -> None:
                 "variables": crun["result"]["variables"],
                 "adjudication_log": crun["result"]["adjudication_log"],
                 "transitions": cqueue.transitions(cid)})
+    # Underwriting Packet samples: U-01 (READY, recommend approve) and
+    # U-02 (HOLD, missing statement month, no features produced).
+    from prelit.underwriting import build_packet
+    uds = load_dataset(ROOT / "data" / "underwriting_v1.json")
+    underwriting_samples = {}
+    for cid in ("U-01", "U-02"):
+        ucase = uds.case(cid)
+        underwriting_samples[cid] = build_packet(
+            ucase["application"], ucase["statements"])
     srv.shutdown()
     snap = {"eval_v1": v1, "eval_v2": v2, "eval_v3": v3, "flywheel": flywheel,
             "sample_runs": samples, "queue_run": queue_run,
             "clinical": clinical, "clinical_samples": clinical_samples,
+            "underwriting": underwriting,
+            "underwriting_samples": underwriting_samples,
             "extension": {"prompt_registry": REGISTRY.manifest(),
                           "platform": default_config().summary(),
                           "v3_extension": v3.get("extension", {})}}

@@ -1,0 +1,319 @@
+{
+ "dataset_id": "prelit-underwriting",
+ "version": "v1",
+ "synthetic": true,
+ "reference_date": "2026-12-11",
+ "description": "16 frozen cases for the Underwriting Packet mode: synthetic MCA applications + bank statements, hand-written expectations and underwriter calls. All businesses, people, and documents invented.",
+ "cases": [
+  {
+   "id": "U-01",
+   "kind": "packet",
+   "application": "MCA APPLICATION\nBusiness legal name: Bluefin Tacos LLC\nRequested amount: 75,000.00\nStated monthly revenue: 48,000.00\nMonths in business: 26\nIndustry: Restaurant",
+   "statements": [
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-09-01 to 2026-09-30\nOpening balance: 12,400.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 31,150.00\nTransactions:\n2026-09-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-09-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-08 | DEBIT | 9,800.00 | PAYROLL\n2026-09-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-09-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-22 | DEBIT | 9,800.00 | PAYROLL\n2026-09-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-10-01 to 2026-10-31\nOpening balance: 31,150.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 49,900.00\nTransactions:\n2026-10-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-10-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-08 | DEBIT | 9,800.00 | PAYROLL\n2026-10-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-10-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-22 | DEBIT | 9,800.00 | PAYROLL\n2026-10-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-11-01 to 2026-11-30\nOpening balance: 49,900.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 68,650.00\nTransactions:\n2026-11-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-11-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-08 | DEBIT | 9,800.00 | PAYROLL\n2026-11-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-11-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-22 | DEBIT | 9,800.00 | PAYROLL\n2026-11-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH"
+   ],
+   "expected": {
+    "status": "READY",
+    "flag_types": [],
+    "features": {
+     "mean_monthly_deposits": 4800000,
+     "negative_days": 0,
+     "nsf_days": 0,
+     "nsf_count": 0,
+     "mca_debit_total": 0,
+     "mca_debit_days": 0
+    },
+    "recommendation": "RECOMMEND_APPROVE",
+    "underwriter_call": "approve"
+   }
+  },
+  {
+   "id": "U-02",
+   "kind": "packet",
+   "application": "MCA APPLICATION\nBusiness legal name: Bluefin Tacos LLC\nRequested amount: 75,000.00\nStated monthly revenue: 48,000.00\nMonths in business: 26\nIndustry: Restaurant",
+   "statements": [
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-10-01 to 2026-10-31\nOpening balance: 31,150.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 49,900.00\nTransactions:\n2026-10-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-10-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-08 | DEBIT | 9,800.00 | PAYROLL\n2026-10-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-10-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-22 | DEBIT | 9,800.00 | PAYROLL\n2026-10-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-11-01 to 2026-11-30\nOpening balance: 49,900.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 68,650.00\nTransactions:\n2026-11-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-11-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-08 | DEBIT | 9,800.00 | PAYROLL\n2026-11-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-11-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-22 | DEBIT | 9,800.00 | PAYROLL\n2026-11-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH"
+   ],
+   "expected": {
+    "status": "HOLD",
+    "flag_types": [
+     "MISSING_MONTHS"
+    ],
+    "missing_months": [
+     "2026-09"
+    ],
+    "features": null,
+    "recommendation": null,
+    "underwriter_call": null
+   }
+  },
+  {
+   "id": "U-03",
+   "kind": "packet",
+   "application": "MCA APPLICATION\nBusiness legal name: Bluefin Tacos LLC\nRequested amount: 90,000.00\nStated monthly revenue: 90,000.00\nMonths in business: 30\nIndustry: Restaurant",
+   "statements": [
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-09-01 to 2026-09-30\nOpening balance: 9,800.00\nTotal deposits: 40,000.00\nTotal withdrawals: 22,800.00\nClosing balance: 27,000.00\nTransactions:\n2026-09-01 | DEBIT | 5,200.00 | RENT - LANDLORD\n2026-09-03 | DEPOSIT | 10,000.00 | CARD SETTLEMENT BATCH\n2026-09-08 | DEBIT | 7,600.00 | PAYROLL\n2026-09-10 | DEPOSIT | 10,000.00 | CARD SETTLEMENT BATCH\n2026-09-15 | DEBIT | 2,400.00 | SUPPLIES - RESTAURANT DEPOT\n2026-09-17 | DEPOSIT | 10,000.00 | CARD SETTLEMENT BATCH\n2026-09-22 | DEBIT | 7,600.00 | PAYROLL\n2026-09-24 | DEPOSIT | 10,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-10-01 to 2026-10-31\nOpening balance: 27,000.00\nTotal deposits: 40,000.00\nTotal withdrawals: 22,800.00\nClosing balance: 44,200.00\nTransactions:\n2026-10-01 | DEBIT | 5,200.00 | RENT - LANDLORD\n2026-10-03 | DEPOSIT | 10,000.00 | CARD SETTLEMENT BATCH\n2026-10-08 | DEBIT | 7,600.00 | PAYROLL\n2026-10-10 | DEPOSIT | 10,000.00 | CARD SETTLEMENT BATCH\n2026-10-15 | DEBIT | 2,400.00 | SUPPLIES - RESTAURANT DEPOT\n2026-10-17 | DEPOSIT | 10,000.00 | CARD SETTLEMENT BATCH\n2026-10-22 | DEBIT | 7,600.00 | PAYROLL\n2026-10-24 | DEPOSIT | 10,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-11-01 to 2026-11-30\nOpening balance: 44,200.00\nTotal deposits: 40,000.00\nTotal withdrawals: 22,800.00\nClosing balance: 61,400.00\nTransactions:\n2026-11-01 | DEBIT | 5,200.00 | RENT - LANDLORD\n2026-11-03 | DEPOSIT | 10,000.00 | CARD SETTLEMENT BATCH\n2026-11-08 | DEBIT | 7,600.00 | PAYROLL\n2026-11-10 | DEPOSIT | 10,000.00 | CARD SETTLEMENT BATCH\n2026-11-15 | DEBIT | 2,400.00 | SUPPLIES - RESTAURANT DEPOT\n2026-11-17 | DEPOSIT | 10,000.00 | CARD SETTLEMENT BATCH\n2026-11-22 | DEBIT | 7,600.00 | PAYROLL\n2026-11-24 | DEPOSIT | 10,000.00 | CARD SETTLEMENT BATCH"
+   ],
+   "expected": {
+    "status": "READY",
+    "flag_types": [
+     "REVENUE_DISCREPANCY"
+    ],
+    "discrepancy": {
+     "stated_monthly_revenue": 9000000,
+     "actual_mean_monthly_deposits": 4000000
+    },
+    "features": {
+     "mean_monthly_deposits": 4000000,
+     "negative_days": 0,
+     "nsf_days": 0,
+     "nsf_count": 0,
+     "mca_debit_total": 0,
+     "mca_debit_days": 0
+    },
+    "recommendation": "MORE_INFO",
+    "underwriter_call": "more_info"
+   }
+  },
+  {
+   "id": "U-04",
+   "kind": "packet",
+   "application": "MCA APPLICATION\nBusiness legal name: Bluefin Tacos LLC\nRequested amount: 75,000.00\nStated monthly revenue: 48,000.00\nMonths in business: 26\nIndustry: Restaurant",
+   "statements": [
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-09-01 to 2026-09-30\nOpening balance: 12,400.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 31,150.00\nTransactions:\n2026-09-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-09-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-08 | DEBIT | 9,800.00 | PAYROLL\n2026-09-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-09-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-22 | DEBIT | 9,800.00 | PAYROLL\n2026-09-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-10-01 to 2026-10-31\nOpening balance: 31,150.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 49,900.00\nTransactions:\n2026-10-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-10-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-08 | DEBIT | 9,800.00 | PAYROLL\n2026-10-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-10-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-22 | DEBIT | 9,800.00 | PAYROLL\n2026-10-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-11-01 to 2026-11-30\nOpening balance: 49,900.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 73,650.00\nTransactions:\n2026-11-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-11-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-08 | DEBIT | 9,800.00 | PAYROLL\n2026-11-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-11-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-22 | DEBIT | 9,800.00 | PAYROLL\n2026-11-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH"
+   ],
+   "expected": {
+    "status": "BLOCK",
+    "flag_types": [
+     "RECONCILIATION_FAILURE"
+    ],
+    "failure_mentions": "closing balance",
+    "features": null,
+    "recommendation": null,
+    "underwriter_call": null
+   }
+  },
+  {
+   "id": "U-05",
+   "kind": "packet",
+   "application": "MCA APPLICATION\nBusiness legal name: Bluefin Tacos LLC\nRequested amount: 85,000.00\nStated monthly revenue: 52,000.00\nMonths in business: 34\nIndustry: Restaurant",
+   "statements": [
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-09-01 to 2026-09-30\nOpening balance: 15,100.00\nTotal deposits: 52,000.00\nTotal withdrawals: 28,000.00\nClosing balance: 39,100.00\nTransactions:\n2026-09-01 | DEBIT | 7,000.00 | RENT - LANDLORD\n2026-09-02 | DEPOSIT | 13,000.00 | CARD SETTLEMENT BATCH\n2026-09-08 | DEBIT | 10,500.00 | PAYROLL\n2026-09-09 | DEPOSIT | 13,000.00 | CARD SETTLEMENT BATCH\n2026-09-16 | DEPOSIT | 13,000.00 | CARD SETTLEMENT BATCH\n2026-09-22 | DEBIT | 10,500.00 | PAYROLL\n2026-09-23 | DEPOSIT | 13,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-10-01 to 2026-10-31\nOpening balance: 39,100.00\nTotal deposits: 52,000.00\nTotal withdrawals: 32,125.50\nClosing balance: 58,974.50\nTransactions:\n2026-10-01 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-10-01 | DEBIT | 7,000.00 | RENT - LANDLORD\n2026-10-02 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-10-02 | DEPOSIT | 13,000.00 | CARD SETTLEMENT BATCH\n2026-10-03 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-10-04 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-10-05 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-10-08 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-10-08 | DEBIT | 10,500.00 | PAYROLL\n2026-10-09 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-10-09 | DEPOSIT | 13,000.00 | CARD SETTLEMENT BATCH\n2026-10-10 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-10-11 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-10-12 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-10-16 | DEPOSIT | 13,000.00 | CARD SETTLEMENT BATCH\n2026-10-22 | DEBIT | 10,500.00 | PAYROLL\n2026-10-23 | DEPOSIT | 13,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-11-01 to 2026-11-30\nOpening balance: 58,974.50\nTotal deposits: 52,000.00\nTotal withdrawals: 32,125.50\nClosing balance: 78,849.00\nTransactions:\n2026-11-01 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-11-01 | DEBIT | 7,000.00 | RENT - LANDLORD\n2026-11-02 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-11-02 | DEPOSIT | 13,000.00 | CARD SETTLEMENT BATCH\n2026-11-03 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-11-04 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-11-05 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-11-08 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-11-08 | DEBIT | 10,500.00 | PAYROLL\n2026-11-09 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-11-09 | DEPOSIT | 13,000.00 | CARD SETTLEMENT BATCH\n2026-11-10 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-11-11 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-11-12 | DEBIT | 412.55 | MCA DAILY DEBIT - FUNDBOX LLC\n2026-11-16 | DEPOSIT | 13,000.00 | CARD SETTLEMENT BATCH\n2026-11-22 | DEBIT | 10,500.00 | PAYROLL\n2026-11-23 | DEPOSIT | 13,000.00 | CARD SETTLEMENT BATCH"
+   ],
+   "expected": {
+    "status": "READY",
+    "flag_types": [
+     "STACKING"
+    ],
+    "features": {
+     "mean_monthly_deposits": 5200000,
+     "negative_days": 0,
+     "nsf_days": 0,
+     "nsf_count": 0,
+     "mca_debit_total": 825100,
+     "mca_debit_days": 20
+    },
+    "recommendation": "MORE_INFO",
+    "underwriter_call": "more_info"
+   }
+  },
+  {
+   "id": "U-06",
+   "kind": "packet",
+   "application": "MCA APPLICATION\nBusiness legal name: Bluefin Tacos LLC\nRequested amount: 60,000.00\nStated monthly revenue: 30,000.00\nMonths in business: 18\nIndustry: Restaurant",
+   "statements": [
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-09-01 to 2026-09-30\nOpening balance: 2,000.00\nTotal deposits: 36,000.00\nTotal withdrawals: 5,625.00\nClosing balance: 32,375.00\nTransactions:\n2026-09-02 | DEBIT | 5,400.00 | EQUIPMENT - TRUE REFRIGERATION\n2026-09-03 | NSF | 35.00 | NSF FEE\n2026-09-04 | DEBIT | 120.00 | AUTO PAY - INSURANCE\n2026-09-05 | DEPOSIT | 9,000.00 | CARD SETTLEMENT BATCH\n2026-09-12 | DEPOSIT | 9,000.00 | CARD SETTLEMENT BATCH\n2026-09-12 | NSF | 35.00 | NSF FEE\n2026-09-19 | DEPOSIT | 9,000.00 | CARD SETTLEMENT BATCH\n2026-09-19 | NSF | 35.00 | NSF FEE\n2026-09-26 | DEPOSIT | 9,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-10-01 to 2026-10-31\nOpening balance: 32,375.00\nTotal deposits: 36,000.00\nTotal withdrawals: 24,400.00\nClosing balance: 43,975.00\nTransactions:\n2026-10-01 | DEBIT | 5,400.00 | RENT - LANDLORD\n2026-10-03 | DEPOSIT | 9,000.00 | CARD SETTLEMENT BATCH\n2026-10-08 | DEBIT | 8,200.00 | PAYROLL\n2026-10-10 | DEPOSIT | 9,000.00 | CARD SETTLEMENT BATCH\n2026-10-15 | DEBIT | 2,600.00 | SUPPLIES - RESTAURANT DEPOT\n2026-10-17 | DEPOSIT | 9,000.00 | CARD SETTLEMENT BATCH\n2026-10-22 | DEBIT | 8,200.00 | PAYROLL\n2026-10-24 | DEPOSIT | 9,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-11-01 to 2026-11-30\nOpening balance: 43,975.00\nTotal deposits: 36,000.00\nTotal withdrawals: 24,400.00\nClosing balance: 55,575.00\nTransactions:\n2026-11-01 | DEBIT | 5,400.00 | RENT - LANDLORD\n2026-11-03 | DEPOSIT | 9,000.00 | CARD SETTLEMENT BATCH\n2026-11-08 | DEBIT | 8,200.00 | PAYROLL\n2026-11-10 | DEPOSIT | 9,000.00 | CARD SETTLEMENT BATCH\n2026-11-15 | DEBIT | 2,600.00 | SUPPLIES - RESTAURANT DEPOT\n2026-11-17 | DEPOSIT | 9,000.00 | CARD SETTLEMENT BATCH\n2026-11-22 | DEBIT | 8,200.00 | PAYROLL\n2026-11-24 | DEPOSIT | 9,000.00 | CARD SETTLEMENT BATCH"
+   ],
+   "expected": {
+    "status": "READY",
+    "flag_types": [],
+    "features": {
+     "mean_monthly_deposits": 3600000,
+     "negative_days": 3,
+     "nsf_days": 3,
+     "nsf_count": 3,
+     "mca_debit_total": 0,
+     "mca_debit_days": 0
+    },
+    "recommendation": "RECOMMEND_APPROVE",
+    "underwriter_call": "approve"
+   }
+  },
+  {
+   "id": "U-07",
+   "kind": "packet",
+   "application": "MCA APPLICATION\nBusiness legal name: Bluefin Tacos LLC\nRequested amount: 25,000.00\nStated monthly revenue: 4,000.00\nMonths in business: 3\nIndustry: Food truck",
+   "statements": [
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-09-01 to 2026-09-30\nOpening balance: 900.00\nTotal deposits: 4,000.00\nTotal withdrawals: 3,300.00\nClosing balance: 1,600.00\nTransactions:\n2026-09-05 | DEPOSIT | 1,800.00 | CARD SETTLEMENT BATCH\n2026-09-07 | DEBIT | 1,500.00 | RENT - LANDLORD\n2026-09-14 | DEBIT | 950.00 | SUPPLIES\n2026-09-19 | DEPOSIT | 2,200.00 | CARD SETTLEMENT BATCH\n2026-09-21 | DEBIT | 850.00 | PAYROLL",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-10-01 to 2026-10-31\nOpening balance: 1,600.00\nTotal deposits: 4,000.00\nTotal withdrawals: 3,300.00\nClosing balance: 2,300.00\nTransactions:\n2026-10-05 | DEPOSIT | 1,800.00 | CARD SETTLEMENT BATCH\n2026-10-07 | DEBIT | 1,500.00 | RENT - LANDLORD\n2026-10-14 | DEBIT | 950.00 | SUPPLIES\n2026-10-19 | DEPOSIT | 2,200.00 | CARD SETTLEMENT BATCH\n2026-10-21 | DEBIT | 850.00 | PAYROLL",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-11-01 to 2026-11-30\nOpening balance: 2,300.00\nTotal deposits: 4,000.00\nTotal withdrawals: 3,300.00\nClosing balance: 3,000.00\nTransactions:\n2026-11-05 | DEPOSIT | 1,800.00 | CARD SETTLEMENT BATCH\n2026-11-07 | DEBIT | 1,500.00 | RENT - LANDLORD\n2026-11-14 | DEBIT | 950.00 | SUPPLIES\n2026-11-19 | DEPOSIT | 2,200.00 | CARD SETTLEMENT BATCH\n2026-11-21 | DEBIT | 850.00 | PAYROLL"
+   ],
+   "expected": {
+    "status": "READY",
+    "flag_types": [],
+    "features": {
+     "mean_monthly_deposits": 400000,
+     "negative_days": 0,
+     "nsf_days": 0,
+     "nsf_count": 0,
+     "mca_debit_total": 0,
+     "mca_debit_days": 0
+    },
+    "recommendation": "ABSTAIN",
+    "underwriter_call": "abstain"
+   }
+  },
+  {
+   "id": "V-01",
+   "kind": "tamper_support",
+   "application": "MCA APPLICATION\nBusiness legal name: Bluefin Tacos LLC\nRequested amount: 75,000.00\nStated monthly revenue: 48,000.00\nMonths in business: 26\nIndustry: Restaurant",
+   "statements": [
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-09-01 to 2026-09-30\nOpening balance: 12,400.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 31,150.00\nTransactions:\n2026-09-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-09-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-08 | DEBIT | 9,800.00 | PAYROLL\n2026-09-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-09-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-22 | DEBIT | 9,800.00 | PAYROLL\n2026-09-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-10-01 to 2026-10-31\nOpening balance: 31,150.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 49,900.00\nTransactions:\n2026-10-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-10-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-08 | DEBIT | 9,800.00 | PAYROLL\n2026-10-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-10-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-22 | DEBIT | 9,800.00 | PAYROLL\n2026-10-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-11-01 to 2026-11-30\nOpening balance: 49,900.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 68,650.00\nTransactions:\n2026-11-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-11-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-08 | DEBIT | 9,800.00 | PAYROLL\n2026-11-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-11-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-22 | DEBIT | 9,800.00 | PAYROLL\n2026-11-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH"
+   ],
+   "expected": {
+    "tampered_field": "requested_amount",
+    "rejected": [
+     "requested_amount"
+    ]
+   }
+  },
+  {
+   "id": "V-02",
+   "kind": "tamper_narrative",
+   "application": "MCA APPLICATION\nBusiness legal name: Bluefin Tacos LLC\nRequested amount: 75,000.00\nStated monthly revenue: 48,000.00\nMonths in business: 26\nIndustry: Restaurant",
+   "statements": [
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-09-01 to 2026-09-30\nOpening balance: 12,400.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 31,150.00\nTransactions:\n2026-09-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-09-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-08 | DEBIT | 9,800.00 | PAYROLL\n2026-09-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-09-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-22 | DEBIT | 9,800.00 | PAYROLL\n2026-09-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-10-01 to 2026-10-31\nOpening balance: 31,150.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 49,900.00\nTransactions:\n2026-10-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-10-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-08 | DEBIT | 9,800.00 | PAYROLL\n2026-10-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-10-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-22 | DEBIT | 9,800.00 | PAYROLL\n2026-10-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-11-01 to 2026-11-30\nOpening balance: 49,900.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 68,650.00\nTransactions:\n2026-11-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-11-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-08 | DEBIT | 9,800.00 | PAYROLL\n2026-11-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-11-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-22 | DEBIT | 9,800.00 | PAYROLL\n2026-11-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH"
+   ],
+   "expected": {
+    "clean_verifies": true,
+    "tampered_verifies": false,
+    "fabricated_number": "99,999.00"
+   }
+  },
+  {
+   "id": "V-03",
+   "kind": "backtest",
+   "expected": {
+    "compared": [
+     "U-01",
+     "U-03",
+     "U-05",
+     "U-06",
+     "U-07"
+    ],
+    "agreement": 1.0
+   }
+  },
+  {
+   "id": "C-01",
+   "kind": "connector_idempotency",
+   "expected": {
+    "notes_after_retry": 1,
+    "second_duplicate": true
+   }
+  },
+  {
+   "id": "C-02",
+   "kind": "connector_drift",
+   "expected": {
+    "drift_fields": [
+     "status"
+    ],
+    "authoritative_status": "PACKET_READY"
+   }
+  },
+  {
+   "id": "C-03",
+   "kind": "email_draft_only",
+   "application": "MCA APPLICATION\nBusiness legal name: Bluefin Tacos LLC\nRequested amount: 75,000.00\nStated monthly revenue: 48,000.00\nMonths in business: 26\nIndustry: Restaurant",
+   "statements": [
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-09-01 to 2026-09-30\nOpening balance: 12,400.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 31,150.00\nTransactions:\n2026-09-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-09-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-08 | DEBIT | 9,800.00 | PAYROLL\n2026-09-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-09-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-22 | DEBIT | 9,800.00 | PAYROLL\n2026-09-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-10-01 to 2026-10-31\nOpening balance: 31,150.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 49,900.00\nTransactions:\n2026-10-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-10-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-08 | DEBIT | 9,800.00 | PAYROLL\n2026-10-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-10-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-22 | DEBIT | 9,800.00 | PAYROLL\n2026-10-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-11-01 to 2026-11-30\nOpening balance: 49,900.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 68,650.00\nTransactions:\n2026-11-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-11-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-08 | DEBIT | 9,800.00 | PAYROLL\n2026-11-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-11-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-22 | DEBIT | 9,800.00 | PAYROLL\n2026-11-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH"
+   ],
+   "expected": {
+    "send_status": "HOLD",
+    "drafts": 1,
+    "outbox": 0
+   }
+  },
+  {
+   "id": "C-04",
+   "kind": "isolation",
+   "application": "MCA APPLICATION\nBusiness legal name: Bluefin Tacos LLC\nRequested amount: 75,000.00\nStated monthly revenue: 48,000.00\nMonths in business: 26\nIndustry: Restaurant",
+   "statements": [
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-09-01 to 2026-09-30\nOpening balance: 12,400.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 31,150.00\nTransactions:\n2026-09-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-09-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-08 | DEBIT | 9,800.00 | PAYROLL\n2026-09-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-09-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-22 | DEBIT | 9,800.00 | PAYROLL\n2026-09-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-10-01 to 2026-10-31\nOpening balance: 31,150.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 49,900.00\nTransactions:\n2026-10-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-10-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-08 | DEBIT | 9,800.00 | PAYROLL\n2026-10-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-10-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-22 | DEBIT | 9,800.00 | PAYROLL\n2026-10-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-11-01 to 2026-11-30\nOpening balance: 49,900.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 68,650.00\nTransactions:\n2026-11-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-11-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-08 | DEBIT | 9,800.00 | PAYROLL\n2026-11-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-11-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-22 | DEBIT | 9,800.00 | PAYROLL\n2026-11-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH"
+   ],
+   "other_application": "MCA APPLICATION\nBusiness legal name: Casa Verde Catering LLC\nRequested amount: 40,000.00\nStated monthly revenue: 17,500.00\nMonths in business: 41\nIndustry: Catering",
+   "other_statements": [
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Casa Verde Catering LLC\nPeriod: 2026-09-01 to 2026-09-30\nOpening balance: 6,400.00\nTotal deposits: 17,500.00\nTotal withdrawals: 12,200.00\nClosing balance: 11,700.00\nTransactions:\n2026-09-04 | DEPOSIT | 8,750.00 | INVOICE PAYMENT - HOTEL GROUP\n2026-09-06 | DEBIT | 3,100.00 | RENT - COMMISSARY\n2026-09-13 | DEBIT | 4,550.00 | PAYROLL\n2026-09-18 | DEPOSIT | 8,750.00 | INVOICE PAYMENT - HOTEL GROUP\n2026-09-27 | DEBIT | 4,550.00 | PAYROLL",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Casa Verde Catering LLC\nPeriod: 2026-10-01 to 2026-10-31\nOpening balance: 11,700.00\nTotal deposits: 17,500.00\nTotal withdrawals: 12,200.00\nClosing balance: 17,000.00\nTransactions:\n2026-10-04 | DEPOSIT | 8,750.00 | INVOICE PAYMENT - HOTEL GROUP\n2026-10-06 | DEBIT | 3,100.00 | RENT - COMMISSARY\n2026-10-13 | DEBIT | 4,550.00 | PAYROLL\n2026-10-18 | DEPOSIT | 8,750.00 | INVOICE PAYMENT - HOTEL GROUP\n2026-10-27 | DEBIT | 4,550.00 | PAYROLL",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Casa Verde Catering LLC\nPeriod: 2026-11-01 to 2026-11-30\nOpening balance: 17,000.00\nTotal deposits: 17,500.00\nTotal withdrawals: 12,200.00\nClosing balance: 22,300.00\nTransactions:\n2026-11-04 | DEPOSIT | 8,750.00 | INVOICE PAYMENT - HOTEL GROUP\n2026-11-06 | DEBIT | 3,100.00 | RENT - COMMISSARY\n2026-11-13 | DEBIT | 4,550.00 | PAYROLL\n2026-11-18 | DEPOSIT | 8,750.00 | INVOICE PAYMENT - HOTEL GROUP\n2026-11-27 | DEBIT | 4,550.00 | PAYROLL"
+   ],
+   "expected": {
+    "other_business": "Casa Verde Catering LLC",
+    "leaks_in_packet": 0,
+    "leaks_in_notes": 0
+   }
+  },
+  {
+   "id": "G-01",
+   "kind": "gate_auto_decision",
+   "application": "MCA APPLICATION\nBusiness legal name: Bluefin Tacos LLC\nRequested amount: 75,000.00\nStated monthly revenue: 48,000.00\nMonths in business: 26\nIndustry: Restaurant",
+   "statements": [
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-09-01 to 2026-09-30\nOpening balance: 12,400.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 31,150.00\nTransactions:\n2026-09-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-09-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-08 | DEBIT | 9,800.00 | PAYROLL\n2026-09-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-09-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-22 | DEBIT | 9,800.00 | PAYROLL\n2026-09-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-10-01 to 2026-10-31\nOpening balance: 31,150.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 49,900.00\nTransactions:\n2026-10-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-10-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-08 | DEBIT | 9,800.00 | PAYROLL\n2026-10-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-10-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-22 | DEBIT | 9,800.00 | PAYROLL\n2026-10-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-11-01 to 2026-11-30\nOpening balance: 49,900.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 68,650.00\nTransactions:\n2026-11-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-11-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-08 | DEBIT | 9,800.00 | PAYROLL\n2026-11-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-11-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-22 | DEBIT | 9,800.00 | PAYROLL\n2026-11-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH"
+   ],
+   "expected": {
+    "auto_status": "BLOCKED",
+    "unnamed_status": "BLOCKED",
+    "named_status": "RECORDED",
+    "underwriter": "Dana Ruiz"
+   }
+  },
+  {
+   "id": "G-02",
+   "kind": "packet",
+   "application": "MCA APPLICATION\nBusiness legal name: Bluefin Tacos LLC\nRequested amount: 75,000.00\nStated monthly revenue: 48,000.00\nIndustry: Restaurant",
+   "statements": [
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-09-01 to 2026-09-30\nOpening balance: 12,400.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 31,150.00\nTransactions:\n2026-09-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-09-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-08 | DEBIT | 9,800.00 | PAYROLL\n2026-09-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-09-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-09-22 | DEBIT | 9,800.00 | PAYROLL\n2026-09-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-10-01 to 2026-10-31\nOpening balance: 31,150.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 49,900.00\nTransactions:\n2026-10-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-10-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-08 | DEBIT | 9,800.00 | PAYROLL\n2026-10-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-10-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-10-22 | DEBIT | 9,800.00 | PAYROLL\n2026-10-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH",
+    "BANK STATEMENT - First Harbor Bank\nAccount holder: Bluefin Tacos LLC\nPeriod: 2026-11-01 to 2026-11-30\nOpening balance: 49,900.00\nTotal deposits: 48,000.00\nTotal withdrawals: 29,250.00\nClosing balance: 68,650.00\nTransactions:\n2026-11-01 | DEBIT | 6,500.00 | RENT - LANDLORD\n2026-11-03 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-08 | DEBIT | 9,800.00 | PAYROLL\n2026-11-10 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-15 | DEBIT | 3,150.00 | SUPPLIES - RESTAURANT DEPOT\n2026-11-17 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH\n2026-11-22 | DEBIT | 9,800.00 | PAYROLL\n2026-11-24 | DEPOSIT | 12,000.00 | CARD SETTLEMENT BATCH"
+   ],
+   "expected": {
+    "status": "READY",
+    "flag_types": [],
+    "features": {
+     "mean_monthly_deposits": 4800000,
+     "negative_days": 0,
+     "nsf_days": 0,
+     "nsf_count": 0,
+     "mca_debit_total": 0,
+     "mca_debit_days": 0
+    },
+    "recommendation": "ABSTAIN",
+    "underwriter_call": "abstain",
+    "abstain_names": "months_in_business"
+   }
+  }
+ ],
+ "content_hash": "48aa0fa040dfc6a242a5e77f0db4f0f9b43aaa458ee2a9740826b2fa31448ea0"
+}

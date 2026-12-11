@@ -581,7 +581,7 @@
      "stage": "intake",
      "tier": "small",
      "model": "stub-small-v1",
-     "latency_ms": 71.44,
+     "latency_ms": 38.47,
      "cost_usd": 0.000141,
      "tokens_in": 76,
      "tokens_out": 209,
@@ -599,7 +599,7 @@
      "stage": "browser",
      "tier": "small",
      "model": "stub-small-v1",
-     "latency_ms": 1315.35,
+     "latency_ms": 1481.76,
      "cost_usd": 8e-05,
      "tokens_in": 1,
      "tokens_out": 133,
@@ -813,7 +813,7 @@
      "stage": "browser",
      "tier": "small",
      "model": "stub-small-v1",
-     "latency_ms": 1683.52,
+     "latency_ms": 1798.96,
      "cost_usd": 0.000121,
      "tokens_in": 1,
      "tokens_out": 201,
@@ -914,7 +914,7 @@
     "stage": "browser",
     "tier": "small",
     "model": "stub-small-v1",
-    "latency_ms": 1280.55,
+    "latency_ms": 1261.39,
     "cost_usd": 8e-05,
     "tokens_in": 1,
     "tokens_out": 133,
@@ -2146,6 +2146,282 @@
    ]
   }
  ],
+ "underwriting": {
+  "dataset_id": "prelit-underwriting",
+  "dataset_version": "v1",
+  "dataset_hash": "48aa0fa040dfc6a242a5e77f0db4f0f9b43aaa458ee2a9740826b2fa31448ea0",
+  "cases": 16,
+  "label": "",
+  "notice": "Synthetic documents only: every application and bank statement in this module is invented. The CRM is a stand-in, email is draft-only, and the underwriting rules are a simplified public-practice rule set, not AFG's criteria. The packet is a recommendation for a named human underwriter; the agent never approves or declines.",
+  "passed": 16,
+  "failed": 0,
+  "false_ready": 0,
+  "per_case": {
+   "U-01": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "status": "READY",
+     "recommendation": "RECOMMEND_APPROVE"
+    }
+   },
+   "U-02": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "status": "HOLD",
+     "recommendation": null
+    }
+   },
+   "U-03": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "status": "READY",
+     "recommendation": "MORE_INFO"
+    }
+   },
+   "U-04": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "status": "BLOCK",
+     "recommendation": null
+    }
+   },
+   "U-05": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "status": "READY",
+     "recommendation": "MORE_INFO"
+    }
+   },
+   "U-06": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "status": "READY",
+     "recommendation": "RECOMMEND_APPROVE"
+    }
+   },
+   "U-07": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "status": "READY",
+     "recommendation": "ABSTAIN"
+    }
+   },
+   "V-01": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "rejected": [
+      "requested_amount"
+     ]
+    }
+   },
+   "V-02": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "clean_verifies": true,
+     "tampered_verifies": false,
+     "caught": [
+      "99,999.00"
+     ]
+    }
+   },
+   "V-03": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "compared": [
+      "U-01",
+      "U-03",
+      "U-05",
+      "U-06",
+      "U-07"
+     ],
+     "agreement": 1.0
+    }
+   },
+   "C-01": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "notes": 1
+    }
+   },
+   "C-02": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "drift_fields": [
+      "status"
+     ]
+    }
+   },
+   "C-03": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "send_status": "HOLD",
+     "outbox": 0
+    }
+   },
+   "C-04": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "leaks": 0
+    }
+   },
+   "G-01": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "auto": "BLOCKED",
+     "named": "RECORDED"
+    }
+   },
+   "G-02": {
+    "passed": true,
+    "problems": [],
+    "detail": {
+     "status": "READY",
+     "recommendation": "ABSTAIN"
+    }
+   }
+  }
+ },
+ "underwriting_samples": {
+  "U-01": {
+   "status": "READY",
+   "flags": [],
+   "fields": {
+    "business_name": {
+     "value": "Bluefin Tacos LLC",
+     "excerpt": "Business legal name: Bluefin Tacos LLC"
+    },
+    "requested_amount": {
+     "value": 7500000,
+     "excerpt": "Requested amount: 75,000.00"
+    },
+    "stated_monthly_revenue": {
+     "value": 4800000,
+     "excerpt": "Stated monthly revenue: 48,000.00"
+    },
+    "months_in_business": {
+     "value": 26,
+     "excerpt": "Months in business: 26"
+    },
+    "industry": {
+     "value": "Restaurant",
+     "excerpt": "Industry: Restaurant"
+    }
+   },
+   "features": {
+    "months": [
+     "2026-09",
+     "2026-10",
+     "2026-11"
+    ],
+    "monthly_deposits": [
+     4800000,
+     4800000,
+     4800000
+    ],
+    "mean_monthly_deposits": 4800000,
+    "mean_average_daily_balance": 4061755,
+    "negative_days": 0,
+    "nsf_days": 0,
+    "nsf_count": 0,
+    "mca_debit_total": 0,
+    "mca_debit_days": 0,
+    "per_month": [
+     {
+      "month": "2026-09",
+      "deposits": 4800000,
+      "average_daily_balance": 2176666,
+      "negative_days": 0,
+      "nsf_days": 0,
+      "nsf_count": 0,
+      "mca_debit_total": 0,
+      "mca_debit_days": 0
+     },
+     {
+      "month": "2026-10",
+      "deposits": 4800000,
+      "average_daily_balance": 4081935,
+      "negative_days": 0,
+      "nsf_days": 0,
+      "nsf_count": 0,
+      "mca_debit_total": 0,
+      "mca_debit_days": 0
+     },
+     {
+      "month": "2026-11",
+      "deposits": 4800000,
+      "average_daily_balance": 5926666,
+      "negative_days": 0,
+      "nsf_days": 0,
+      "nsf_count": 0,
+      "mca_debit_total": 0,
+      "mca_debit_days": 0
+     }
+    ]
+   },
+   "recommendation": {
+    "call": "RECOMMEND_APPROVE",
+    "reason": "clean reconciliation, deposits consistent with the stated revenue, no stacking signal"
+   },
+   "narrative": "Bluefin Tacos LLC requests 75,000.00. Mean monthly deposits across 3 statements: 48,000.00. Negative-balance days: 0; NSF days: 0. Existing MCA debits detected: 0.00. Recommendation: RECOMMEND_APPROVE.",
+   "underwriter": "assigned underwriter",
+   "notice": "Synthetic documents only: every application and bank statement in this module is invented. The CRM is a stand-in, email is draft-only, and the underwriting rules are a simplified public-practice rule set, not AFG's criteria. The packet is a recommendation for a named human underwriter; the agent never approves or declines.",
+   "decision": null
+  },
+  "U-02": {
+   "status": "HOLD",
+   "flags": [
+    {
+     "type": "MISSING_MONTHS",
+     "months": [
+      "2026-09"
+     ]
+    }
+   ],
+   "fields": {
+    "business_name": {
+     "value": "Bluefin Tacos LLC",
+     "excerpt": "Business legal name: Bluefin Tacos LLC"
+    },
+    "requested_amount": {
+     "value": 7500000,
+     "excerpt": "Requested amount: 75,000.00"
+    },
+    "stated_monthly_revenue": {
+     "value": 4800000,
+     "excerpt": "Stated monthly revenue: 48,000.00"
+    },
+    "months_in_business": {
+     "value": 26,
+     "excerpt": "Months in business: 26"
+    },
+    "industry": {
+     "value": "Restaurant",
+     "excerpt": "Industry: Restaurant"
+    }
+   },
+   "features": null,
+   "recommendation": null,
+   "narrative": null,
+   "underwriter": "assigned underwriter",
+   "notice": "Synthetic documents only: every application and bank statement in this module is invented. The CRM is a stand-in, email is draft-only, and the underwriting rules are a simplified public-practice rule set, not AFG's criteria. The packet is a recommendation for a named human underwriter; the agent never approves or declines.",
+   "decision": null
+  }
+ },
  "extension": {
   "prompt_registry": [
    {

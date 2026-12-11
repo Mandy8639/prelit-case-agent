@@ -96,6 +96,35 @@ function ClinicalAbstraction({ snap }: { snap: any }) {
   </section>)
 }
 
+function Underwriting({ snap }: { snap: any }) {
+  const rep = snap.underwriting, samples = snap.underwriting_samples
+  if (!rep || !samples) return null
+  const money = (c: number) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' })
+  return (<section><h2>Underwriting Packet mode — MCA intake, human-decided</h2>
+    <p>The same extraction discipline applied to merchant-cash-advance underwriting: a synthetic application
+    plus three months of synthetic bank statements become a recommendation packet for a named human
+    underwriter. Every field carries a verbatim source excerpt; statements must reconcile internally or the
+    packet BLOCKs; a missing statement month HOLDs the packet with no revenue figure produced; cash-flow
+    features (deposits, average daily balance, negative / NSF days, existing-MCA stacking) are computed
+    deterministically. The agent proposes — it never approves. The CRM is a stand-in and email is
+    draft-only behind the gate. <b>{rep.notice}</b></p>
+    <p>Dataset <b>{rep.dataset_id}</b> v{rep.dataset_version} — {rep.cases} frozen cases — sha256 <code>{rep.dataset_hash}</code> —
+    passed <b>{rep.passed}/{rep.cases}</b> · false READY packets: <b>{rep.false_ready}</b>.</p>
+    <table border={1} cellPadding={6}><thead><tr><th>Case</th><th>Result</th><th>Detail</th></tr></thead>
+    <tbody>{Object.entries(rep.per_case).map(([cid, r]: any) =>
+      <tr key={cid}><td>{cid}</td><td>{r.passed ? 'PASS' : 'FAIL'}</td>
+      <td>{r.detail.status || r.detail.recommendation || (r.problems || []).join('; ') || '—'}</td></tr>)}</tbody></table>
+    {Object.entries(samples).map(([cid, p]: any) => (<article key={cid} style={{ border: '1px solid #ccc', padding: 12, marginBottom: 12 }}>
+      <h3>{cid} — sample packet ({p.status})</h3>
+      <p>{p.narrative || 'No narrative: the packet is held before features are computed.'}</p>
+      {p.features ? <p>Mean monthly deposits <b>{money(p.features.mean_monthly_deposits)}</b> · mean ADB <b>{money(p.features.mean_average_daily_balance)}</b> ·
+      negative days <b>{p.features.negative_days}</b> · NSF days <b>{p.features.nsf_days}</b> · MCA debits <b>{money(p.features.mca_debit_total)}</b> ·
+      recommendation <b>{p.recommendation.call}</b></p> : null}
+      {p.flags.length ? <p>Flags: {p.flags.map((f: any) => f.type).join(', ')}</p> : null}
+    </article>))}
+  </section>)
+}
+
 function App() {
   const [snap, setSnap] = React.useState<any>(null)
   const [err, setErr] = React.useState('')
@@ -124,6 +153,7 @@ function App() {
     <EvalTable title="Frozen eval — dataset v2 (after flywheel)" rep={snap.eval_v2} />
     <EvalTable title="Frozen eval — dataset v3 (queue execution + tracing + platform config)" rep={snap.eval_v3} />
     <ClinicalAbstraction snap={snap} />
+    <Underwriting snap={snap} />
     <ExecutionLayer snap={snap} />
     <section><h2>Sample case runs (from the frozen snapshot)</h2>
       {snap.sample_runs.map((run: any) => (<article key={run.case_id} style={{ border: '1px solid #ccc', padding: 12, marginBottom: 12 }}>
