@@ -1,0 +1,539 @@
+{
+ "dataset_id": "prelit-contracts-labels",
+ "version": "v1",
+ "synthetic": true,
+ "reference_date": "2026-12-12",
+ "description": "Hand-written labels for the contract corpus: expected clauses, planted deviations, expected redline content, and obligations. Authored before the review engine; never derived from its output.",
+ "cases": [
+  {
+   "contract_id": "CTR-MSA-01",
+   "clauses": [
+    {
+     "clause_type": "other",
+     "heading": "Services",
+     "span_includes": "hosted analytics platform"
+    },
+    {
+     "clause_type": "other",
+     "heading": "Fees and Payment",
+     "span_includes": "undisputed invoices"
+    },
+    {
+     "clause_type": "confidentiality",
+     "heading": "Confidentiality",
+     "span_includes": "for a period of three (3) years"
+    },
+    {
+     "clause_type": "data_protection",
+     "heading": "Data Protection and Security",
+     "span_includes": "seventy-two (72) hours"
+    },
+    {
+     "clause_type": "liability_cap",
+     "heading": "Limitation of Liability",
+     "span_includes": "five hundred thousand dollars"
+    },
+    {
+     "clause_type": "indemnification",
+     "heading": "Indemnification",
+     "span_includes": "Each party shall indemnify"
+    },
+    {
+     "clause_type": "ip_ownership",
+     "heading": "Intellectual Property",
+     "span_includes": "retains all right, title, and interest"
+    },
+    {
+     "clause_type": "term_termination",
+     "heading": "Term and Termination",
+     "span_includes": "fifteen (15) days"
+    },
+    {
+     "clause_type": "governing_law",
+     "heading": "Governing Law",
+     "span_includes": "State of Nevada"
+    },
+    {
+     "clause_type": "other",
+     "heading": "Notices",
+     "span_includes": "deemed given when delivered by email"
+    }
+   ],
+   "deviations": [
+    {
+     "clause_type": "liability_cap",
+     "rule_id": "liability_cap.cap_basis_fees_12mo",
+     "severity": "medium",
+     "citation_includes": "shall not exceed five hundred thousand dollars"
+    },
+    {
+     "clause_type": "governing_law",
+     "rule_id": "governing_law.allowed_state",
+     "severity": "medium",
+     "citation_includes": "State of Nevada"
+    },
+    {
+     "clause_type": "term_termination",
+     "rule_id": "term_termination.notice_min_30",
+     "severity": "medium",
+     "citation_includes": "fifteen (15) days' prior written notice"
+    }
+   ],
+   "redlines": [
+    {
+     "rule_id": "liability_cap.cap_basis_fees_12mo",
+     "clause_type": "liability_cap",
+     "must_contain": [
+      "shall not exceed",
+      "twelve (12) months"
+     ],
+     "must_not_contain": [
+      "five hundred thousand"
+     ]
+    },
+    {
+     "rule_id": "governing_law.allowed_state",
+     "clause_type": "governing_law",
+     "must_contain": [
+      "State of Delaware"
+     ],
+     "must_not_contain": [
+      "Nevada"
+     ]
+    },
+    {
+     "rule_id": "term_termination.notice_min_30",
+     "clause_type": "term_termination",
+     "must_contain": [
+      "thirty (30) days"
+     ],
+     "must_not_contain": [
+      "fifteen"
+     ]
+    }
+   ],
+   "obligations": [
+    {
+     "actor": "Provider",
+     "action_includes": "host quarterly service reviews",
+     "when_includes": "upon reasonable request"
+    },
+    {
+     "actor": "Customer",
+     "action_includes": "pay all undisputed invoices",
+     "when_includes": "within thirty (30) days"
+    },
+    {
+     "actor": "Provider",
+     "action_includes": "notify the Customer of any confirmed personal data breach",
+     "when_includes": "within seventy-two (72) hours"
+    },
+    {
+     "actor": "Provider",
+     "action_includes": "return or destroy all Customer Data",
+     "when_includes": "within thirty (30) days"
+    }
+   ]
+  },
+  {
+   "contract_id": "CTR-MSA-02",
+   "clauses": [
+    {
+     "clause_type": "other",
+     "heading": "Services",
+     "span_includes": "route-planning platform"
+    },
+    {
+     "clause_type": "other",
+     "heading": "Fees and Payment",
+     "span_includes": "forty-five (45) days"
+    },
+    {
+     "clause_type": "confidentiality",
+     "heading": "Confidentiality",
+     "span_includes": "for a period of five (5) years"
+    },
+    {
+     "clause_type": "data_protection",
+     "heading": "Data Protection and Security",
+     "span_includes": "confirmed security incident"
+    },
+    {
+     "clause_type": "liability_cap",
+     "heading": "Limitation of Liability",
+     "span_includes": "shall be unlimited"
+    },
+    {
+     "clause_type": "indemnification",
+     "heading": "Indemnification",
+     "span_includes": "The Customer shall indemnify"
+    },
+    {
+     "clause_type": "ip_ownership",
+     "heading": "Intellectual Property",
+     "span_includes": "retains all right, title, and interest"
+    },
+    {
+     "clause_type": "term_termination",
+     "heading": "Term and Termination",
+     "span_includes": "thirty (30) days' prior written notice"
+    },
+    {
+     "clause_type": "governing_law",
+     "heading": "Governing Law",
+     "span_includes": "State of Delaware"
+    },
+    {
+     "clause_type": "other",
+     "heading": "Assignment",
+     "span_includes": "may assign this Agreement"
+    }
+   ],
+   "deviations": [
+    {
+     "clause_type": "data_protection",
+     "rule_id": "data_protection.breach_notice_72h",
+     "severity": "high",
+     "citation_includes": "within thirty (30) days of discovery"
+    },
+    {
+     "clause_type": "data_protection",
+     "rule_id": "data_protection.subprocessor_notice",
+     "severity": "medium",
+     "citation_includes": "Data Protection and Security"
+    },
+    {
+     "clause_type": "liability_cap",
+     "rule_id": "liability_cap.no_uncapped",
+     "severity": "high",
+     "citation_includes": "shall be unlimited"
+    },
+    {
+     "clause_type": "indemnification",
+     "rule_id": "indemnification.mutual_required",
+     "severity": "medium",
+     "citation_includes": "without limitation"
+    }
+   ],
+   "redlines": [
+    {
+     "rule_id": "data_protection.breach_notice_72h",
+     "clause_type": "data_protection",
+     "must_contain": [
+      "seventy-two (72) hours"
+     ],
+     "must_not_contain": [
+      "thirty (30) days"
+     ]
+    },
+    {
+     "rule_id": "data_protection.subprocessor_notice",
+     "clause_type": "data_protection",
+     "must_contain": [
+      "sub-processors",
+      "prior written notice"
+     ],
+     "must_not_contain": []
+    },
+    {
+     "rule_id": "liability_cap.no_uncapped",
+     "clause_type": "liability_cap",
+     "must_contain": [
+      "shall not exceed",
+      "twelve (12) months"
+     ],
+     "must_not_contain": [
+      "unlimited"
+     ]
+    },
+    {
+     "rule_id": "indemnification.mutual_required",
+     "clause_type": "indemnification",
+     "must_contain": [
+      "Each party shall indemnify"
+     ],
+     "must_not_contain": [
+      "without limitation"
+     ]
+    }
+   ],
+   "obligations": [
+    {
+     "actor": "Customer",
+     "action_includes": "designate a single point of contact",
+     "when_includes": "within fifteen (15) days"
+    },
+    {
+     "actor": "Customer",
+     "action_includes": "pay all undisputed invoices",
+     "when_includes": "within forty-five (45) days"
+    },
+    {
+     "actor": "Provider",
+     "action_includes": "notify the Customer of any confirmed security incident",
+     "when_includes": "within thirty (30) days"
+    },
+    {
+     "actor": "Customer",
+     "action_includes": "cease all use of the Services",
+     "when_includes": "within ten (10) days"
+    }
+   ]
+  },
+  {
+   "contract_id": "CTR-NDA-01",
+   "clauses": [
+    {
+     "clause_type": "other",
+     "heading": "Definitions",
+     "span_includes": "means all non-public information"
+    },
+    {
+     "clause_type": "confidentiality",
+     "heading": "Confidentiality Obligations",
+     "span_includes": "in perpetuity"
+    },
+    {
+     "clause_type": "term_termination",
+     "heading": "Term",
+     "span_includes": "remains in force for two (2) years"
+    },
+    {
+     "clause_type": "governing_law",
+     "heading": "Governing Law",
+     "span_includes": "State of New York"
+    },
+    {
+     "clause_type": "other",
+     "heading": "General",
+     "span_includes": "entire agreement between the parties"
+    }
+   ],
+   "deviations": [
+    {
+     "clause_type": "confidentiality",
+     "rule_id": "confidentiality.no_perpetual",
+     "severity": "high",
+     "citation_includes": "in perpetuity"
+    }
+   ],
+   "redlines": [
+    {
+     "rule_id": "confidentiality.no_perpetual",
+     "clause_type": "confidentiality",
+     "must_contain": [
+      "three (3) years"
+     ],
+     "must_not_contain": [
+      "perpetu"
+     ]
+    }
+   ],
+   "obligations": [
+    {
+     "actor": "Receiving Party",
+     "action_includes": "return or destroy all Confidential Information",
+     "when_includes": "within fifteen (15) days"
+    }
+   ]
+  },
+  {
+   "contract_id": "CTR-NDA-02",
+   "clauses": [
+    {
+     "clause_type": "other",
+     "heading": "Definitions",
+     "span_includes": "means all non-public information"
+    },
+    {
+     "clause_type": "confidentiality",
+     "heading": "Confidentiality Obligations",
+     "span_includes": "for a period of three (3) years"
+    },
+    {
+     "clause_type": "term_termination",
+     "heading": "Term",
+     "span_includes": "remains in force for two (2) years"
+    },
+    {
+     "clause_type": "governing_law",
+     "heading": "Governing Law",
+     "span_includes": "State of California"
+    },
+    {
+     "clause_type": "other",
+     "heading": "General",
+     "span_includes": "entire agreement between the parties"
+    }
+   ],
+   "deviations": [],
+   "redlines": [],
+   "obligations": [
+    {
+     "actor": "Receiving Party",
+     "action_includes": "return all Confidential Information",
+     "when_includes": "upon written request"
+    }
+   ]
+  },
+  {
+   "contract_id": "CTR-DPA-01",
+   "clauses": [
+    {
+     "clause_type": "other",
+     "heading": "Scope and Roles",
+     "span_includes": "determines the purposes and means"
+    },
+    {
+     "clause_type": "confidentiality",
+     "heading": "Confidentiality",
+     "span_includes": "for a period of five (5) years"
+    },
+    {
+     "clause_type": "data_protection",
+     "heading": "Data Protection and Security",
+     "span_includes": "Personal Data Breach"
+    },
+    {
+     "clause_type": "liability_cap",
+     "heading": "Liability",
+     "span_includes": "shall not exceed the fees paid"
+    },
+    {
+     "clause_type": "governing_law",
+     "heading": "Governing Law",
+     "span_includes": "State of Delaware"
+    }
+   ],
+   "deviations": [
+    {
+     "clause_type": "data_protection",
+     "rule_id": "data_protection.breach_notice_72h",
+     "severity": "high",
+     "citation_includes": "within ten (10) days of becoming aware of it"
+    },
+    {
+     "clause_type": "data_protection",
+     "rule_id": "data_protection.subprocessor_notice",
+     "severity": "medium",
+     "citation_includes": "at its sole discretion"
+    }
+   ],
+   "redlines": [
+    {
+     "rule_id": "data_protection.breach_notice_72h",
+     "clause_type": "data_protection",
+     "must_contain": [
+      "seventy-two (72) hours"
+     ],
+     "must_not_contain": [
+      "ten (10) days"
+     ]
+    },
+    {
+     "rule_id": "data_protection.subprocessor_notice",
+     "clause_type": "data_protection",
+     "must_contain": [
+      "sub-processors",
+      "prior written notice"
+     ],
+     "must_not_contain": [
+      "sole discretion"
+     ]
+    }
+   ],
+   "obligations": [
+    {
+     "actor": "Processor",
+     "action_includes": "notify the Controller of a Personal Data Breach",
+     "when_includes": "within ten (10) days"
+    },
+    {
+     "actor": "Processor",
+     "action_includes": "delete or return all Personal Data",
+     "when_includes": "within sixty (60) days"
+    }
+   ]
+  },
+  {
+   "contract_id": "CTR-MSA-03",
+   "clauses": [
+    {
+     "clause_type": "other",
+     "heading": "Services",
+     "span_includes": "inventory analytics platform"
+    },
+    {
+     "clause_type": "other",
+     "heading": "Fees and Payment",
+     "span_includes": "undisputed invoices"
+    },
+    {
+     "clause_type": "confidentiality",
+     "heading": "Confidentiality",
+     "span_includes": "for a period of three (3) years"
+    },
+    {
+     "clause_type": "data_protection",
+     "heading": "Data Protection and Security",
+     "span_includes": "seventy-two (72) hours"
+    },
+    {
+     "clause_type": "liability_cap",
+     "heading": "Limitation of Liability",
+     "span_includes": "during the twelve (12) months"
+    },
+    {
+     "clause_type": "indemnification",
+     "heading": "Indemnification",
+     "span_includes": "Each party shall indemnify"
+    },
+    {
+     "clause_type": "ip_ownership",
+     "heading": "Intellectual Property",
+     "span_includes": "retains all right, title, and interest"
+    },
+    {
+     "clause_type": "term_termination",
+     "heading": "Term and Termination",
+     "span_includes": "thirty (30) days' prior written notice"
+    },
+    {
+     "clause_type": "governing_law",
+     "heading": "Governing Law",
+     "span_includes": "State of New York"
+    },
+    {
+     "clause_type": "other",
+     "heading": "Notices",
+     "span_includes": "deemed given when delivered by email"
+    }
+   ],
+   "deviations": [],
+   "redlines": [],
+   "obligations": [
+    {
+     "actor": "Provider",
+     "action_includes": "host quarterly service reviews",
+     "when_includes": "upon reasonable request"
+    },
+    {
+     "actor": "Customer",
+     "action_includes": "pay all undisputed invoices",
+     "when_includes": "within thirty (30) days"
+    },
+    {
+     "actor": "Provider",
+     "action_includes": "notify the Customer of any confirmed personal data breach",
+     "when_includes": "within seventy-two (72) hours"
+    },
+    {
+     "actor": "Provider",
+     "action_includes": "return or destroy all Customer Data",
+     "when_includes": "within thirty (30) days"
+    }
+   ]
+  }
+ ],
+ "content_hash": "8807981ac35e6de3e5db3c366726089e14335512020266c687d6a1cf9e2ffe62"
+}

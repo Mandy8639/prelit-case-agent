@@ -89,6 +89,52 @@ worker queue** (`src/prelit/workqueue.py`, `src/prelit/executor.py`):
   (configuration over wiring); **no GCP/Vertex API is called and no
   Vertex AI production use is claimed** — see Honest non-coverage.
 
+## Contract-intelligence layer (extension)
+
+A second document mode in the same repo (`src/prelit/contracts/`), built
+on the same discipline as the case pipeline: grounded extraction, an
+approval hold on anything that would change a document, and a frozen,
+hash-locked eval. The subject matter is contracts: how an agreement moves
+through a customer's organization, checked against the positions that
+customer has standardized.
+
+- **Synthetic corpus + playbook** - 6 hand-authored contracts (MSA, NDA,
+  DPA; invented companies only) and one fictional customer's playbook:
+  standard positions per clause type (liability cap basis, confidentiality
+  survival, governing law, termination notice, breach notification,
+  sub-processor notice, mutual indemnity), each rule carrying its own
+  severity. Both are hash-locked artifacts (`data/contracts_v1.json`,
+  `data/playbook_v1.json`).
+- **Playbook-driven clause review** - contracts are segmented into
+  clauses, classified by type, and checked rule by rule. Every deviation
+  flag carries a verbatim citation from the contract text: the sentence
+  that triggered the rule, or the full clause when the deviation is an
+  absence.
+- **Redline suggestions behind the approval hold** - each deviation gets
+  a proposed replacement (the playbook's standard language for that
+  clause type) in the HELD state. The only path to a redlined document
+  is a recorded human approval in the ApprovalBook; rendering with zero
+  approvals returns the contract unchanged, and a second decision on the
+  same proposal raises.
+- **Deviation + obligation roll-up** - per contract: deviations by
+  severity, and obligations extracted as (who, what, when) triples from
+  commitment sentences with an explicit trigger or deadline; plus a
+  portfolio roll-up across the set.
+- **Mock CLM seam** - a `CLMAdapter` interface with an in-memory mock
+  implementation: it serves contract metadata and accepts approved
+  redlines only (a held push raises), with idempotency-keyed receipts.
+  It is a mock: no real CLM, no external calls, synthetic metadata only.
+  The seam is the deliverable, not a claimed integration.
+- **Frozen eval** - labels were hand-written and hash-locked before the
+  engine ran (45 clauses, 10 planted deviations, 10 expected redlines,
+  16 obligations). Results: clause extraction P/R 1.0/1.0, deviation
+  detection P/R 1.0/1.0, 0 false flags on the 2 clean contracts,
+  citations verified 10/10, redline appropriateness 10/10, obligation
+  P/R 1.0/1.0, approval gate 0 unapproved applies. Full tables, the one
+  engine bug found and fixed during the run, and the known v1 limits:
+  `EVAL.md`, `eval/report_contracts_v1.json`. The dashboard carries a
+  contract-review view fed by the same frozen snapshot.
+
 ## Stack — what is actually in the code
 
 - **Pydantic AI** — real `pydantic_ai.Agent` objects (`src/prelit/agents.py`)
@@ -121,6 +167,8 @@ python -m venv .venv && .venv/bin/pip install -e .
 .venv/bin/python eval/run_eval.py --dataset data/dataset_v1.json --out eval/report_v1.json
 .venv/bin/python eval/run_eval.py --dataset data/dataset_v3.json --out eval/report_v3.json
 .venv/bin/python eval/gate.py eval/report_v3.json
+.venv/bin/python eval/run_contract_eval.py --out eval/report_contracts_v1.json
+.venv/bin/python eval/contract_gate.py eval/report_contracts_v1.json
 .venv/bin/uvicorn prelit.api:app --app-dir src  # API on :8000
 cd frontend && npm install && npm run build     # dashboard -> ../docs
 ```
@@ -201,3 +249,9 @@ queue scenarios 3/3. Gate PASS. See `EVAL.md`, `eval/report_v3.json`.
 - **Legal sufficiency** — groundedness is checked against the synthetic
   record only; no claim that any draft is a legally sufficient demand, and
   the SOL table is a simplified synthetic-data policy, not legal advice.
+- **Contract layer limits** - the contract checkers are deterministic
+  pattern rules over one synthetic corpus format (numbered headings on
+  the clause line); missing-clause detection, word-level redlines, and
+  spelled-out-only durations are out of scope in v1 (full list in
+  `EVAL.md`). No real contract, playbook, or CLM is involved anywhere in
+  the contract layer.

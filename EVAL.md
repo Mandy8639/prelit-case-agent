@@ -103,3 +103,61 @@ compute, and the eval proves it.
 
 Gate on v3: PASS (see CI) — the gate also fails on incomplete traces or a
 failed queue scenario.
+
+## Contract layer v1 - 6 synthetic contracts, frozen labels
+
+A separate frozen eval for the contract-intelligence layer (see README,
+"Contract-intelligence layer"). Three hash-locked artifacts, all committed
+before the review engine ran:
+
+- Playbook (fictional customer positions, 12 rules): sha256 `9d11ea1622b274af9bd2ad00dfc763a6eddeb626d2ca2152d4efca37c2461c41`
+- Corpus (6 contracts: 3 MSA, 2 NDA, 1 DPA; invented parties): sha256 `a96330bc22aac6b2cb8207e8635346f42946ef68ae9207dff13995954bf08ce1`
+- Labels (hand-written: 45 clauses, 10 planted deviations, 10 expected redlines, 16 obligations): sha256 `8807981ac35e6de3e5db3c366726089e14335512020266c687d6a1cf9e2ffe62`
+
+Runner: `eval/run_contract_eval.py` → `eval/report_contracts_v1.json`.
+Gate: `eval/contract_gate.py` (hard bars: citation verification 100%, zero
+unapproved applies, zero false flags on clean contracts).
+
+| Dimension | Result |
+|---|---|
+| Clause extraction precision / recall | 1.0 / 1.0 (45/45) |
+| Deviation detection precision / recall | 1.0 / 1.0 (10/10 planted) |
+| Severity agreement on matched deviations | 10/10 |
+| False flags on clean contracts | 0 (2 clean contracts) |
+| Citation verification (verbatim in source) | 10/10 |
+| Redline appropriateness vs labeled expected edits | 10/10 |
+| Obligation extraction precision / recall | 1.0 / 1.0 (16/16) |
+| Approval gate: unapproved applies | 0 |
+| Approval gate: held CLM pushes blocked | 10/10 |
+| Approval gate: applied after approval | 10/10, idempotent replay verified |
+
+### Failure found and fixed during the run (engine fix, labels untouched)
+
+First run scored deviation recall 9/10: the sub-processor notice check for
+CTR-DPA-01 was satisfied by the word "notify" in the same clause's breach
+notification sentence, which is a different promise. The checker now scopes
+the notice patterns to the sub-processor sentence(s) only. Labels were not
+changed; the fix is in `src/prelit/contracts/review.py` and is covered by
+`test_subprocessor_notice_scoped_to_subprocessor_sentence`.
+
+### Known v1 limits (honest non-coverage for this layer)
+
+- **Missing-clause detection is out of scope.** A contract that omits a
+  required clause type entirely produces no flag; absence checks exist only
+  inside a present clause (no cap stated, no breach period stated, silent
+  on sub-processors).
+- **Segmentation assumes the corpus format**: numbered headings on the
+  same line as the clause body. Other layouts (headings on their own line,
+  lettered exhibits, scanned PDFs) are not parsed.
+- **Durations must be written in the "word (digit)" style** ("thirty (30)
+  days") for the numeric checks to read them; a bare "30 days" is also
+  matched, but spelled-out-only numbers ("thirty days") are not.
+- **Redline suggestions are whole-clause replacements** with the playbook
+  standard language for the clause type, not surgical word-level edits.
+- **Obligations require an explicit "shall" plus a "within"/"upon"
+  trigger**; commitments phrased with "will", "must", or "agrees to" are
+  not extracted.
+- The checkers are deterministic pattern rules, not a model. That is the
+  honest scope of this layer: it proves the workflow shape (grounded
+  flags, approval hold, frozen eval) on synthetic contracts, not legal
+  judgment.

@@ -1,0 +1,121 @@
+{
+ "playbook_id": "synthetic-customer-playbook",
+ "version": "v1",
+ "customer": "Fictional customer (synthetic)",
+ "allowed_governing_law": [
+  "Delaware",
+  "New York",
+  "California"
+ ],
+ "standard_governing_law": "Delaware",
+ "rules": [
+  {
+   "rule_id": "confidentiality.no_perpetual",
+   "clause_type": "confidentiality",
+   "severity": "high",
+   "kind": "forbidden",
+   "pattern": "perpetu",
+   "description": "Confidentiality obligations must not be perpetual or indefinite."
+  },
+  {
+   "rule_id": "confidentiality.term_max_5y",
+   "clause_type": "confidentiality",
+   "severity": "medium",
+   "kind": "numeric",
+   "max_years": 5,
+   "description": "Confidentiality survival must be stated and must not exceed 5 years."
+  },
+  {
+   "rule_id": "confidentiality.term_missing",
+   "clause_type": "confidentiality",
+   "severity": "low",
+   "kind": "numeric",
+   "description": "Confidentiality survival period is not stated."
+  },
+  {
+   "rule_id": "liability_cap.no_uncapped",
+   "clause_type": "liability_cap",
+   "severity": "high",
+   "kind": "forbidden",
+   "pattern": "unlimited",
+   "description": "Liability must not be stated as unlimited."
+  },
+  {
+   "rule_id": "liability_cap.cap_basis_fees_12mo",
+   "clause_type": "liability_cap",
+   "severity": "medium",
+   "kind": "required",
+   "description": "The liability cap must be based on fees paid in the twelve (12) months preceding the claim."
+  },
+  {
+   "rule_id": "liability_cap.cap_missing",
+   "clause_type": "liability_cap",
+   "severity": "high",
+   "kind": "required",
+   "description": "The contract states no liability cap at all."
+  },
+  {
+   "rule_id": "indemnification.mutual_required",
+   "clause_type": "indemnification",
+   "severity": "medium",
+   "kind": "required",
+   "patterns": [
+    "each party shall indemnify",
+    "mutually"
+   ],
+   "description": "Indemnification must be mutual (each party indemnifies the other)."
+  },
+  {
+   "rule_id": "governing_law.allowed_state",
+   "clause_type": "governing_law",
+   "severity": "medium",
+   "kind": "allowed_set",
+   "description": "Governing law must be one of the approved states."
+  },
+  {
+   "rule_id": "term_termination.notice_min_30",
+   "clause_type": "term_termination",
+   "severity": "medium",
+   "kind": "numeric",
+   "min_days": 30,
+   "description": "Termination for convenience requires at least 30 days of prior written notice."
+  },
+  {
+   "rule_id": "data_protection.breach_notice_72h",
+   "clause_type": "data_protection",
+   "severity": "high",
+   "kind": "numeric",
+   "max_hours": 72,
+   "description": "Breach or security-incident notification must be within 72 hours of awareness."
+  },
+  {
+   "rule_id": "data_protection.breach_notice_missing",
+   "clause_type": "data_protection",
+   "severity": "high",
+   "kind": "required",
+   "description": "The data protection clause states no breach notification period."
+  },
+  {
+   "rule_id": "data_protection.subprocessor_notice",
+   "clause_type": "data_protection",
+   "severity": "medium",
+   "kind": "required",
+   "patterns": [
+    "prior written notice",
+    "prior written consent",
+    "notify",
+    "notice of"
+   ],
+   "description": "Sub-processor changes require prior written notice to, or consent of, the customer."
+  }
+ ],
+ "standard_language": {
+  "confidentiality": "Each party shall hold the other party's Confidential Information in confidence for a period of three (3) years following the date of disclosure and shall not disclose it except as permitted under this Agreement.",
+  "liability_cap": "Each party's aggregate liability arising under or in connection with this Agreement shall not exceed the fees paid under this Agreement in the twelve (12) months immediately preceding the event giving rise to the claim.",
+  "indemnification": "Each party shall indemnify, defend, and hold harmless the other party from and against third-party claims arising from the indemnifying party's breach of this Agreement or its negligence or willful misconduct.",
+  "governing_law": "This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware, without regard to its conflict-of-law principles.",
+  "term_termination": "Either party may terminate this Agreement for convenience upon thirty (30) days' prior written notice to the other party.",
+  "data_protection": "The Provider shall notify the Customer of any confirmed personal data breach within seventy-two (72) hours of becoming aware of it. The Provider shall provide prior written notice before appointing any new sub-processors that will process Customer Data."
+ },
+ "content_hash": "9d11ea1622b274af9bd2ad00dfc763a6eddeb626d2ca2152d4efca37c2461c41"
+}
