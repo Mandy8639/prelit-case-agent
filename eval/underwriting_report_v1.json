@@ -1,0 +1,150 @@
+{
+ "dataset_id": "prelit-underwriting",
+ "dataset_version": "v1",
+ "dataset_hash": "48aa0fa040dfc6a242a5e77f0db4f0f9b43aaa458ee2a9740826b2fa31448ea0",
+ "cases": 16,
+ "label": "",
+ "notice": "Synthetic documents only: every application and bank statement in this module is invented. The CRM is a stand-in, email is draft-only, and the underwriting rules are a simplified public-practice rule set, not AFG's criteria. The packet is a recommendation for a named human underwriter; the agent never approves or declines.",
+ "passed": 16,
+ "failed": 0,
+ "false_ready": 0,
+ "per_case": {
+  "U-01": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "status": "READY",
+    "recommendation": "RECOMMEND_APPROVE"
+   }
+  },
+  "U-02": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "status": "HOLD",
+    "recommendation": null
+   }
+  },
+  "U-03": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "status": "READY",
+    "recommendation": "MORE_INFO"
+   }
+  },
+  "U-04": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "status": "BLOCK",
+    "recommendation": null
+   }
+  },
+  "U-05": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "status": "READY",
+    "recommendation": "MORE_INFO"
+   }
+  },
+  "U-06": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "status": "READY",
+    "recommendation": "RECOMMEND_APPROVE"
+   }
+  },
+  "U-07": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "status": "READY",
+    "recommendation": "ABSTAIN"
+   }
+  },
+  "V-01": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "rejected": [
+     "requested_amount"
+    ]
+   }
+  },
+  "V-02": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "clean_verifies": true,
+    "tampered_verifies": false,
+    "caught": [
+     "99,999.00"
+    ]
+   }
+  },
+  "V-03": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "compared": [
+     "U-01",
+     "U-03",
+     "U-05",
+     "U-06",
+     "U-07"
+    ],
+    "agreement": 1.0
+   }
+  },
+  "C-01": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "notes": 1
+   }
+  },
+  "C-02": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "drift_fields": [
+     "status"
+    ]
+   }
+  },
+  "C-03": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "send_status": "HOLD",
+    "outbox": 0
+   }
+  },
+  "C-04": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "leaks": 0
+   }
+  },
+  "G-01": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "auto": "BLOCKED",
+    "named": "RECORDED"
+   }
+  },
+  "G-02": {
+   "passed": true,
+   "problems": [],
+   "detail": {
+    "status": "READY",
+    "recommendation": "ABSTAIN"
+   }
+  }
+ }
+}

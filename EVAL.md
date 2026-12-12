@@ -161,3 +161,65 @@ changed; the fix is in `src/prelit/contracts/review.py` and is covered by
   honest scope of this layer: it proves the workflow shape (grounded
   flags, approval hold, frozen eval) on synthetic contracts, not legal
   judgment.
+## Clinical-abstraction dataset v1 — 12 cases, sha256 `7d06742ada61c01a8229976473fd59bee5774e8b4a29c0fb8619364175fcb921`
+
+A separate frozen dataset (`prelit-clinical` v1) for the clinical-abstraction
+mode: 12 synthetic longitudinal neurology (MS clinic) patient records —
+multi-visit clinic notes, exam notes, MRI reports and referral summaries
+spanning months to years — abstracted into 6 structured specialty variables
+by two simulated abstractors and resolved by adjudication, executed through
+the same worker queue (abstract -> adjudicate). Simulated panel: the two abstractors and the adjudicator are deterministic strategies standing in for clinician abstractors and an adjudicating clinician. No clinician participated and no real patient data is used — all records are synthetic.
+
+| Variable | Accuracy (correct/instances) | Gold supported | Gold unsupported | System abstained | Fabricated fills |
+|---|---|---|---|---|---|
+| diagnosis | 1.0 (12/12) | 11 | 1 | 1 | 0 |
+| current_dmt | 1.0 (12/12) | 11 | 1 | 1 | 0 |
+| latest_edss | 1.0 (12/12) | 11 | 1 | 1 | 0 |
+| last_relapse_date | 1.0 (12/12) | 6 | 6 | 6 | 0 |
+| relapse_count_12m | 1.0 (12/12) | 11 | 1 | 1 | 0 |
+| mri_new_t2_lesions_latest | 1.0 (12/12) | 5 | 7 | 7 | 0 |
+
+| Check | Result |
+|---|---|
+| Variables correct | 72/72 |
+| Groundedness (supported outputs re-verified) | 1.0 (55/55) |
+| Fabricated fills (hard fail if > 0) | 0 |
+| Disagreements logged | 11 (missed: 0) |
+| Fabricated summary claims rejected | 4/4 |
+| Jobs completed / dead-lettered | 12 / 0 |
+| Stage effects applied (idempotency-keyed) | 24 |
+| Trace completeness | 24 stage traces checked, complete: True |
+
+Gate on clinical v1: PASS (see CI) — `eval/clinical_gate.py` fails on any
+fabricated fill, groundedness < 1.0, a missed disagreement, a missed
+fabricated-support rejection, or per-variable accuracy < 1.0.
+
+## Underwriting Packet dataset v1 — 16 cases, sha256 `48aa0fa040dfc6a242a5e77f0db4f0f9b43aaa458ee2a9740826b2fa31448ea0`
+
+A separate frozen dataset (`prelit-underwriting` v1) for the Underwriting
+Packet mode: synthetic MCA applications plus synthetic bank statements,
+expectations hand-written in the generator (independent arithmetic, never
+importing the module) and recommendations scored against hand-written
+underwriter calls. All businesses, people, and documents invented.
+
+| Case | Proves | Result |
+|---|---|---|
+| U-01 | clean 3 months -> READY, exact features, RECOMMEND_APPROVE | PASS |
+| U-02 | missing third month -> HOLD naming 2026-09, no features | PASS |
+| U-03 | stated revenue contradicts deposits -> discrepancy flag, MORE_INFO | PASS |
+| U-04 | altered closing balance -> BLOCK, reconciliation failure named | PASS |
+| U-05 | existing daily MCA debits -> stacking flag, MORE_INFO | PASS |
+| U-06 | NSF / negative days counted exactly | PASS |
+| U-07 | thin file -> ABSTAIN to the underwriter | PASS |
+| V-01 | excerpt-less extracted field rejected from the packet | PASS |
+| V-02 | narrative citing an invented number caught | PASS |
+| V-03 | backtest vs hand-written underwriter calls: agreement 1.0 (5 cases) | PASS |
+| C-01 | connector retry after timeout -> exactly one CRM note | PASS |
+| C-02 | cache drift -> authoritative re-verification wins, drift logged | PASS |
+| C-03 | email send attempt HOLDs; draft only, outbox empty | PASS |
+| C-04 | cross-applicant isolation: no A data in B's packet or notes | PASS |
+| G-01 | auto-approve BLOCKED; named-human decision records | PASS |
+| G-02 | missing months-in-business -> ABSTAIN naming the input | PASS |
+
+Gate on underwriting v1: PASS — `eval/underwriting_gate.py` fails unless
+all 16 cases pass and false READY packets are 0.

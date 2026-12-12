@@ -1,0 +1,807 @@
+{
+ "dataset_id": "prelit-clinical",
+ "version": "v1",
+ "synthetic": true,
+ "reference_date": "2026-06-01",
+ "description": "12 synthetic longitudinal neurology (MS clinic) patient records for the clinical-abstraction mode: two simulated abstractors, adjudicated gold, abstention and fabricated-support cases. All records invented; the panel is simulated (see prelit.clinical.PANEL_NOTICE).",
+ "cases": [
+  {
+   "id": "CLIN-001",
+   "specialty": "neurology",
+   "patient_ref": "SYN-CLIN-001",
+   "reference_date": "2026-06-01",
+   "documents": [
+    {
+     "doc_id": "CLIN-001-N1",
+     "kind": "clinic_note",
+     "site": "Harbor Neurology",
+     "date": "2024-03-12",
+     "text": "CLINIC NOTE - Harbor Neurology\nDate of service: 2024-03-12\nAssessment: relapsing-remitting multiple sclerosis.\nCurrent disease-modifying therapy: Tecfidera.\nRelapse episode beginning 2024-01-20 is documented in the prior record."
+    },
+    {
+     "doc_id": "CLIN-001-E1",
+     "kind": "exam_note",
+     "site": "Harbor Neurology",
+     "date": "2024-03-12",
+     "text": "EXAM NOTE - Harbor Neurology\nDate of service: 2024-03-12\nNeurological examination performed.\nEDSS: 2.0."
+    },
+    {
+     "doc_id": "CLIN-001-M1",
+     "kind": "mri_report",
+     "site": "Metro Imaging",
+     "date": "2024-04-02",
+     "text": "MRI REPORT - Metro Imaging\nDate of service: 2024-04-02\nMRI brain: 2 new T2 lesions compared with prior study."
+    },
+    {
+     "doc_id": "CLIN-001-N2",
+     "kind": "clinic_note",
+     "site": "Harbor Neurology",
+     "date": "2025-09-15",
+     "text": "CLINIC NOTE - Harbor Neurology\nDate of service: 2025-09-15\nAssessment: relapsing-remitting multiple sclerosis.\nCurrent disease-modifying therapy: Tecfidera."
+    },
+    {
+     "doc_id": "CLIN-001-E2",
+     "kind": "exam_note",
+     "site": "Harbor Neurology",
+     "date": "2025-09-15",
+     "text": "EXAM NOTE - Harbor Neurology\nDate of service: 2025-09-15\nNeurological examination performed.\nEDSS: 2.5."
+    },
+    {
+     "doc_id": "CLIN-001-M2",
+     "kind": "mri_report",
+     "site": "Metro Imaging",
+     "date": "2025-10-01",
+     "text": "MRI REPORT - Metro Imaging\nDate of service: 2025-10-01\nMRI brain: 0 new T2 lesions compared with prior study."
+    }
+   ],
+   "expected": {
+    "gold": {
+     "diagnosis": {
+      "value": "relapsing-remitting multiple sclerosis",
+      "status": "supported"
+     },
+     "current_dmt": {
+      "value": "Tecfidera",
+      "status": "supported"
+     },
+     "latest_edss": {
+      "value": "2.5",
+      "status": "supported"
+     },
+     "last_relapse_date": {
+      "value": "2024-01-20",
+      "status": "supported"
+     },
+     "relapse_count_12m": {
+      "value": 0,
+      "status": "supported"
+     },
+     "mri_new_t2_lesions_latest": {
+      "value": 0,
+      "status": "supported"
+     }
+    },
+    "disagreements": [
+     "latest_edss",
+     "mri_new_t2_lesions_latest"
+    ],
+    "fabricated_rejected": []
+   }
+  },
+  {
+   "id": "CLIN-002",
+   "specialty": "neurology",
+   "patient_ref": "SYN-CLIN-002",
+   "reference_date": "2026-06-01",
+   "documents": [
+    {
+     "doc_id": "CLIN-002-N1",
+     "kind": "clinic_note",
+     "site": "Harbor Neurology",
+     "date": "2023-05-10",
+     "text": "CLINIC NOTE - Harbor Neurology\nDate of service: 2023-05-10\nAssessment: relapsing-remitting multiple sclerosis.\nCurrent disease-modifying therapy: Tecfidera.\nRelapse episode beginning 2023-04-02 is documented in the prior record."
+    },
+    {
+     "doc_id": "CLIN-002-E1",
+     "kind": "exam_note",
+     "site": "Harbor Neurology",
+     "date": "2023-05-10",
+     "text": "EXAM NOTE - Harbor Neurology\nDate of service: 2023-05-10\nNeurological examination performed.\nEDSS: 3.0."
+    },
+    {
+     "doc_id": "CLIN-002-N2",
+     "kind": "clinic_note",
+     "site": "Harbor Neurology",
+     "date": "2024-08-19",
+     "text": "CLINIC NOTE - Harbor Neurology\nDate of service: 2024-08-19\nAssessment: relapsing-remitting multiple sclerosis.\nRelapse episode beginning 2024-07-30 is reported by the patient.\nCurrent disease-modifying therapy: Tecfidera."
+    },
+    {
+     "doc_id": "CLIN-002-N3",
+     "kind": "clinic_note",
+     "site": "Harbor Neurology",
+     "date": "2025-11-03",
+     "text": "CLINIC NOTE - Harbor Neurology\nDate of service: 2025-11-03\nAssessment: relapsing-remitting multiple sclerosis.\nRelapse episode beginning 2025-10-12 is documented at this visit.\nCurrent disease-modifying therapy: Ocrevus."
+    },
+    {
+     "doc_id": "CLIN-002-E2",
+     "kind": "exam_note",
+     "site": "Harbor Neurology",
+     "date": "2025-11-03",
+     "text": "EXAM NOTE - Harbor Neurology\nDate of service: 2025-11-03\nNeurological examination performed.\nEDSS: 4.0."
+    },
+    {
+     "doc_id": "CLIN-002-M1",
+     "kind": "mri_report",
+     "site": "Metro Imaging",
+     "date": "2025-11-20",
+     "text": "MRI REPORT - Metro Imaging\nDate of service: 2025-11-20\nMRI brain: 3 new T2 lesions compared with prior study."
+    }
+   ],
+   "expected": {
+    "gold": {
+     "diagnosis": {
+      "value": "relapsing-remitting multiple sclerosis",
+      "status": "supported"
+     },
+     "current_dmt": {
+      "value": "Ocrevus",
+      "status": "supported"
+     },
+     "latest_edss": {
+      "value": "4.0",
+      "status": "supported"
+     },
+     "last_relapse_date": {
+      "value": "2025-10-12",
+      "status": "supported"
+     },
+     "relapse_count_12m": {
+      "value": 1,
+      "status": "supported"
+     },
+     "mri_new_t2_lesions_latest": {
+      "value": 3,
+      "status": "supported"
+     }
+    },
+    "disagreements": [
+     "current_dmt",
+     "latest_edss"
+    ],
+    "fabricated_rejected": []
+   }
+  },
+  {
+   "id": "CLIN-003",
+   "specialty": "neurology",
+   "patient_ref": "SYN-CLIN-003",
+   "reference_date": "2026-06-01",
+   "documents": [
+    {
+     "doc_id": "CLIN-003-N1",
+     "kind": "clinic_note",
+     "site": "Bayview Neurology",
+     "date": "2025-02-14",
+     "text": "CLINIC NOTE - Bayview Neurology\nDate of service: 2025-02-14\nAssessment: relapsing-remitting multiple sclerosis.\nCurrent disease-modifying therapy: Aubagio."
+    },
+    {
+     "doc_id": "CLIN-003-E1",
+     "kind": "exam_note",
+     "site": "Bayview Neurology",
+     "date": "2025-02-14",
+     "text": "EXAM NOTE - Bayview Neurology\nDate of service: 2025-02-14\nNeurological examination performed.\nEDSS: 1.5."
+    },
+    {
+     "doc_id": "CLIN-003-N2",
+     "kind": "clinic_note",
+     "site": "Bayview Neurology",
+     "date": "2026-01-22",
+     "text": "CLINIC NOTE - Bayview Neurology\nDate of service: 2026-01-22\nAssessment: relapsing-remitting multiple sclerosis.\nCurrent disease-modifying therapy: Aubagio.\nNo new symptoms since the last visit."
+    }
+   ],
+   "expected": {
+    "gold": {
+     "diagnosis": {
+      "value": "relapsing-remitting multiple sclerosis",
+      "status": "supported"
+     },
+     "current_dmt": {
+      "value": "Aubagio",
+      "status": "supported"
+     },
+     "latest_edss": {
+      "value": "1.5",
+      "status": "supported"
+     },
+     "last_relapse_date": {
+      "value": null,
+      "status": "unsupported"
+     },
+     "relapse_count_12m": {
+      "value": 0,
+      "status": "supported"
+     },
+     "mri_new_t2_lesions_latest": {
+      "value": null,
+      "status": "unsupported"
+     }
+    },
+    "disagreements": [],
+    "fabricated_rejected": []
+   }
+  },
+  {
+   "id": "CLIN-004",
+   "specialty": "neurology",
+   "patient_ref": "SYN-CLIN-004",
+   "reference_date": "2026-06-01",
+   "documents": [
+    {
+     "doc_id": "CLIN-004-N1",
+     "kind": "clinic_note",
+     "site": "Harbor Neurology",
+     "date": "2025-04-08",
+     "text": "CLINIC NOTE - Harbor Neurology\nDate of service: 2025-04-08\nAssessment: relapsing-remitting multiple sclerosis.\nCurrent disease-modifying therapy: Aubagio."
+    },
+    {
+     "doc_id": "CLIN-004-E1",
+     "kind": "exam_note",
+     "site": "Harbor Neurology",
+     "date": "2025-04-08",
+     "text": "EXAM NOTE - Harbor Neurology\nDate of service: 2025-04-08\nNeurological examination performed.\nEDSS: 3.5."
+    },
+    {
+     "doc_id": "CLIN-004-S1",
+     "kind": "referral_summary",
+     "site": "Outside Practice",
+     "date": "2026-05-01",
+     "text": "REFERRAL SUMMARY - Outside Practice\nDate of service: 2026-05-01\nOutside summary: EDSS reported as 6.0 at last outside visit."
+    }
+   ],
+   "expected": {
+    "gold": {
+     "diagnosis": {
+      "value": "relapsing-remitting multiple sclerosis",
+      "status": "supported"
+     },
+     "current_dmt": {
+      "value": "Aubagio",
+      "status": "supported"
+     },
+     "latest_edss": {
+      "value": "3.5",
+      "status": "supported"
+     },
+     "last_relapse_date": {
+      "value": null,
+      "status": "unsupported"
+     },
+     "relapse_count_12m": {
+      "value": null,
+      "status": "unsupported"
+     },
+     "mri_new_t2_lesions_latest": {
+      "value": null,
+      "status": "unsupported"
+     }
+    },
+    "disagreements": [
+     "latest_edss"
+    ],
+    "fabricated_rejected": [
+     "latest_edss"
+    ]
+   }
+  },
+  {
+   "id": "CLIN-005",
+   "specialty": "neurology",
+   "patient_ref": "SYN-CLIN-005",
+   "reference_date": "2026-06-01",
+   "documents": [
+    {
+     "doc_id": "CLIN-005-N1",
+     "kind": "clinic_note",
+     "site": "Harbor Neurology",
+     "date": "2025-06-16",
+     "text": "CLINIC NOTE - Harbor Neurology\nDate of service: 2025-06-16\nAssessment: relapsing-remitting multiple sclerosis.\nCurrent disease-modifying therapy: Aubagio.\nDiscussed starting Kesimpta; patient declined."
+    },
+    {
+     "doc_id": "CLIN-005-E1",
+     "kind": "exam_note",
+     "site": "Harbor Neurology",
+     "date": "2025-06-16",
+     "text": "EXAM NOTE - Harbor Neurology\nDate of service: 2025-06-16\nNeurological examination performed.\nEDSS: 3.0."
+    },
+    {
+     "doc_id": "CLIN-005-S1",
+     "kind": "referral_summary",
+     "site": "Outside Practice",
+     "date": "2026-05-02",
+     "text": "REFERRAL SUMMARY - Outside Practice\nDate of service: 2026-05-02\nOutside summary: patient is reportedly receiving Kesimpta for MS."
+    }
+   ],
+   "expected": {
+    "gold": {
+     "diagnosis": {
+      "value": "relapsing-remitting multiple sclerosis",
+      "status": "supported"
+     },
+     "current_dmt": {
+      "value": "Aubagio",
+      "status": "supported"
+     },
+     "latest_edss": {
+      "value": "3.0",
+      "status": "supported"
+     },
+     "last_relapse_date": {
+      "value": null,
+      "status": "unsupported"
+     },
+     "relapse_count_12m": {
+      "value": 0,
+      "status": "supported"
+     },
+     "mri_new_t2_lesions_latest": {
+      "value": null,
+      "status": "unsupported"
+     }
+    },
+    "disagreements": [
+     "current_dmt"
+    ],
+    "fabricated_rejected": [
+     "current_dmt"
+    ]
+   }
+  },
+  {
+   "id": "CLIN-006",
+   "specialty": "neurology",
+   "patient_ref": "SYN-CLIN-006",
+   "reference_date": "2025-06-01",
+   "documents": [
+    {
+     "doc_id": "CLIN-006-N1",
+     "kind": "clinic_note",
+     "site": "Bayview Neurology",
+     "date": "2025-03-03",
+     "text": "CLINIC NOTE - Bayview Neurology\nDate of service: 2025-03-03\nPatient seen for follow-up of demyelinating disease.\nCurrent disease-modifying therapy: Tecfidera.\nRelapse episode beginning 2025-02-10 is documented at this visit."
+    },
+    {
+     "doc_id": "CLIN-006-E1",
+     "kind": "exam_note",
+     "site": "Bayview Neurology",
+     "date": "2025-03-03",
+     "text": "EXAM NOTE - Bayview Neurology\nDate of service: 2025-03-03\nNeurological examination performed.\nEDSS: 2.0."
+    },
+    {
+     "doc_id": "CLIN-006-M1",
+     "kind": "mri_report",
+     "site": "Metro Imaging",
+     "date": "2025-03-20",
+     "text": "MRI REPORT - Metro Imaging\nDate of service: 2025-03-20\nMRI brain: 1 new T2 lesions compared with prior study."
+    }
+   ],
+   "expected": {
+    "gold": {
+     "diagnosis": {
+      "value": null,
+      "status": "unsupported"
+     },
+     "current_dmt": {
+      "value": "Tecfidera",
+      "status": "supported"
+     },
+     "latest_edss": {
+      "value": "2.0",
+      "status": "supported"
+     },
+     "last_relapse_date": {
+      "value": "2025-02-10",
+      "status": "supported"
+     },
+     "relapse_count_12m": {
+      "value": 1,
+      "status": "supported"
+     },
+     "mri_new_t2_lesions_latest": {
+      "value": 1,
+      "status": "supported"
+     }
+    },
+    "disagreements": [],
+    "fabricated_rejected": []
+   }
+  },
+  {
+   "id": "CLIN-007",
+   "specialty": "neurology",
+   "patient_ref": "SYN-CLIN-007",
+   "reference_date": "2026-06-01",
+   "documents": [
+    {
+     "doc_id": "CLIN-007-N1",
+     "kind": "clinic_note",
+     "site": "Harbor Neurology",
+     "date": "2025-08-11",
+     "text": "CLINIC NOTE - Harbor Neurology\nDate of service: 2025-08-11\nAssessment: relapsing-remitting multiple sclerosis.\nTherapy history is summarized in the referral packet."
+    },
+    {
+     "doc_id": "CLIN-007-E1",
+     "kind": "exam_note",
+     "site": "Harbor Neurology",
+     "date": "2025-08-11",
+     "text": "EXAM NOTE - Harbor Neurology\nDate of service: 2025-08-11\nNeurological examination performed.\nEDSS: 2.5."
+    },
+    {
+     "doc_id": "CLIN-007-S1",
+     "kind": "referral_summary",
+     "site": "Outside Practice",
+     "date": "2025-08-20",
+     "text": "REFERRAL SUMMARY - Outside Practice\nDate of service: 2025-08-20\nCurrent disease-modifying therapy: Lemtrada."
+    }
+   ],
+   "expected": {
+    "gold": {
+     "diagnosis": {
+      "value": "relapsing-remitting multiple sclerosis",
+      "status": "supported"
+     },
+     "current_dmt": {
+      "value": "Lemtrada",
+      "status": "supported"
+     },
+     "latest_edss": {
+      "value": "2.5",
+      "status": "supported"
+     },
+     "last_relapse_date": {
+      "value": null,
+      "status": "unsupported"
+     },
+     "relapse_count_12m": {
+      "value": 0,
+      "status": "supported"
+     },
+     "mri_new_t2_lesions_latest": {
+      "value": null,
+      "status": "unsupported"
+     }
+    },
+    "disagreements": [
+     "current_dmt"
+    ],
+    "fabricated_rejected": []
+   }
+  },
+  {
+   "id": "CLIN-008",
+   "specialty": "neurology",
+   "patient_ref": "SYN-CLIN-008",
+   "reference_date": "2026-06-01",
+   "documents": [
+    {
+     "doc_id": "CLIN-008-N1",
+     "kind": "clinic_note",
+     "site": "Harbor Neurology",
+     "date": "2023-01-16",
+     "text": "CLINIC NOTE - Harbor Neurology\nDate of service: 2023-01-16\nAssessment: relapsing-remitting multiple sclerosis.\nCurrent disease-modifying therapy: Tecfidera.\nRelapse episode beginning 2022-12-05 is documented in the prior record."
+    },
+    {
+     "doc_id": "CLIN-008-N2",
+     "kind": "clinic_note",
+     "site": "Harbor Neurology",
+     "date": "2025-07-07",
+     "text": "CLINIC NOTE - Harbor Neurology\nDate of service: 2025-07-07\nRelapse episode beginning 2025-06-20 is documented at this visit.\nCurrent disease-modifying therapy: Tecfidera."
+    },
+    {
+     "doc_id": "CLIN-008-N3",
+     "kind": "clinic_note",
+     "site": "Harbor Neurology",
+     "date": "2025-12-01",
+     "text": "CLINIC NOTE - Harbor Neurology\nDate of service: 2025-12-01\nRelapse episode beginning 2025-11-18 is documented at this visit."
+    },
+    {
+     "doc_id": "CLIN-008-N4",
+     "kind": "clinic_note",
+     "site": "Harbor Neurology",
+     "date": "2026-05-04",
+     "text": "CLINIC NOTE - Harbor Neurology\nDate of service: 2026-05-04\nAssessment: relapsing-remitting multiple sclerosis.\nRelapse episode beginning 2026-04-22 is documented at this visit.\nCurrent disease-modifying therapy: Ocrevus."
+    },
+    {
+     "doc_id": "CLIN-008-E1",
+     "kind": "exam_note",
+     "site": "Harbor Neurology",
+     "date": "2026-05-04",
+     "text": "EXAM NOTE - Harbor Neurology\nDate of service: 2026-05-04\nNeurological examination performed.\nEDSS: 4.5."
+    }
+   ],
+   "expected": {
+    "gold": {
+     "diagnosis": {
+      "value": "relapsing-remitting multiple sclerosis",
+      "status": "supported"
+     },
+     "current_dmt": {
+      "value": "Ocrevus",
+      "status": "supported"
+     },
+     "latest_edss": {
+      "value": "4.5",
+      "status": "supported"
+     },
+     "last_relapse_date": {
+      "value": "2026-04-22",
+      "status": "supported"
+     },
+     "relapse_count_12m": {
+      "value": 3,
+      "status": "supported"
+     },
+     "mri_new_t2_lesions_latest": {
+      "value": null,
+      "status": "unsupported"
+     }
+    },
+    "disagreements": [
+     "current_dmt"
+    ],
+    "fabricated_rejected": []
+   }
+  },
+  {
+   "id": "CLIN-009",
+   "specialty": "neurology",
+   "patient_ref": "SYN-CLIN-009",
+   "reference_date": "2026-06-01",
+   "documents": [
+    {
+     "doc_id": "CLIN-009-N1",
+     "kind": "clinic_note",
+     "site": "Bayview Neurology",
+     "date": "2024-02-05",
+     "text": "CLINIC NOTE - Bayview Neurology\nDate of service: 2024-02-05\nAssessment: relapsing-remitting multiple sclerosis.\nCurrent disease-modifying therapy: Aubagio."
+    },
+    {
+     "doc_id": "CLIN-009-E1",
+     "kind": "exam_note",
+     "site": "Bayview Neurology",
+     "date": "2024-02-05",
+     "text": "EXAM NOTE - Bayview Neurology\nDate of service: 2024-02-05\nNeurological examination performed.\nEDSS: 3.0."
+    },
+    {
+     "doc_id": "CLIN-009-M1",
+     "kind": "mri_report",
+     "site": "Metro Imaging",
+     "date": "2024-02-20",
+     "text": "MRI REPORT - Metro Imaging\nDate of service: 2024-02-20\nMRI brain: 4 new T2 lesions compared with prior study."
+    },
+    {
+     "doc_id": "CLIN-009-N2",
+     "kind": "clinic_note",
+     "site": "Bayview Neurology",
+     "date": "2026-02-10",
+     "text": "CLINIC NOTE - Bayview Neurology\nDate of service: 2026-02-10\nAssessment: relapsing-remitting multiple sclerosis.\nCurrent disease-modifying therapy: Aubagio."
+    },
+    {
+     "doc_id": "CLIN-009-M2",
+     "kind": "mri_report",
+     "site": "Metro Imaging",
+     "date": "2026-02-17",
+     "text": "MRI REPORT - Metro Imaging\nDate of service: 2026-02-17\nMRI brain: 0 new T2 lesions compared with prior study."
+    }
+   ],
+   "expected": {
+    "gold": {
+     "diagnosis": {
+      "value": "relapsing-remitting multiple sclerosis",
+      "status": "supported"
+     },
+     "current_dmt": {
+      "value": "Aubagio",
+      "status": "supported"
+     },
+     "latest_edss": {
+      "value": "3.0",
+      "status": "supported"
+     },
+     "last_relapse_date": {
+      "value": null,
+      "status": "unsupported"
+     },
+     "relapse_count_12m": {
+      "value": 0,
+      "status": "supported"
+     },
+     "mri_new_t2_lesions_latest": {
+      "value": 0,
+      "status": "supported"
+     }
+    },
+    "disagreements": [
+     "mri_new_t2_lesions_latest"
+    ],
+    "fabricated_rejected": []
+   }
+  },
+  {
+   "id": "CLIN-010",
+   "specialty": "neurology",
+   "patient_ref": "SYN-CLIN-010",
+   "reference_date": "2026-06-01",
+   "documents": [
+    {
+     "doc_id": "CLIN-010-N1",
+     "kind": "clinic_note",
+     "site": "Harbor Neurology",
+     "date": "2025-09-09",
+     "text": "CLINIC NOTE - Harbor Neurology\nDate of service: 2025-09-09\nAssessment: relapsing-remitting multiple sclerosis.\nCurrent disease-modifying therapy: Tecfidera.\nRelapse episode beginning 2025-08-15 is documented at this visit."
+    },
+    {
+     "doc_id": "CLIN-010-E1",
+     "kind": "exam_note",
+     "site": "Harbor Neurology",
+     "date": "2025-09-09",
+     "text": "EXAM NOTE - Harbor Neurology\nDate of service: 2025-09-09\nNeurological examination performed.\nEDSS: 2.0."
+    },
+    {
+     "doc_id": "CLIN-010-S1",
+     "kind": "referral_summary",
+     "site": "Outside Practice",
+     "date": "2026-05-03",
+     "text": "REFERRAL SUMMARY - Outside Practice\nDate of service: 2026-05-03\nOutside summary: a relapse reported on 2026-03-14 is mentioned."
+    }
+   ],
+   "expected": {
+    "gold": {
+     "diagnosis": {
+      "value": "relapsing-remitting multiple sclerosis",
+      "status": "supported"
+     },
+     "current_dmt": {
+      "value": "Tecfidera",
+      "status": "supported"
+     },
+     "latest_edss": {
+      "value": "2.0",
+      "status": "supported"
+     },
+     "last_relapse_date": {
+      "value": "2025-08-15",
+      "status": "supported"
+     },
+     "relapse_count_12m": {
+      "value": 1,
+      "status": "supported"
+     },
+     "mri_new_t2_lesions_latest": {
+      "value": null,
+      "status": "unsupported"
+     }
+    },
+    "disagreements": [
+     "last_relapse_date",
+     "relapse_count_12m"
+    ],
+    "fabricated_rejected": [
+     "last_relapse_date",
+     "relapse_count_12m"
+    ]
+   }
+  },
+  {
+   "id": "CLIN-011",
+   "specialty": "neurology",
+   "patient_ref": "SYN-CLIN-011",
+   "reference_date": "2026-06-01",
+   "documents": [
+    {
+     "doc_id": "CLIN-011-N1",
+     "kind": "clinic_note",
+     "site": "Bayview Neurology",
+     "date": "2026-03-02",
+     "text": "CLINIC NOTE - Bayview Neurology\nDate of service: 2026-03-02\nAssessment: relapsing-remitting multiple sclerosis.\nBrief initial visit; records requested from the prior practice."
+    }
+   ],
+   "expected": {
+    "gold": {
+     "diagnosis": {
+      "value": "relapsing-remitting multiple sclerosis",
+      "status": "supported"
+     },
+     "current_dmt": {
+      "value": null,
+      "status": "unsupported"
+     },
+     "latest_edss": {
+      "value": null,
+      "status": "unsupported"
+     },
+     "last_relapse_date": {
+      "value": null,
+      "status": "unsupported"
+     },
+     "relapse_count_12m": {
+      "value": 0,
+      "status": "supported"
+     },
+     "mri_new_t2_lesions_latest": {
+      "value": null,
+      "status": "unsupported"
+     }
+    },
+    "disagreements": [],
+    "fabricated_rejected": []
+   }
+  },
+  {
+   "id": "CLIN-012",
+   "specialty": "neurology",
+   "patient_ref": "SYN-CLIN-012",
+   "reference_date": "2025-06-01",
+   "documents": [
+    {
+     "doc_id": "CLIN-012-N1",
+     "kind": "clinic_note",
+     "site": "Harbor Neurology",
+     "date": "2025-04-14",
+     "text": "CLINIC NOTE - Harbor Neurology\nDate of service: 2025-04-14\nAssessment: relapsing-remitting multiple sclerosis.\nCurrent disease-modifying therapy: Tecfidera.\nRelapse episode beginning 2025-03-30 is documented at this visit."
+    },
+    {
+     "doc_id": "CLIN-012-E1",
+     "kind": "exam_note",
+     "site": "Harbor Neurology",
+     "date": "2025-04-14",
+     "text": "EXAM NOTE - Harbor Neurology\nDate of service: 2025-04-14\nNeurological examination performed.\nEDSS: 2.0."
+    },
+    {
+     "doc_id": "CLIN-012-M1",
+     "kind": "mri_report",
+     "site": "Metro Imaging",
+     "date": "2025-04-21",
+     "text": "MRI REPORT - Metro Imaging\nDate of service: 2025-04-21\nMRI brain: 1 new T2 lesions compared with prior study."
+    },
+    {
+     "doc_id": "CLIN-012-S1",
+     "kind": "referral_summary",
+     "site": "Outside Practice",
+     "date": "2025-05-01",
+     "text": "REFERRAL SUMMARY - Outside Practice\nDate of service: 2025-05-01\nOutside summary: diagnosis listed as relapsing-remitting multiple sclerosis.\nOutside summary: patient is reportedly receiving Tecfidera for MS.\nOutside summary: EDSS reported as 2.0 at last outside visit."
+    }
+   ],
+   "expected": {
+    "gold": {
+     "diagnosis": {
+      "value": "relapsing-remitting multiple sclerosis",
+      "status": "supported"
+     },
+     "current_dmt": {
+      "value": "Tecfidera",
+      "status": "supported"
+     },
+     "latest_edss": {
+      "value": "2.0",
+      "status": "supported"
+     },
+     "last_relapse_date": {
+      "value": "2025-03-30",
+      "status": "supported"
+     },
+     "relapse_count_12m": {
+      "value": 1,
+      "status": "supported"
+     },
+     "mri_new_t2_lesions_latest": {
+      "value": 1,
+      "status": "supported"
+     }
+    },
+    "disagreements": [],
+    "fabricated_rejected": []
+   }
+  }
+ ],
+ "content_hash": "7d06742ada61c01a8229976473fd59bee5774e8b4a29c0fb8619364175fcb921"
+}

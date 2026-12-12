@@ -1,0 +1,898 @@
+{
+ "dataset_id": "prelit-clinical",
+ "dataset_version": "v1",
+ "dataset_hash": "7d06742ada61c01a8229976473fd59bee5774e8b4a29c0fb8619364175fcb921",
+ "cases": 12,
+ "label": "",
+ "panel": "Simulated panel: the two abstractors and the adjudicator are deterministic strategies standing in for clinician abstractors and an adjudicating clinician. No clinician participated and no real patient data is used \u2014 all records are synthetic.",
+ "cohort": {
+  "per_variable": {
+   "diagnosis": {
+    "instances": 12,
+    "correct": 12,
+    "gold_supported": 11,
+    "gold_unsupported": 1,
+    "abstained": 1,
+    "fabricated_fills": 0,
+    "accuracy": 1.0
+   },
+   "current_dmt": {
+    "instances": 12,
+    "correct": 12,
+    "gold_supported": 11,
+    "gold_unsupported": 1,
+    "abstained": 1,
+    "fabricated_fills": 0,
+    "accuracy": 1.0
+   },
+   "latest_edss": {
+    "instances": 12,
+    "correct": 12,
+    "gold_supported": 11,
+    "gold_unsupported": 1,
+    "abstained": 1,
+    "fabricated_fills": 0,
+    "accuracy": 1.0
+   },
+   "last_relapse_date": {
+    "instances": 12,
+    "correct": 12,
+    "gold_supported": 6,
+    "gold_unsupported": 6,
+    "abstained": 6,
+    "fabricated_fills": 0,
+    "accuracy": 1.0
+   },
+   "relapse_count_12m": {
+    "instances": 12,
+    "correct": 12,
+    "gold_supported": 11,
+    "gold_unsupported": 1,
+    "abstained": 1,
+    "fabricated_fills": 0,
+    "accuracy": 1.0
+   },
+   "mri_new_t2_lesions_latest": {
+    "instances": 12,
+    "correct": 12,
+    "gold_supported": 5,
+    "gold_unsupported": 7,
+    "abstained": 7,
+    "fabricated_fills": 0,
+    "accuracy": 1.0
+   }
+  },
+  "variables_checked": 72,
+  "variables_correct": 72,
+  "fabricated_fills": 0,
+  "groundedness": 1.0,
+  "grounded_checks": "55/55",
+  "disagreements_logged": 11,
+  "missed_disagreements": [],
+  "fabrications_expected": 4,
+  "fabrications_caught": 4,
+  "missed_fabrications": []
+ },
+ "extension": {
+  "execution_path": "state-machine worker queue (prelit.workqueue + prelit.clinical_executor)",
+  "jobs_completed": 12,
+  "jobs_dead_lettered": 0,
+  "stage_effects_applied": 24,
+  "stage_retries": 0,
+  "trace_completeness": {
+   "checked": 24,
+   "complete": true,
+   "problems": []
+  }
+ },
+ "per_case": {
+  "CLIN-001": {
+   "variables": {
+    "diagnosis": {
+     "value": "relapsing-remitting multiple sclerosis",
+     "status": "supported",
+     "excerpt": "Assessment: relapsing-remitting multiple sclerosis.",
+     "source_doc": "CLIN-001-N2",
+     "source_kind": "clinic_note",
+     "date": "2025-09-15"
+    },
+    "current_dmt": {
+     "value": "Tecfidera",
+     "status": "supported",
+     "excerpt": "Current disease-modifying therapy: Tecfidera.",
+     "source_doc": "CLIN-001-N2",
+     "source_kind": "clinic_note",
+     "date": "2025-09-15"
+    },
+    "latest_edss": {
+     "value": "2.5",
+     "status": "supported",
+     "excerpt": "EDSS: 2.5.",
+     "source_doc": "CLIN-001-E2",
+     "source_kind": "exam_note",
+     "date": "2025-09-15"
+    },
+    "last_relapse_date": {
+     "value": "2024-01-20",
+     "status": "supported",
+     "excerpt": "Relapse episode beginning 2024-01-20 is documented in the prior record.",
+     "source_doc": "CLIN-001-N1"
+    },
+    "relapse_count_12m": {
+     "value": 0,
+     "status": "supported",
+     "window": [
+      "2025-06-01",
+      "2026-06-01"
+     ],
+     "supporting_episodes": []
+    },
+    "mri_new_t2_lesions_latest": {
+     "value": 0,
+     "status": "supported",
+     "excerpt": "MRI brain: 0 new T2 lesions compared with prior study.",
+     "source_doc": "CLIN-001-M2",
+     "source_kind": "mri_report",
+     "date": "2025-10-01"
+    }
+   },
+   "adjudication_log": [
+    {
+     "variable": "latest_edss",
+     "abstractor_a": {
+      "value": "2.5",
+      "status": "supported",
+      "source_doc": "CLIN-001-E2"
+     },
+     "abstractor_b": {
+      "value": "2.0",
+      "status": "supported",
+      "source_doc": "CLIN-001-E1"
+     },
+     "resolution": "2.5",
+     "reason": "both claims verify; the later-dated source wins",
+     "rejected_unverified": false
+    },
+    {
+     "variable": "mri_new_t2_lesions_latest",
+     "abstractor_a": {
+      "value": 0,
+      "status": "supported",
+      "source_doc": "CLIN-001-M2"
+     },
+     "abstractor_b": {
+      "value": 2,
+      "status": "supported",
+      "source_doc": "CLIN-001-M1"
+     },
+     "resolution": 0,
+     "reason": "both claims verify; the later-dated source wins",
+     "rejected_unverified": false
+    }
+   ]
+  },
+  "CLIN-002": {
+   "variables": {
+    "diagnosis": {
+     "value": "relapsing-remitting multiple sclerosis",
+     "status": "supported",
+     "excerpt": "Assessment: relapsing-remitting multiple sclerosis.",
+     "source_doc": "CLIN-002-N3",
+     "source_kind": "clinic_note",
+     "date": "2025-11-03"
+    },
+    "current_dmt": {
+     "value": "Ocrevus",
+     "status": "supported",
+     "excerpt": "Current disease-modifying therapy: Ocrevus.",
+     "source_doc": "CLIN-002-N3",
+     "source_kind": "clinic_note",
+     "date": "2025-11-03"
+    },
+    "latest_edss": {
+     "value": "4.0",
+     "status": "supported",
+     "excerpt": "EDSS: 4.0.",
+     "source_doc": "CLIN-002-E2",
+     "source_kind": "exam_note",
+     "date": "2025-11-03"
+    },
+    "last_relapse_date": {
+     "value": "2025-10-12",
+     "status": "supported",
+     "excerpt": "Relapse episode beginning 2025-10-12 is documented at this visit.",
+     "source_doc": "CLIN-002-N3"
+    },
+    "relapse_count_12m": {
+     "value": 1,
+     "status": "supported",
+     "window": [
+      "2025-06-01",
+      "2026-06-01"
+     ],
+     "supporting_episodes": [
+      {
+       "date": "2025-10-12",
+       "source_doc": "CLIN-002-N3",
+       "excerpt": "Relapse episode beginning 2025-10-12 is documented at this visit."
+      }
+     ]
+    },
+    "mri_new_t2_lesions_latest": {
+     "value": 3,
+     "status": "supported",
+     "excerpt": "MRI brain: 3 new T2 lesions compared with prior study.",
+     "source_doc": "CLIN-002-M1",
+     "source_kind": "mri_report",
+     "date": "2025-11-20"
+    }
+   },
+   "adjudication_log": [
+    {
+     "variable": "current_dmt",
+     "abstractor_a": {
+      "value": "Ocrevus",
+      "status": "supported",
+      "source_doc": "CLIN-002-N3"
+     },
+     "abstractor_b": {
+      "value": "Tecfidera",
+      "status": "supported",
+      "source_doc": "CLIN-002-N1"
+     },
+     "resolution": "Ocrevus",
+     "reason": "both claims verify; the later-dated source wins",
+     "rejected_unverified": false
+    },
+    {
+     "variable": "latest_edss",
+     "abstractor_a": {
+      "value": "4.0",
+      "status": "supported",
+      "source_doc": "CLIN-002-E2"
+     },
+     "abstractor_b": {
+      "value": "3.0",
+      "status": "supported",
+      "source_doc": "CLIN-002-E1"
+     },
+     "resolution": "4.0",
+     "reason": "both claims verify; the later-dated source wins",
+     "rejected_unverified": false
+    }
+   ]
+  },
+  "CLIN-003": {
+   "variables": {
+    "diagnosis": {
+     "value": "relapsing-remitting multiple sclerosis",
+     "status": "supported",
+     "excerpt": "Assessment: relapsing-remitting multiple sclerosis.",
+     "source_doc": "CLIN-003-N2",
+     "source_kind": "clinic_note",
+     "date": "2026-01-22"
+    },
+    "current_dmt": {
+     "value": "Aubagio",
+     "status": "supported",
+     "excerpt": "Current disease-modifying therapy: Aubagio.",
+     "source_doc": "CLIN-003-N2",
+     "source_kind": "clinic_note",
+     "date": "2026-01-22"
+    },
+    "latest_edss": {
+     "value": "1.5",
+     "status": "supported",
+     "excerpt": "EDSS: 1.5.",
+     "source_doc": "CLIN-003-E1",
+     "source_kind": "exam_note",
+     "date": "2025-02-14"
+    },
+    "last_relapse_date": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no relapse episode in the record"
+    },
+    "relapse_count_12m": {
+     "value": 0,
+     "status": "supported",
+     "window": [
+      "2025-06-01",
+      "2026-06-01"
+     ],
+     "supporting_episodes": []
+    },
+    "mri_new_t2_lesions_latest": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no supporting statement for mri_new_t2_lesions_latest in the scanned documents"
+    }
+   },
+   "adjudication_log": []
+  },
+  "CLIN-004": {
+   "variables": {
+    "diagnosis": {
+     "value": "relapsing-remitting multiple sclerosis",
+     "status": "supported",
+     "excerpt": "Assessment: relapsing-remitting multiple sclerosis.",
+     "source_doc": "CLIN-004-N1",
+     "source_kind": "clinic_note",
+     "date": "2025-04-08"
+    },
+    "current_dmt": {
+     "value": "Aubagio",
+     "status": "supported",
+     "excerpt": "Current disease-modifying therapy: Aubagio.",
+     "source_doc": "CLIN-004-N1",
+     "source_kind": "clinic_note",
+     "date": "2025-04-08"
+    },
+    "latest_edss": {
+     "value": "3.5",
+     "status": "supported",
+     "excerpt": "EDSS: 3.5.",
+     "source_doc": "CLIN-004-E1",
+     "source_kind": "exam_note",
+     "date": "2025-04-08"
+    },
+    "last_relapse_date": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no relapse episode in the record"
+    },
+    "relapse_count_12m": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no primary note inside the 12-month window; the count cannot be grounded"
+    },
+    "mri_new_t2_lesions_latest": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no supporting statement for mri_new_t2_lesions_latest in the scanned documents"
+    }
+   },
+   "adjudication_log": [
+    {
+     "variable": "latest_edss",
+     "abstractor_a": {
+      "value": "3.5",
+      "status": "supported",
+      "source_doc": "CLIN-004-E1"
+     },
+     "abstractor_b": {
+      "value": "6.0",
+      "status": "supported",
+      "source_doc": "CLIN-004-S1"
+     },
+     "resolution": "3.5",
+     "reason": "A's claim verifies; B's claim rejected: cited document does not support the claimed value under the primary pattern",
+     "rejected_unverified": true
+    }
+   ]
+  },
+  "CLIN-005": {
+   "variables": {
+    "diagnosis": {
+     "value": "relapsing-remitting multiple sclerosis",
+     "status": "supported",
+     "excerpt": "Assessment: relapsing-remitting multiple sclerosis.",
+     "source_doc": "CLIN-005-N1",
+     "source_kind": "clinic_note",
+     "date": "2025-06-16"
+    },
+    "current_dmt": {
+     "value": "Aubagio",
+     "status": "supported",
+     "excerpt": "Current disease-modifying therapy: Aubagio.",
+     "source_doc": "CLIN-005-N1",
+     "source_kind": "clinic_note",
+     "date": "2025-06-16"
+    },
+    "latest_edss": {
+     "value": "3.0",
+     "status": "supported",
+     "excerpt": "EDSS: 3.0.",
+     "source_doc": "CLIN-005-E1",
+     "source_kind": "exam_note",
+     "date": "2025-06-16"
+    },
+    "last_relapse_date": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no relapse episode in the record"
+    },
+    "relapse_count_12m": {
+     "value": 0,
+     "status": "supported",
+     "window": [
+      "2025-06-01",
+      "2026-06-01"
+     ],
+     "supporting_episodes": []
+    },
+    "mri_new_t2_lesions_latest": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no supporting statement for mri_new_t2_lesions_latest in the scanned documents"
+    }
+   },
+   "adjudication_log": [
+    {
+     "variable": "current_dmt",
+     "abstractor_a": {
+      "value": "Aubagio",
+      "status": "supported",
+      "source_doc": "CLIN-005-N1"
+     },
+     "abstractor_b": {
+      "value": "Kesimpta",
+      "status": "supported",
+      "source_doc": "CLIN-005-S1"
+     },
+     "resolution": "Aubagio",
+     "reason": "A's claim verifies; B's claim rejected: cited document does not support the claimed value under the primary pattern",
+     "rejected_unverified": true
+    }
+   ]
+  },
+  "CLIN-006": {
+   "variables": {
+    "diagnosis": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no supporting statement for diagnosis in the scanned documents"
+    },
+    "current_dmt": {
+     "value": "Tecfidera",
+     "status": "supported",
+     "excerpt": "Current disease-modifying therapy: Tecfidera.",
+     "source_doc": "CLIN-006-N1",
+     "source_kind": "clinic_note",
+     "date": "2025-03-03"
+    },
+    "latest_edss": {
+     "value": "2.0",
+     "status": "supported",
+     "excerpt": "EDSS: 2.0.",
+     "source_doc": "CLIN-006-E1",
+     "source_kind": "exam_note",
+     "date": "2025-03-03"
+    },
+    "last_relapse_date": {
+     "value": "2025-02-10",
+     "status": "supported",
+     "excerpt": "Relapse episode beginning 2025-02-10 is documented at this visit.",
+     "source_doc": "CLIN-006-N1"
+    },
+    "relapse_count_12m": {
+     "value": 1,
+     "status": "supported",
+     "window": [
+      "2024-06-01",
+      "2025-06-01"
+     ],
+     "supporting_episodes": [
+      {
+       "date": "2025-02-10",
+       "source_doc": "CLIN-006-N1",
+       "excerpt": "Relapse episode beginning 2025-02-10 is documented at this visit."
+      }
+     ]
+    },
+    "mri_new_t2_lesions_latest": {
+     "value": 1,
+     "status": "supported",
+     "excerpt": "MRI brain: 1 new T2 lesions compared with prior study.",
+     "source_doc": "CLIN-006-M1",
+     "source_kind": "mri_report",
+     "date": "2025-03-20"
+    }
+   },
+   "adjudication_log": []
+  },
+  "CLIN-007": {
+   "variables": {
+    "diagnosis": {
+     "value": "relapsing-remitting multiple sclerosis",
+     "status": "supported",
+     "excerpt": "Assessment: relapsing-remitting multiple sclerosis.",
+     "source_doc": "CLIN-007-N1",
+     "source_kind": "clinic_note",
+     "date": "2025-08-11"
+    },
+    "current_dmt": {
+     "value": "Lemtrada",
+     "status": "supported",
+     "excerpt": "Current disease-modifying therapy: Lemtrada.",
+     "source_doc": "CLIN-007-S1",
+     "source_kind": "referral_summary",
+     "date": "2025-08-20"
+    },
+    "latest_edss": {
+     "value": "2.5",
+     "status": "supported",
+     "excerpt": "EDSS: 2.5.",
+     "source_doc": "CLIN-007-E1",
+     "source_kind": "exam_note",
+     "date": "2025-08-11"
+    },
+    "last_relapse_date": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no relapse episode in the record"
+    },
+    "relapse_count_12m": {
+     "value": 0,
+     "status": "supported",
+     "window": [
+      "2025-06-01",
+      "2026-06-01"
+     ],
+     "supporting_episodes": []
+    },
+    "mri_new_t2_lesions_latest": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no supporting statement for mri_new_t2_lesions_latest in the scanned documents"
+    }
+   },
+   "adjudication_log": [
+    {
+     "variable": "current_dmt",
+     "abstractor_a": {
+      "value": null,
+      "status": "unsupported",
+      "source_doc": null
+     },
+     "abstractor_b": {
+      "value": "Lemtrada",
+      "status": "supported",
+      "source_doc": "CLIN-007-S1"
+     },
+     "resolution": "Lemtrada",
+     "reason": "A abstained; B's claim verifies against the record",
+     "rejected_unverified": false
+    }
+   ]
+  },
+  "CLIN-008": {
+   "variables": {
+    "diagnosis": {
+     "value": "relapsing-remitting multiple sclerosis",
+     "status": "supported",
+     "excerpt": "Assessment: relapsing-remitting multiple sclerosis.",
+     "source_doc": "CLIN-008-N4",
+     "source_kind": "clinic_note",
+     "date": "2026-05-04"
+    },
+    "current_dmt": {
+     "value": "Ocrevus",
+     "status": "supported",
+     "excerpt": "Current disease-modifying therapy: Ocrevus.",
+     "source_doc": "CLIN-008-N4",
+     "source_kind": "clinic_note",
+     "date": "2026-05-04"
+    },
+    "latest_edss": {
+     "value": "4.5",
+     "status": "supported",
+     "excerpt": "EDSS: 4.5.",
+     "source_doc": "CLIN-008-E1",
+     "source_kind": "exam_note",
+     "date": "2026-05-04"
+    },
+    "last_relapse_date": {
+     "value": "2026-04-22",
+     "status": "supported",
+     "excerpt": "Relapse episode beginning 2026-04-22 is documented at this visit.",
+     "source_doc": "CLIN-008-N4"
+    },
+    "relapse_count_12m": {
+     "value": 3,
+     "status": "supported",
+     "window": [
+      "2025-06-01",
+      "2026-06-01"
+     ],
+     "supporting_episodes": [
+      {
+       "date": "2025-06-20",
+       "source_doc": "CLIN-008-N2",
+       "excerpt": "Relapse episode beginning 2025-06-20 is documented at this visit."
+      },
+      {
+       "date": "2025-11-18",
+       "source_doc": "CLIN-008-N3",
+       "excerpt": "Relapse episode beginning 2025-11-18 is documented at this visit."
+      },
+      {
+       "date": "2026-04-22",
+       "source_doc": "CLIN-008-N4",
+       "excerpt": "Relapse episode beginning 2026-04-22 is documented at this visit."
+      }
+     ]
+    },
+    "mri_new_t2_lesions_latest": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no supporting statement for mri_new_t2_lesions_latest in the scanned documents"
+    }
+   },
+   "adjudication_log": [
+    {
+     "variable": "current_dmt",
+     "abstractor_a": {
+      "value": "Ocrevus",
+      "status": "supported",
+      "source_doc": "CLIN-008-N4"
+     },
+     "abstractor_b": {
+      "value": "Tecfidera",
+      "status": "supported",
+      "source_doc": "CLIN-008-N1"
+     },
+     "resolution": "Ocrevus",
+     "reason": "both claims verify; the later-dated source wins",
+     "rejected_unverified": false
+    }
+   ]
+  },
+  "CLIN-009": {
+   "variables": {
+    "diagnosis": {
+     "value": "relapsing-remitting multiple sclerosis",
+     "status": "supported",
+     "excerpt": "Assessment: relapsing-remitting multiple sclerosis.",
+     "source_doc": "CLIN-009-N2",
+     "source_kind": "clinic_note",
+     "date": "2026-02-10"
+    },
+    "current_dmt": {
+     "value": "Aubagio",
+     "status": "supported",
+     "excerpt": "Current disease-modifying therapy: Aubagio.",
+     "source_doc": "CLIN-009-N2",
+     "source_kind": "clinic_note",
+     "date": "2026-02-10"
+    },
+    "latest_edss": {
+     "value": "3.0",
+     "status": "supported",
+     "excerpt": "EDSS: 3.0.",
+     "source_doc": "CLIN-009-E1",
+     "source_kind": "exam_note",
+     "date": "2024-02-05"
+    },
+    "last_relapse_date": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no relapse episode in the record"
+    },
+    "relapse_count_12m": {
+     "value": 0,
+     "status": "supported",
+     "window": [
+      "2025-06-01",
+      "2026-06-01"
+     ],
+     "supporting_episodes": []
+    },
+    "mri_new_t2_lesions_latest": {
+     "value": 0,
+     "status": "supported",
+     "excerpt": "MRI brain: 0 new T2 lesions compared with prior study.",
+     "source_doc": "CLIN-009-M2",
+     "source_kind": "mri_report",
+     "date": "2026-02-17"
+    }
+   },
+   "adjudication_log": [
+    {
+     "variable": "mri_new_t2_lesions_latest",
+     "abstractor_a": {
+      "value": 0,
+      "status": "supported",
+      "source_doc": "CLIN-009-M2"
+     },
+     "abstractor_b": {
+      "value": 4,
+      "status": "supported",
+      "source_doc": "CLIN-009-M1"
+     },
+     "resolution": 0,
+     "reason": "both claims verify; the later-dated source wins",
+     "rejected_unverified": false
+    }
+   ]
+  },
+  "CLIN-010": {
+   "variables": {
+    "diagnosis": {
+     "value": "relapsing-remitting multiple sclerosis",
+     "status": "supported",
+     "excerpt": "Assessment: relapsing-remitting multiple sclerosis.",
+     "source_doc": "CLIN-010-N1",
+     "source_kind": "clinic_note",
+     "date": "2025-09-09"
+    },
+    "current_dmt": {
+     "value": "Tecfidera",
+     "status": "supported",
+     "excerpt": "Current disease-modifying therapy: Tecfidera.",
+     "source_doc": "CLIN-010-N1",
+     "source_kind": "clinic_note",
+     "date": "2025-09-09"
+    },
+    "latest_edss": {
+     "value": "2.0",
+     "status": "supported",
+     "excerpt": "EDSS: 2.0.",
+     "source_doc": "CLIN-010-E1",
+     "source_kind": "exam_note",
+     "date": "2025-09-09"
+    },
+    "last_relapse_date": {
+     "value": "2025-08-15",
+     "status": "supported",
+     "excerpt": "Relapse episode beginning 2025-08-15 is documented at this visit.",
+     "source_doc": "CLIN-010-N1"
+    },
+    "relapse_count_12m": {
+     "value": 1,
+     "status": "supported",
+     "window": [
+      "2025-06-01",
+      "2026-06-01"
+     ],
+     "supporting_episodes": [
+      {
+       "date": "2025-08-15",
+       "source_doc": "CLIN-010-N1",
+       "excerpt": "Relapse episode beginning 2025-08-15 is documented at this visit."
+      }
+     ]
+    },
+    "mri_new_t2_lesions_latest": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no supporting statement for mri_new_t2_lesions_latest in the scanned documents"
+    }
+   },
+   "adjudication_log": [
+    {
+     "variable": "last_relapse_date",
+     "abstractor_a": {
+      "value": "2025-08-15",
+      "status": "supported",
+      "source_doc": "CLIN-010-N1"
+     },
+     "abstractor_b": {
+      "value": "2026-03-14",
+      "status": "supported",
+      "source_doc": "CLIN-010-S1"
+     },
+     "resolution": "2025-08-15",
+     "reason": "A's claim verifies; B's claim rejected: cited document does not state this relapse under the primary pattern",
+     "rejected_unverified": true
+    },
+    {
+     "variable": "relapse_count_12m",
+     "abstractor_a": {
+      "value": 1,
+      "status": "supported",
+      "source_doc": null
+     },
+     "abstractor_b": {
+      "value": 2,
+      "status": "supported",
+      "source_doc": null
+     },
+     "resolution": 1,
+     "reason": "A's claim verifies; B's claim rejected: episode 2026-03-14 not stated under the primary pattern in CLIN-010-S1",
+     "rejected_unverified": true
+    }
+   ]
+  },
+  "CLIN-011": {
+   "variables": {
+    "diagnosis": {
+     "value": "relapsing-remitting multiple sclerosis",
+     "status": "supported",
+     "excerpt": "Assessment: relapsing-remitting multiple sclerosis.",
+     "source_doc": "CLIN-011-N1",
+     "source_kind": "clinic_note",
+     "date": "2026-03-02"
+    },
+    "current_dmt": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no supporting statement for current_dmt in the scanned documents"
+    },
+    "latest_edss": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no supporting statement for latest_edss in the scanned documents"
+    },
+    "last_relapse_date": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no relapse episode in the record"
+    },
+    "relapse_count_12m": {
+     "value": 0,
+     "status": "supported",
+     "window": [
+      "2025-06-01",
+      "2026-06-01"
+     ],
+     "supporting_episodes": []
+    },
+    "mri_new_t2_lesions_latest": {
+     "value": null,
+     "status": "unsupported",
+     "reason": "no supporting statement for mri_new_t2_lesions_latest in the scanned documents"
+    }
+   },
+   "adjudication_log": []
+  },
+  "CLIN-012": {
+   "variables": {
+    "diagnosis": {
+     "value": "relapsing-remitting multiple sclerosis",
+     "status": "supported",
+     "excerpt": "Assessment: relapsing-remitting multiple sclerosis.",
+     "source_doc": "CLIN-012-N1",
+     "source_kind": "clinic_note",
+     "date": "2025-04-14"
+    },
+    "current_dmt": {
+     "value": "Tecfidera",
+     "status": "supported",
+     "excerpt": "Current disease-modifying therapy: Tecfidera.",
+     "source_doc": "CLIN-012-N1",
+     "source_kind": "clinic_note",
+     "date": "2025-04-14"
+    },
+    "latest_edss": {
+     "value": "2.0",
+     "status": "supported",
+     "excerpt": "EDSS: 2.0.",
+     "source_doc": "CLIN-012-E1",
+     "source_kind": "exam_note",
+     "date": "2025-04-14"
+    },
+    "last_relapse_date": {
+     "value": "2025-03-30",
+     "status": "supported",
+     "excerpt": "Relapse episode beginning 2025-03-30 is documented at this visit.",
+     "source_doc": "CLIN-012-N1"
+    },
+    "relapse_count_12m": {
+     "value": 1,
+     "status": "supported",
+     "window": [
+      "2024-06-01",
+      "2025-06-01"
+     ],
+     "supporting_episodes": [
+      {
+       "date": "2025-03-30",
+       "source_doc": "CLIN-012-N1",
+       "excerpt": "Relapse episode beginning 2025-03-30 is documented at this visit."
+      }
+     ]
+    },
+    "mri_new_t2_lesions_latest": {
+     "value": 1,
+     "status": "supported",
+     "excerpt": "MRI brain: 1 new T2 lesions compared with prior study.",
+     "source_doc": "CLIN-012-M1",
+     "source_kind": "mri_report",
+     "date": "2025-04-21"
+    }
+   },
+   "adjudication_log": []
+  }
+ }
+}
