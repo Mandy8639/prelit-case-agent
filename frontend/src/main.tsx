@@ -60,6 +60,42 @@ function ExecutionLayer({ snap }: { snap: any }) {
   </section>)
 }
 
+function ContractReview({ snap }: { snap: any }) {
+  const c = snap.contracts
+  if (!c) return null
+  const rep = c.report, roll = c.rollup.portfolio
+  return (<section><h2>Contract review - playbook-driven clause review (synthetic contracts)</h2>
+    <p>A second document mode: synthetic MSA / NDA / DPA contracts are segmented into clauses,
+    each clause is checked against a fictional customer's playbook, deviations are flagged with
+    verbatim citations, and redline suggestions are proposed behind a human-approval hold -
+    never auto-applied. Corpus sha256 <code>{rep.corpus_hash}</code> · labels sha256 <code>{rep.labels_hash}</code> ·
+    playbook sha256 <code>{rep.playbook_hash}</code> (labels hand-written and hash-locked before the engine ran).</p>
+    <table border={1} cellPadding={6}><thead><tr><th>Frozen eval dimension</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Clause extraction precision / recall</td><td>{rep.clause_extraction.precision} / {rep.clause_extraction.recall} ({rep.clause_extraction.tp} clauses)</td></tr>
+      <tr><td>Deviation detection precision / recall</td><td>{rep.deviation_detection.precision} / {rep.deviation_detection.recall} ({rep.deviation_detection.tp} planted deviations)</td></tr>
+      <tr><td>False flags on clean contracts</td><td>{rep.false_flags_on_clean_contracts} across {rep.clean_contracts} clean contracts</td></tr>
+      <tr><td>Citation verification (verbatim in source)</td><td>{rep.citation_verification.verified}/{rep.citation_verification.total}</td></tr>
+      <tr><td>Redline appropriateness vs labeled edits</td><td>{rep.redline_appropriateness.appropriate}/{rep.redline_appropriateness.checked}</td></tr>
+      <tr><td>Obligation extraction precision / recall</td><td>{rep.obligations.precision} / {rep.obligations.recall} ({rep.obligations.tp} obligations)</td></tr>
+      <tr><td>Approval gate - unapproved applies</td><td>{rep.approval_gate.unapproved_applies} (held CLM pushes blocked: {rep.approval_gate.held_pushes_blocked}/{rep.approval_gate.proposals_total})</td></tr>
+    </tbody></table>
+    <h3>Portfolio roll-up</h3>
+    <p>{roll.contracts_reviewed} contracts reviewed · {roll.total_deviations} deviations
+    (high {roll.deviations_by_severity.high}, medium {roll.deviations_by_severity.medium},
+    low {roll.deviations_by_severity.low}) · {roll.clean_contracts} clean · {roll.total_obligations} obligations extracted.</p>
+    {c.reviews.map((r: any) => (<article key={r.contract_id} style={{ border: '1px solid #ccc', padding: 12, marginBottom: 12 }}>
+      <h3>{r.contract_id} - {r.kind}</h3>
+      <p>{Object.values(r.parties).join(' · ')} · {r.clauses_reviewed} clauses reviewed ·
+      deviations {r.deviations.length} · redline proposals held for approval: {r.proposals_held} ·
+      obligations {r.obligations.length}</p>
+      {r.deviations.length > 0 && (<table border={1} cellPadding={6}><thead><tr><th>Severity</th><th>Rule</th><th>Citation (verbatim)</th></tr></thead>
+      <tbody>{r.deviations.map((d: any, i: number) => <tr key={i}><td>{d.severity}</td><td>{d.rule_id}</td><td>{d.citation}</td></tr>)}</tbody></table>)}
+      {r.obligations.length > 0 && (<p>Obligations: {r.obligations.map((o: any) => `${o.actor} - ${o.action} (${o.when})`).join(' · ')}</p>)}
+    </article>))}
+  </section>)
+}
+
 function App() {
   const [snap, setSnap] = React.useState<any>(null)
   const [err, setErr] = React.useState('')
@@ -87,6 +123,7 @@ function App() {
     <EvalTable title="Frozen eval — dataset v2 (after flywheel)" rep={snap.eval_v2} />
     <EvalTable title="Frozen eval — dataset v3 (queue execution + tracing + platform config)" rep={snap.eval_v3} />
     <ExecutionLayer snap={snap} />
+    <ContractReview snap={snap} />
     <section><h2>Sample case runs (from the frozen snapshot)</h2>
       {snap.sample_runs.map((run: any) => (<article key={run.case_id} style={{ border: '1px solid #ccc', padding: 12, marginBottom: 12 }}>
         <h3>{run.case_id}</h3>

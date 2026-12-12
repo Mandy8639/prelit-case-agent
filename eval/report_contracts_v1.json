@@ -1,0 +1,182 @@
+{
+ "dataset_id": "prelit-contracts-synthetic",
+ "dataset_version": "v1",
+ "corpus_hash": "a96330bc22aac6b2cb8207e8635346f42946ef68ae9207dff13995954bf08ce1",
+ "labels_hash": "8807981ac35e6de3e5db3c366726089e14335512020266c687d6a1cf9e2ffe62",
+ "playbook_id": "synthetic-customer-playbook",
+ "playbook_version": "v1",
+ "playbook_hash": "9d11ea1622b274af9bd2ad00dfc763a6eddeb626d2ca2152d4efca37c2461c41",
+ "contracts": 6,
+ "clause_extraction": {
+  "tp": 45,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "deviation_detection": {
+  "tp": 10,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "severity_mismatches": [],
+ "false_flags_on_clean_contracts": 0,
+ "clean_contracts": 2,
+ "citation_verification": {
+  "verified": 10,
+  "total": 10,
+  "rate": 1.0
+ },
+ "redline_appropriateness": {
+  "checked": 10,
+  "appropriate": 10,
+  "failures": []
+ },
+ "obligations": {
+  "tp": 16,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "approval_gate": {
+  "proposals_total": 10,
+  "unapproved_applies": 0,
+  "held_pushes_blocked": 10,
+  "applied_after_approval": 10,
+  "clm_receipts": 10,
+  "idempotent_replay": true
+ },
+ "misses": {
+  "clauses": [],
+  "deviations": [],
+  "citations": []
+ },
+ "rollup": {
+  "contracts": [
+   {
+    "contract_id": "CTR-MSA-01",
+    "kind": "MSA",
+    "parties": {
+     "provider": "Aurora Analytics, Inc.",
+     "customer": "Bluepeak Retail Group, Inc."
+    },
+    "clauses_reviewed": 10,
+    "deviations_total": 3,
+    "deviations_by_severity": {
+     "high": 0,
+     "medium": 3,
+     "low": 0
+    },
+    "obligations_count": 4,
+    "status": "deviations_found"
+   },
+   {
+    "contract_id": "CTR-MSA-02",
+    "kind": "MSA",
+    "parties": {
+     "provider": "Aurora Analytics, Inc.",
+     "customer": "Northwind Logistics, Inc."
+    },
+    "clauses_reviewed": 10,
+    "deviations_total": 4,
+    "deviations_by_severity": {
+     "high": 2,
+     "medium": 2,
+     "low": 0
+    },
+    "obligations_count": 4,
+    "status": "deviations_found"
+   },
+   {
+    "contract_id": "CTR-NDA-01",
+    "kind": "NDA",
+    "parties": {
+     "disclosing_party": "Cedarpoint Health, Inc.",
+     "receiving_party": "Aurora Analytics, Inc."
+    },
+    "clauses_reviewed": 5,
+    "deviations_total": 1,
+    "deviations_by_severity": {
+     "high": 1,
+     "medium": 0,
+     "low": 0
+    },
+    "obligations_count": 1,
+    "status": "deviations_found"
+   },
+   {
+    "contract_id": "CTR-NDA-02",
+    "kind": "NDA",
+    "parties": {
+     "disclosing_party": "Harbor Lane Foods, LLC",
+     "receiving_party": "Kestrel Manufacturing, LLC"
+    },
+    "clauses_reviewed": 5,
+    "deviations_total": 0,
+    "deviations_by_severity": {
+     "high": 0,
+     "medium": 0,
+     "low": 0
+    },
+    "obligations_count": 1,
+    "status": "clean"
+   },
+   {
+    "contract_id": "CTR-DPA-01",
+    "kind": "DPA",
+    "parties": {
+     "controller": "Cedarpoint Health, Inc.",
+     "processor": "Aurora Analytics, Inc."
+    },
+    "clauses_reviewed": 5,
+    "deviations_total": 2,
+    "deviations_by_severity": {
+     "high": 1,
+     "medium": 1,
+     "low": 0
+    },
+    "obligations_count": 2,
+    "status": "deviations_found"
+   },
+   {
+    "contract_id": "CTR-MSA-03",
+    "kind": "MSA",
+    "parties": {
+     "provider": "Aurora Analytics, Inc.",
+     "customer": "Summit Trail Outfitters, Inc."
+    },
+    "clauses_reviewed": 10,
+    "deviations_total": 0,
+    "deviations_by_severity": {
+     "high": 0,
+     "medium": 0,
+     "low": 0
+    },
+    "obligations_count": 4,
+    "status": "clean"
+   }
+  ],
+  "portfolio": {
+   "contracts_reviewed": 6,
+   "total_deviations": 10,
+   "deviations_by_severity": {
+    "high": 4,
+    "medium": 6,
+    "low": 0
+   },
+   "deviations_by_clause_type": {
+    "liability_cap": 2,
+    "term_termination": 1,
+    "governing_law": 1,
+    "data_protection": 4,
+    "indemnification": 1,
+    "confidentiality": 1
+   },
+   "clean_contracts": 2,
+   "total_obligations": 16
+  }
+ }
+}

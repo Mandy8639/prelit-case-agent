@@ -5,6 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "portal"))
 from prelit.registry import load_dataset
+from prelit.contracts.playbook import load_playbook
+from prelit.contracts.review import review_contract, build_rollup
 from prelit.pipeline import Pipeline
 from prelit.executor import CaseExecutor
 from prelit.workqueue import JobQueue
@@ -43,7 +45,22 @@ def main() -> None:
                      "traces": [t for t in qpipe.traces if t["case_id"] == "PI-001"],
                      "effects_applied": queue.effect_count("PI-001")}
     srv.shutdown()
+    # Contract-intelligence layer: frozen eval report + full review output.
+    creport = json.loads((ROOT / "eval" / "report_contracts_v1.json").read_text())
+    pb = load_playbook(ROOT / "data" / "playbook_v1.json")
+    cds = load_dataset(ROOT / "data" / "contracts_v1.json")
+    creviews = [review_contract(c, pb) for c in cds.cases]
+    contracts_snap = {
+        "report": creport,
+        "reviews": [{"contract_id": r["contract_id"], "kind": r["kind"],
+                     "title": r["title"], "parties": r["parties"],
+                     "clauses_reviewed": len(r["clauses"]),
+                     "deviations": r["deviations"],
+                     "proposals_held": len(r["proposals"]),
+                     "obligations": r["obligations"]} for r in creviews],
+        "rollup": build_rollup(creviews)}
     snap = {"eval_v1": v1, "eval_v2": v2, "eval_v3": v3, "flywheel": flywheel,
+            "contracts": contracts_snap,
             "sample_runs": samples, "queue_run": queue_run,
             "extension": {"prompt_registry": REGISTRY.manifest(),
                           "platform": default_config().summary(),

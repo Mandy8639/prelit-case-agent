@@ -407,6 +407,591 @@
   ],
   "fix": "pipeline gap threshold 45 -> 30 days (prelit.policy.GAP_THRESHOLD_DAYS) per operator standard"
  },
+ "contracts": {
+  "report": {
+   "dataset_id": "prelit-contracts-synthetic",
+   "dataset_version": "v1",
+   "corpus_hash": "a96330bc22aac6b2cb8207e8635346f42946ef68ae9207dff13995954bf08ce1",
+   "labels_hash": "8807981ac35e6de3e5db3c366726089e14335512020266c687d6a1cf9e2ffe62",
+   "playbook_id": "synthetic-customer-playbook",
+   "playbook_version": "v1",
+   "playbook_hash": "9d11ea1622b274af9bd2ad00dfc763a6eddeb626d2ca2152d4efca37c2461c41",
+   "contracts": 6,
+   "clause_extraction": {
+    "tp": 45,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "deviation_detection": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "severity_mismatches": [],
+   "false_flags_on_clean_contracts": 0,
+   "clean_contracts": 2,
+   "citation_verification": {
+    "verified": 10,
+    "total": 10,
+    "rate": 1.0
+   },
+   "redline_appropriateness": {
+    "checked": 10,
+    "appropriate": 10,
+    "failures": []
+   },
+   "obligations": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "approval_gate": {
+    "proposals_total": 10,
+    "unapproved_applies": 0,
+    "held_pushes_blocked": 10,
+    "applied_after_approval": 10,
+    "clm_receipts": 10,
+    "idempotent_replay": true
+   },
+   "misses": {
+    "clauses": [],
+    "deviations": [],
+    "citations": []
+   },
+   "rollup": {
+    "contracts": [
+     {
+      "contract_id": "CTR-MSA-01",
+      "kind": "MSA",
+      "parties": {
+       "provider": "Aurora Analytics, Inc.",
+       "customer": "Bluepeak Retail Group, Inc."
+      },
+      "clauses_reviewed": 10,
+      "deviations_total": 3,
+      "deviations_by_severity": {
+       "high": 0,
+       "medium": 3,
+       "low": 0
+      },
+      "obligations_count": 4,
+      "status": "deviations_found"
+     },
+     {
+      "contract_id": "CTR-MSA-02",
+      "kind": "MSA",
+      "parties": {
+       "provider": "Aurora Analytics, Inc.",
+       "customer": "Northwind Logistics, Inc."
+      },
+      "clauses_reviewed": 10,
+      "deviations_total": 4,
+      "deviations_by_severity": {
+       "high": 2,
+       "medium": 2,
+       "low": 0
+      },
+      "obligations_count": 4,
+      "status": "deviations_found"
+     },
+     {
+      "contract_id": "CTR-NDA-01",
+      "kind": "NDA",
+      "parties": {
+       "disclosing_party": "Cedarpoint Health, Inc.",
+       "receiving_party": "Aurora Analytics, Inc."
+      },
+      "clauses_reviewed": 5,
+      "deviations_total": 1,
+      "deviations_by_severity": {
+       "high": 1,
+       "medium": 0,
+       "low": 0
+      },
+      "obligations_count": 1,
+      "status": "deviations_found"
+     },
+     {
+      "contract_id": "CTR-NDA-02",
+      "kind": "NDA",
+      "parties": {
+       "disclosing_party": "Harbor Lane Foods, LLC",
+       "receiving_party": "Kestrel Manufacturing, LLC"
+      },
+      "clauses_reviewed": 5,
+      "deviations_total": 0,
+      "deviations_by_severity": {
+       "high": 0,
+       "medium": 0,
+       "low": 0
+      },
+      "obligations_count": 1,
+      "status": "clean"
+     },
+     {
+      "contract_id": "CTR-DPA-01",
+      "kind": "DPA",
+      "parties": {
+       "controller": "Cedarpoint Health, Inc.",
+       "processor": "Aurora Analytics, Inc."
+      },
+      "clauses_reviewed": 5,
+      "deviations_total": 2,
+      "deviations_by_severity": {
+       "high": 1,
+       "medium": 1,
+       "low": 0
+      },
+      "obligations_count": 2,
+      "status": "deviations_found"
+     },
+     {
+      "contract_id": "CTR-MSA-03",
+      "kind": "MSA",
+      "parties": {
+       "provider": "Aurora Analytics, Inc.",
+       "customer": "Summit Trail Outfitters, Inc."
+      },
+      "clauses_reviewed": 10,
+      "deviations_total": 0,
+      "deviations_by_severity": {
+       "high": 0,
+       "medium": 0,
+       "low": 0
+      },
+      "obligations_count": 4,
+      "status": "clean"
+     }
+    ],
+    "portfolio": {
+     "contracts_reviewed": 6,
+     "total_deviations": 10,
+     "deviations_by_severity": {
+      "high": 4,
+      "medium": 6,
+      "low": 0
+     },
+     "deviations_by_clause_type": {
+      "liability_cap": 2,
+      "term_termination": 1,
+      "governing_law": 1,
+      "data_protection": 4,
+      "indemnification": 1,
+      "confidentiality": 1
+     },
+     "clean_contracts": 2,
+     "total_obligations": 16
+    }
+   }
+  },
+  "reviews": [
+   {
+    "contract_id": "CTR-MSA-01",
+    "kind": "MSA",
+    "title": "Master Services Agreement",
+    "parties": {
+     "provider": "Aurora Analytics, Inc.",
+     "customer": "Bluepeak Retail Group, Inc."
+    },
+    "clauses_reviewed": 10,
+    "deviations": [
+     {
+      "contract_id": "CTR-MSA-01",
+      "clause_index": 5,
+      "clause_type": "liability_cap",
+      "rule_id": "liability_cap.cap_basis_fees_12mo",
+      "severity": "medium",
+      "description": "The liability cap must be based on fees paid in the twelve (12) months preceding the claim.",
+      "citation": "Except for amounts payable under Section 6, each party's aggregate liability arising under or in connection with this Agreement shall not exceed five hundred thousand dollars ($500,000)."
+     },
+     {
+      "contract_id": "CTR-MSA-01",
+      "clause_index": 8,
+      "clause_type": "term_termination",
+      "rule_id": "term_termination.notice_min_30",
+      "severity": "medium",
+      "description": "Termination for convenience requires at least 30 days of prior written notice.",
+      "citation": "Either party may terminate this Agreement for convenience upon fifteen (15) days' prior written notice to the other party."
+     },
+     {
+      "contract_id": "CTR-MSA-01",
+      "clause_index": 9,
+      "clause_type": "governing_law",
+      "rule_id": "governing_law.allowed_state",
+      "severity": "medium",
+      "description": "Governing law must be one of the approved states.",
+      "citation": "This Agreement shall be governed by and construed in accordance with the laws of the State of Nevada, without regard to its conflict-of-law principles."
+     }
+    ],
+    "proposals_held": 3,
+    "obligations": [
+     {
+      "actor": "Provider",
+      "action": "host quarterly service reviews",
+      "when": "upon reasonable request by the Customer",
+      "citation": "The Provider shall host quarterly service reviews upon reasonable request by the Customer."
+     },
+     {
+      "actor": "Customer",
+      "action": "pay all undisputed invoices",
+      "when": "within thirty (30) days of the invoice date",
+      "citation": "The Customer shall pay all undisputed invoices within thirty (30) days of the invoice date."
+     },
+     {
+      "actor": "Provider",
+      "action": "notify the Customer of any confirmed personal data breach without undue delay and in any event",
+      "when": "within seventy-two (72) hours of becoming aware of it",
+      "citation": "The Provider shall notify the Customer of any confirmed personal data breach without undue delay and in any event within seventy-two (72) hours of becoming aware of it."
+     },
+     {
+      "actor": "Provider",
+      "action": "return or destroy all Customer Data",
+      "when": "within thirty (30) days",
+      "citation": "Upon termination, the Provider shall return or destroy all Customer Data within thirty (30) days."
+     }
+    ]
+   },
+   {
+    "contract_id": "CTR-MSA-02",
+    "kind": "MSA",
+    "title": "Master Services Agreement",
+    "parties": {
+     "provider": "Aurora Analytics, Inc.",
+     "customer": "Northwind Logistics, Inc."
+    },
+    "clauses_reviewed": 10,
+    "deviations": [
+     {
+      "contract_id": "CTR-MSA-02",
+      "clause_index": 4,
+      "clause_type": "data_protection",
+      "rule_id": "data_protection.breach_notice_72h",
+      "severity": "high",
+      "description": "Breach or security-incident notification must be within 72 hours of awareness.",
+      "citation": "The Provider shall notify the Customer of any confirmed security incident within thirty (30) days of discovery."
+     },
+     {
+      "contract_id": "CTR-MSA-02",
+      "clause_index": 4,
+      "clause_type": "data_protection",
+      "rule_id": "data_protection.subprocessor_notice",
+      "severity": "medium",
+      "description": "Sub-processor changes require prior written notice to, or consent of, the customer.",
+      "citation": "4. Data Protection and Security. The Provider shall notify the Customer of any confirmed security incident within thirty (30) days of discovery. The Provider engages third-party hosting providers to support the Services."
+     },
+     {
+      "contract_id": "CTR-MSA-02",
+      "clause_index": 5,
+      "clause_type": "liability_cap",
+      "rule_id": "liability_cap.no_uncapped",
+      "severity": "high",
+      "description": "Liability must not be stated as unlimited.",
+      "citation": "The Provider's aggregate liability under this Agreement shall be unlimited, and no cap or limitation of any kind shall apply to amounts arising under this Section."
+     },
+     {
+      "contract_id": "CTR-MSA-02",
+      "clause_index": 6,
+      "clause_type": "indemnification",
+      "rule_id": "indemnification.mutual_required",
+      "severity": "medium",
+      "description": "Indemnification must be mutual (each party indemnifies the other).",
+      "citation": "The Customer shall indemnify, defend, and hold harmless the Provider and its affiliates from and against any and all claims, damages, and expenses without limitation."
+     }
+    ],
+    "proposals_held": 4,
+    "obligations": [
+     {
+      "actor": "Customer",
+      "action": "designate a single point of contact for this Agreement",
+      "when": "within fifteen (15) days of the Effective Date",
+      "citation": "The Customer shall designate a single point of contact for this Agreement within fifteen (15) days of the Effective Date."
+     },
+     {
+      "actor": "Customer",
+      "action": "pay all undisputed invoices",
+      "when": "within forty-five (45) days of the invoice date",
+      "citation": "The Customer shall pay all undisputed invoices within forty-five (45) days of the invoice date."
+     },
+     {
+      "actor": "Provider",
+      "action": "notify the Customer of any confirmed security incident",
+      "when": "within thirty (30) days of discovery",
+      "citation": "The Provider shall notify the Customer of any confirmed security incident within thirty (30) days of discovery."
+     },
+     {
+      "actor": "Customer",
+      "action": "cease all use of the Services",
+      "when": "within ten (10) days",
+      "citation": "Upon expiration or termination, the Customer shall cease all use of the Services within ten (10) days."
+     }
+    ]
+   },
+   {
+    "contract_id": "CTR-NDA-01",
+    "kind": "NDA",
+    "title": "Mutual Non-Disclosure Agreement",
+    "parties": {
+     "disclosing_party": "Cedarpoint Health, Inc.",
+     "receiving_party": "Aurora Analytics, Inc."
+    },
+    "clauses_reviewed": 5,
+    "deviations": [
+     {
+      "contract_id": "CTR-NDA-01",
+      "clause_index": 2,
+      "clause_type": "confidentiality",
+      "rule_id": "confidentiality.no_perpetual",
+      "severity": "high",
+      "description": "Confidentiality obligations must not be perpetual or indefinite.",
+      "citation": "The Receiving Party shall hold all Confidential Information in strict confidence in perpetuity, and shall not disclose it to any third party except as permitted under this Agreement."
+     }
+    ],
+    "proposals_held": 1,
+    "obligations": [
+     {
+      "actor": "Receiving Party",
+      "action": "return or destroy all Confidential Information",
+      "when": "within fifteen (15) days of termination",
+      "citation": "Upon termination of this Agreement, the Receiving Party shall return or destroy all Confidential Information within fifteen (15) days of termination."
+     }
+    ]
+   },
+   {
+    "contract_id": "CTR-NDA-02",
+    "kind": "NDA",
+    "title": "Mutual Non-Disclosure Agreement",
+    "parties": {
+     "disclosing_party": "Harbor Lane Foods, LLC",
+     "receiving_party": "Kestrel Manufacturing, LLC"
+    },
+    "clauses_reviewed": 5,
+    "deviations": [],
+    "proposals_held": 0,
+    "obligations": [
+     {
+      "actor": "Receiving Party",
+      "action": "return all Confidential Information to the Disclosing Party",
+      "when": "upon written request",
+      "citation": "The Receiving Party shall return all Confidential Information to the Disclosing Party upon written request."
+     }
+    ]
+   },
+   {
+    "contract_id": "CTR-DPA-01",
+    "kind": "DPA",
+    "title": "Data Processing Addendum",
+    "parties": {
+     "controller": "Cedarpoint Health, Inc.",
+     "processor": "Aurora Analytics, Inc."
+    },
+    "clauses_reviewed": 5,
+    "deviations": [
+     {
+      "contract_id": "CTR-DPA-01",
+      "clause_index": 3,
+      "clause_type": "data_protection",
+      "rule_id": "data_protection.breach_notice_72h",
+      "severity": "high",
+      "description": "Breach or security-incident notification must be within 72 hours of awareness.",
+      "citation": "The Processor shall notify the Controller of a Personal Data Breach without undue delay and in any event within ten (10) days of becoming aware of it."
+     },
+     {
+      "contract_id": "CTR-DPA-01",
+      "clause_index": 3,
+      "clause_type": "data_protection",
+      "rule_id": "data_protection.subprocessor_notice",
+      "severity": "medium",
+      "description": "Sub-processor changes require prior written notice to, or consent of, the customer.",
+      "citation": "The Processor may engage sub-processors at its sole discretion to support the Services."
+     }
+    ],
+    "proposals_held": 2,
+    "obligations": [
+     {
+      "actor": "Processor",
+      "action": "notify the Controller of a Personal Data Breach without undue delay and in any event",
+      "when": "within ten (10) days of becoming aware of it",
+      "citation": "The Processor shall notify the Controller of a Personal Data Breach without undue delay and in any event within ten (10) days of becoming aware of it."
+     },
+     {
+      "actor": "Processor",
+      "action": "delete or return all Personal Data",
+      "when": "within sixty (60) days after the end of the Services",
+      "citation": "The Processor shall delete or return all Personal Data within sixty (60) days after the end of the Services."
+     }
+    ]
+   },
+   {
+    "contract_id": "CTR-MSA-03",
+    "kind": "MSA",
+    "title": "Master Services Agreement",
+    "parties": {
+     "provider": "Aurora Analytics, Inc.",
+     "customer": "Summit Trail Outfitters, Inc."
+    },
+    "clauses_reviewed": 10,
+    "deviations": [],
+    "proposals_held": 0,
+    "obligations": [
+     {
+      "actor": "Provider",
+      "action": "host quarterly service reviews",
+      "when": "upon reasonable request by the Customer",
+      "citation": "The Provider shall host quarterly service reviews upon reasonable request by the Customer."
+     },
+     {
+      "actor": "Customer",
+      "action": "pay all undisputed invoices",
+      "when": "within thirty (30) days of the invoice date",
+      "citation": "The Customer shall pay all undisputed invoices within thirty (30) days of the invoice date."
+     },
+     {
+      "actor": "Provider",
+      "action": "notify the Customer of any confirmed personal data breach without undue delay and in any event",
+      "when": "within seventy-two (72) hours of becoming aware of it",
+      "citation": "The Provider shall notify the Customer of any confirmed personal data breach without undue delay and in any event within seventy-two (72) hours of becoming aware of it."
+     },
+     {
+      "actor": "Provider",
+      "action": "return or destroy all Customer Data",
+      "when": "within thirty (30) days",
+      "citation": "Upon termination, the Provider shall return or destroy all Customer Data within thirty (30) days."
+     }
+    ]
+   }
+  ],
+  "rollup": {
+   "contracts": [
+    {
+     "contract_id": "CTR-MSA-01",
+     "kind": "MSA",
+     "parties": {
+      "provider": "Aurora Analytics, Inc.",
+      "customer": "Bluepeak Retail Group, Inc."
+     },
+     "clauses_reviewed": 10,
+     "deviations_total": 3,
+     "deviations_by_severity": {
+      "high": 0,
+      "medium": 3,
+      "low": 0
+     },
+     "obligations_count": 4,
+     "status": "deviations_found"
+    },
+    {
+     "contract_id": "CTR-MSA-02",
+     "kind": "MSA",
+     "parties": {
+      "provider": "Aurora Analytics, Inc.",
+      "customer": "Northwind Logistics, Inc."
+     },
+     "clauses_reviewed": 10,
+     "deviations_total": 4,
+     "deviations_by_severity": {
+      "high": 2,
+      "medium": 2,
+      "low": 0
+     },
+     "obligations_count": 4,
+     "status": "deviations_found"
+    },
+    {
+     "contract_id": "CTR-NDA-01",
+     "kind": "NDA",
+     "parties": {
+      "disclosing_party": "Cedarpoint Health, Inc.",
+      "receiving_party": "Aurora Analytics, Inc."
+     },
+     "clauses_reviewed": 5,
+     "deviations_total": 1,
+     "deviations_by_severity": {
+      "high": 1,
+      "medium": 0,
+      "low": 0
+     },
+     "obligations_count": 1,
+     "status": "deviations_found"
+    },
+    {
+     "contract_id": "CTR-NDA-02",
+     "kind": "NDA",
+     "parties": {
+      "disclosing_party": "Harbor Lane Foods, LLC",
+      "receiving_party": "Kestrel Manufacturing, LLC"
+     },
+     "clauses_reviewed": 5,
+     "deviations_total": 0,
+     "deviations_by_severity": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+     },
+     "obligations_count": 1,
+     "status": "clean"
+    },
+    {
+     "contract_id": "CTR-DPA-01",
+     "kind": "DPA",
+     "parties": {
+      "controller": "Cedarpoint Health, Inc.",
+      "processor": "Aurora Analytics, Inc."
+     },
+     "clauses_reviewed": 5,
+     "deviations_total": 2,
+     "deviations_by_severity": {
+      "high": 1,
+      "medium": 1,
+      "low": 0
+     },
+     "obligations_count": 2,
+     "status": "deviations_found"
+    },
+    {
+     "contract_id": "CTR-MSA-03",
+     "kind": "MSA",
+     "parties": {
+      "provider": "Aurora Analytics, Inc.",
+      "customer": "Summit Trail Outfitters, Inc."
+     },
+     "clauses_reviewed": 10,
+     "deviations_total": 0,
+     "deviations_by_severity": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+     },
+     "obligations_count": 4,
+     "status": "clean"
+    }
+   ],
+   "portfolio": {
+    "contracts_reviewed": 6,
+    "total_deviations": 10,
+    "deviations_by_severity": {
+     "high": 4,
+     "medium": 6,
+     "low": 0
+    },
+    "deviations_by_clause_type": {
+     "liability_cap": 2,
+     "term_termination": 1,
+     "governing_law": 1,
+     "data_protection": 4,
+     "indemnification": 1,
+     "confidentiality": 1
+    },
+    "clean_contracts": 2,
+    "total_obligations": 16
+   }
+  }
+ },
  "sample_runs": [
   {
    "case_id": "PI-001",
@@ -581,7 +1166,7 @@
      "stage": "intake",
      "tier": "small",
      "model": "stub-small-v1",
-     "latency_ms": 60.53,
+     "latency_ms": 62.97,
      "cost_usd": 0.000141,
      "tokens_in": 76,
      "tokens_out": 209,
@@ -599,7 +1184,7 @@
      "stage": "browser",
      "tier": "small",
      "model": "stub-small-v1",
-     "latency_ms": 1393.45,
+     "latency_ms": 1379.82,
      "cost_usd": 8e-05,
      "tokens_in": 1,
      "tokens_out": 133,
@@ -813,7 +1398,7 @@
      "stage": "browser",
      "tier": "small",
      "model": "stub-small-v1",
-     "latency_ms": 1749.82,
+     "latency_ms": 1722.45,
      "cost_usd": 0.000121,
      "tokens_in": 1,
      "tokens_out": 201,
@@ -914,7 +1499,7 @@
     "stage": "browser",
     "tier": "small",
     "model": "stub-small-v1",
-    "latency_ms": 1374.28,
+    "latency_ms": 1180.45,
     "cost_usd": 8e-05,
     "tokens_in": 1,
     "tokens_out": 133,
